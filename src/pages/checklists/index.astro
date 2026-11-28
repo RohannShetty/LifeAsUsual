@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { resolvePath } from '../../utils/paths';
+import { approvedChecklists } from '../../lib/checklist-view';
+import registry from '../../../data/india-checklists.json';
+
+// Only records that passed `verify:checklists` can appear here. The registry is
+// intentionally empty until a checklist has an independent qualified-human
+// review bound to its exact revision, content hash and action/claim IDs.
+const checklists = approvedChecklists(registry);
+---
+
+<BaseLayout
+  title="Practical Checklists - Life as Usual"
+  description="Step-by-step India checklists, each linked to the exact reviewed lesson and sources. Only checklists with independent qualified review are listed."
+>
+  <div class="checklists-page">
+    <header class="checklists-header">
+      <span class="comic-sticker sticker-scope">Checklists</span>
+      <h1 class="page-title">Step-by-step checklists</h1>
+      <p class="page-lead">
+        Each checklist is a short set of actions tied to a reviewed lesson, so you can work through a real situation one step at a time. Your progress is saved on this device only.
+      </p>
+    </header>
+
+    {checklists.length === 0 ? (
+      <section class="checklist-empty liquid-glass" aria-labelledby="checklist-empty-title">
+        <h2 id="checklist-empty-title" class="empty-title">No checklists are published yet</h2>
+        <p>
+          A checklist becomes public only after an independent, qualified human reviewer checks its exact steps against the sources behind each action. None have completed that review yet, so we are not showing any rather than publish unchecked instructions.
+        </p>
+        <p class="empty-note">
+          In the meantime, the <a href={resolvePath('help/report-financial-cyber-fraud/')}>financial cyber-fraud reporting guide</a> and the <a href={resolvePath('guides/')}>practical guides</a> are written to be followed step by step, with their review status shown on each page.
+        </p>
+        <p class="empty-status">Status: checklists pending independent qualified review. This page will list them automatically once approved.</p>
+      </section>
+    ) : (
+      <ul class="checklist-index" role="list">
+        {checklists.map((checklist) => (
+          <li class="checklist-index-item liquid-glass">
+            <a class="checklist-index-link" href={resolvePath(checklist.route)}>
+              <span class="checklist-index-title">{checklist.title}</span>
+              <span class="checklist-index-meta">{checklist.actions.length} step{checklist.actions.length === 1 ? '' : 's'} · {checklist.locale} · {checklist.jurisdiction}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .checklists-page { max-width: 860px; margin: 0 auto; padding: 1rem 0 3rem; }
+  .checklists-header { margin-bottom: 2rem; }
+  .page-title { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 2.75rem); letter-spacing: -0.02em; margin: 0.75rem 0 0.5rem; color: var(--theme-text); }
+  .page-lead { font-size: 1.125rem; line-height: 1.6; color: var(--color-ink-muted); }
+  .checklist-empty { padding: 1.5rem 1.6rem; display: grid; gap: 0.9rem; border-radius: var(--radius-card); }
+  .empty-title { font-size: 1.25rem; }
+  .empty-note, .empty-status { color: var(--color-ink-muted); }
+  .empty-status { font-size: 0.9rem; }
+  .checklist-index { list-style: none; display: grid; gap: 0.9rem; padding: 0; }
+  .checklist-index-item { border-radius: var(--radius-card); }
+  .checklist-index-link { display: grid; gap: 0.35rem; padding: 1.1rem 1.25rem; text-decoration: none; color: inherit; }
+  .checklist-index-title { font-weight: 700; font-size: 1.1rem; }
+  .checklist-index-meta { font-size: 0.85rem; color: var(--color-ink-muted); }
+</style>
