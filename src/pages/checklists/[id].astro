@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { resolvePath } from '../../utils/paths';
+import { approvedChecklists, actionDomId } from '../../lib/checklist-view';
+import registry from '../../../data/india-checklists.json';
+
+export function getStaticPaths() {
+  return approvedChecklists(registry).map((checklist) => ({
+    params: { id: checklist.id },
+    props: { checklist }
+  }));
+}
+
+const { checklist } = Astro.props;
+---
+
+<BaseLayout
+  title={`${checklist.title} - Checklist - Life as Usual`}
+  description={`A step-by-step checklist tied to a reviewed lesson. ${checklist.actions.length} steps, ${checklist.locale}, ${checklist.jurisdiction}.`}
+>
+  <div class="checklist-page">
+    <nav class="checklist-breadcrumb">
+      <a href={resolvePath('checklists/')} class="back-link">← All checklists</a>
+    </nav>
+
+    <header class="checklist-head">
+      <span class="comic-sticker sticker-scope">Checklist</span>
+      <h1 class="checklist-title">{checklist.title}</h1>
+      <p class="checklist-meta">
+        {checklist.actions.length} step{checklist.actions.length === 1 ? '' : 's'} ·
+        Language {checklist.locale} · Applies to {checklist.jurisdiction}
+      </p>
+      <p class="checklist-privacy">
+        Your ticks are saved in this browser only. Nothing is uploaded, and clearing your browser data removes them.
+      </p>
+    </header>
+
+    <section
+      class="checklist-body liquid-glass"
+      data-checklist
+      data-checklist-id={checklist.id}
+      data-checklist-revision={checklist.revision}
+      aria-labelledby="checklist-steps-title"
+    >
+      <div class="checklist-toolbar">
+        <h2 id="checklist-steps-title" class="steps-title">Steps</h2>
+        <p class="checklist-count" data-checklist-count>0 of {checklist.actions.length} done</p>
+      </div>
+
+      <div
+        class="checklist-progress-track"
+        role="progressbar"
+        aria-label="Checklist completion"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        data-checklist-progress
+      ></div>
+
+      <ol class="checklist-steps" role="list">
+        {checklist.actions.map((action) => (
+          <li class="checklist-step" data-checklist-item>
+            <input
+              type="checkbox"
+              class="checklist-check"
+              id={actionDomId(checklist.id, action.id)}
+              data-action-id={action.id}
+            />
+            <label class="checklist-label" for={actionDomId(checklist.id, action.id)}>{action.text}</label>
+          </li>
+        ))}
+      </ol>
+
+      <p class="checklist-status" data-checklist-status role="status" aria-live="polite"></p>
+
+      <div class="checklist-actions">
+        <button type="button" class="btn-action btn-outline" data-checklist-reset>Clear my progress</button>
+        <button type="button" class="btn-action btn-outline" data-checklist-export>Export backup</button>
+        <button type="button" class="btn-action btn-outline" data-checklist-print>Print</button>
+      </div>
+    </section>
+
+    <p class="checklist-disclaimer">
+      This checklist organises steps from a reviewed lesson; it is not a substitute for the official process or for professional medical, legal or financial advice. If a step looks unsafe for your situation, stop and check with the relevant authority.
+    </p>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../../scripts/checklist-runner';
+</script>
+
+<style>
+  .checklist-page { max-width: 760px; margin: 0 auto; padding: 1rem 0 3rem; }
+  .checklist-breadcrumb { margin-bottom: 1rem; }
+  .back-link { color: var(--color-jade); text-decoration: none; }
+  .checklist-head { margin-bottom: 1.5rem; }
+  .checklist-title { font-family: var(--font-display); font-size: clamp(1.8rem, 4.5vw, 2.4rem); margin: 0.6rem 0 0.5rem; color: var(--theme-text); }
+  .checklist-meta { color: var(--color-ink-muted); font-size: 0.95rem; }
+  .checklist-privacy { color: var(--color-ink-muted); font-size: 0.85rem; margin-top: 0.4rem; }
+  .checklist-body { border-radius: var(--radius-card); padding: 1.25rem 1.4rem; display: grid; gap: 1rem; }
+  .checklist-toolbar { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .steps-title { font-size: 1.15rem; }
+  .checklist-count { color: var(--color-ink-muted); font-size: 0.9rem; }
+  .checklist-progress-track { --checklist-progress: 0%; height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--theme-hairline) 70%, transparent); overflow: hidden; }
+  .checklist-progress-track::after { content: ''; display: block; height: 100%; width: var(--checklist-progress); background: var(--color-jade); transition: width 160ms ease; }
+  .checklist-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  .checklist-step { display: grid; grid-template-columns: auto 1fr; gap: 0.8rem; align-items: start; padding: 0.7rem 0.75rem; border-radius: 12px; }
+  .checklist-step.is-done .checklist-label { color: var(--color-ink-muted); text-decoration: line-through; }
+  .checklist-check { inline-size: 1.5rem; block-size: 1.5rem; margin-top: 0.1rem; accent-color: var(--color-jade); }
+  .checklist-label { line-height: 1.55; cursor: pointer; }
+  .checklist-status { color: var(--color-jade); font-size: 0.9rem; min-height: 1.2em; }
+  .checklist-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .btn-action { padding: 0.5rem 0.9rem; border-radius: 10px; cursor: pointer; font: inherit; }
+  .btn-outline { background: transparent; border: 1px solid color-mix(in srgb, var(--color-jade) 40%, var(--theme-hairline)); color: var(--theme-text); }
+  .checklist-disclaimer { margin-top: 1.25rem; font-size: 0.85rem; color: var(--color-ink-muted); line-height: 1.55; }
+  @media print {
+    .checklist-breadcrumb, .checklist-actions, .checklist-privacy { display: none; }
+    .checklist-body { border: none; }
+  }
+</style>
