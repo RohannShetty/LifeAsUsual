@@ -252,6 +252,36 @@
       "author": "editorial source audit (agent), owner sign-off pending",
       "rationale": "Chapter 5 EPF source pass, checked 21 November 2026. The existing India text cites the EPF Scheme, 1952 and says rent and housing-loan repayment qualify, but the current readable Government backgrounder (PIB Explainer ID 160661, 31 October 2026) describes the EPF Scheme, 2026 framework and names broad partial-withdrawal categories: housing, higher education, marriage and medical treatment, subject to prescribed conditions. It also reports a 12-month minimum service requirement and up to 75% of the PF balance. It does not establish rent or housing-loan repayment as eligible purposes or provide the full purpose-specific tests. The 19 November 2026 CBT release (PIB Release ID 2338667) reports Board approval to reduce the minimum retained balance from 25% to 10%, but no effective date or implementing amendment was readable; the earlier EPFO circular check recorded in cross-tip-conflicts.md found no notified amendment as of 19 November. Narrow the tip to the broad supported categories, remove unsupported promises and keep the exact eligibility caveat. The full statutory EPF Scheme 2026 text was not readable in this pass. Proposal only; owner sign-off and qualified review remain outstanding. The previous blanket claim that the EPFO portal charges no fee was also removed because no fee schedule was verified in this pass; the replacement directs readers to official channels and rejects guaranteed-approval promises.",
       "migration_decision": "PRESERVE_LEGACY_ID_PENDING_REVIEW"
+    },
+    "5-6": {
+      "disposition": "PROPOSED_HOLD",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 04 triage. The claim that no legitimate Indian investment guarantees a return or protects principal is high-consequence financial guidance, and the current citations point only at the SEBI and RBI home pages plus the India Code home page. A home page does not support the specific registries claim. Hold pending a named financial reviewer and exact SEBI investor-education / RBI unauthorised-entity registry passages."
+    },
+    "5-12": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 04 triage. Specific claims about CDSCO/state approval, NPPA price ceilings and Jan Aushadhi pricing are currently cited only at the CDSCO, NPPA, Jan Aushadhi and Department of Pharmaceuticals home-page level. Rewrite should link the exact NPPA ceiling list and Jan Aushadhi pricing pages and add a pharmacist/medical check; no source passage was independently verified in this triage."
+    },
+    "5-16": {
+      "disposition": "PROPOSED_HOLD",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 04 triage. Leverage and forced-sale guidance is high-consequence legal/financial content whose citations are SEBI, RBI and Indian Contract Act home pages. Hold pending a named reviewer and passage-level sources before it is treated as Indian financial guidance."
+    },
+    "5-25": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 04 triage. The tip makes specific claims about the IRDAI (Insurance Products) Regulations, 2024 and the 4%/8% benefit illustration, but cites only the IRDAI and policyholder portals. Rewrite should cite the exact regulation and a sample benefit illustration; a financial reviewer should confirm the regulation number and effect."
+    },
+    "5-26": {
+      "disposition": "PROPOSED_HOLD",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 04 triage. The third-party motor liability figures (Section 147 unlimited death/injury liability; ~Rs 7.5 lakh private-car and ~Rs 1 lakh two-wheeler property limits) are statutory/tariff claims cited only at portal level (India Code, MoRTH, IRDAI, IIB). Hold pending a legal reviewer and the exact Section 147 text and India Motor Tariff passages."
+    },
+    "5-27": {
+      "disposition": "PROPOSED_HOLD",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 04 triage. The 3-6 month emergency-fund rule and the illustrative 18% borrowing rate are financial guidance cited only at the RBI and SEBI home pages. Hold pending a named financial reviewer and passage-level financial-literacy sources; soften the specific interest rate on rewrite."
     }
   }
 }
