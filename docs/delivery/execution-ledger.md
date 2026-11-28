@@ -1,0 +1,71 @@
+# LifeAsUsual — Durable Execution Ledger
+
+> Poteto Mode autonomous delivery run — 28 November 2026.
+> Canonical epic: <https://github.com/RohannShetty/LifeAsUsual/issues/4>
+> Mission: `LIFEASUSUAL_AUTONOMOUS_DELIVERY_MISSION.md` (local, not committed).
+
+This ledger is the recovery checkpoint for an interrupted run. It records the
+current master, what merged, exact-head evidence, unmerged work, and the next
+safe action. It is not a release declaration.
+
+## Current verified master
+
+- **Start of run:** `7861d9d` locally (stale) → fast-forwarded to `8da359b` (origin).
+- **After this run's merges:** see the "Merged this run" table; final master SHA is
+  recorded in the closing epic comment and `PLAN.md` §0.2.
+
+## Reconciled PRs
+
+| PR | Title | Outcome |
+|----|-------|---------|
+| #85 | fix(trust): validate claim and source jurisdiction codes | ✅ merged `306ad41` (squash) after exact-head green; was draft |
+| #84 | docs(delivery): refresh baseline after jurisdiction fix | ✅ merged `fcb16de` (squash) after exact-head green; was draft |
+| #83 | fix(trust): validate jurisdiction codes against the India registry | already on master `8da359b` |
+| #86 | feat(discovery): sitemap, robots.txt, canonical/Open Graph metadata | ✅ merged `820b9ae` (squash) |
+| #87 | feat(checklists): accessible interface, local progress, export, print | ✅ merged `7a2cd17` (squash) |
+| #88 | content(ch5): triage six high-consequence money tips | ✅ merged `6d53b14` (squash) |
+| #74 | content(ch7): EPF/EPS 2026 | ⛔ stays draft — qualified independent financial/legal review + current-base revalidation |
+| #75 | content(ch13): rabies PEP guidance | ⛔ stays draft — qualified medical review + current-base revalidation |
+
+Local branch cleanup: deleted stale `chore/security-evidence` (based on old
+`dbeacfd`; its only unique commit added `reports/security-risk-register.md`,
+which is already on master; the branch would have deleted 44k lines including
+tests). No remote branch or PR existed for it.
+
+## Work delivered this run
+
+1. **Trust** — claim/source jurisdiction codes are now validated against the
+   canonical 36-code registry inside `assessLesson()` (#85), with negative tests.
+2. **Discovery** — base-aware `sitemap.xml`, `robots.txt`, per-page canonical and
+   Open Graph/Twitter metadata, generated after the build (#86), with generator
+   unit tests and a Playwright discovery spec.
+3. **Checklists (P7.2)** — a user-facing checklist index with an honest empty
+   state and an approved-only detail route: accessible checkboxes, per-step
+   device-local progress, clear/export/print, offline-safe runner (#87). Registry
+   remains intentionally empty; nothing is published.
+4. **Editorial (P1.2)** — six high-consequence Chapter 5 money tips moved from
+   `UNASSESSED` to explicit `PROPOSED_HOLD`/`PROPOSED_REWRITE` with
+   citation-specificity rationale (#88). No approval asserted.
+
+## Current editorial inventory
+
+- 765 inherited IDs present; **709 unassessed; 56 proposed (not approved); 0 owner-approved**.
+- Reproduce: `node scripts/india-first-audit.mjs && node --experimental-strip-types scripts/verify-inventory.ts`.
+
+## Genuine external dependencies (unchanged)
+
+- Qualified independent **medical** review — rabies PEP (#75).
+- Qualified independent **financial/legal** review — EPF/EPS (#74) and the high-consequence money tips held under #88.
+- Chapter 4 D1–D7 **owner decisions**.
+- **Real-device** touch/offline QA (issue #3).
+- **Brand/domain** selection and **payments** authorization (#8).
+
+## Recovery instructions
+
+1. `git fetch origin && git checkout master && git pull --ff-only`.
+2. Read this file and `PLAN.md` §0.2 for the verified baseline.
+3. Open PRs: only the two high-risk content drafts should remain, and both stay
+   draft until the named qualified review exists. Do not merge them on green CI.
+4. Re-run the full 5-workflow matrix on the exact head before any merge.
+5. Continue the P1.2 queue at Chapter 5 (top unassessed chapter) or the next
+   health/legal chapter, recording proposals — never approvals.
