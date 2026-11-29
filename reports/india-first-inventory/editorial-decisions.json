@@ -282,6 +282,36 @@
       "disposition": "PROPOSED_HOLD",
       "author": "editorial source audit (agent), owner sign-off pending",
       "rationale": "Chapter 5 batch 04 triage. The 3-6 month emergency-fund rule and the illustrative 18% borrowing rate are financial guidance cited only at the RBI and SEBI home pages. Hold pending a named financial reviewer and passage-level financial-literacy sources; soften the specific interest rate on rewrite."
+    },
+    "5-7": {
+      "disposition": "PROPOSED_HOLD",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 05 triage. The tip states Indian credit-card annualised rates of roughly 30%–50%, says the RBI removed a rate cap in 2006, and describes billing/EMI interest mechanics. The cited RBI and consumer-affairs home pages do not establish the current rule, issuer-specific rate range or all billing exceptions. Hold pending the exact RBI credit-card direction clauses and current issuer disclosure evidence, plus a named qualified financial reviewer. No source passage was independently verified in this triage."
+    },
+    "5-9": {
+      "disposition": "PROPOSED_HOLD",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 05 triage. The tip connects Indian Contract Act section 11, a child's in-app purchase, platform reversal, consumer commission and payment chargebacks. Section 11 alone does not establish an automatic refund or the complete remedy; the current citations are generic statute/portal pages. Hold pending exact statutory, e-commerce and payment-dispute passages and a named qualified legal reviewer. No source passage was independently verified in this triage."
+    },
+    "5-10": {
+      "disposition": "PROPOSED_HOLD",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 05 triage. The tip makes categorical claims about OTP/PIN requests and says the 1930 helpline/cybercrime portal can freeze a fraudulent transfer if reported quickly. The cited portal and RBI home pages do not substantiate every absolute statement or guarantee a freeze. Hold pending current official RBI/NCRP/DoT guidance and precise wording that distinguishes reporting from successful fund recovery, plus a named qualified cyber/fraud reviewer. No source passage was independently verified in this triage."
+    },
+    "5-14": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 05 triage. The tip is already marked disputed and mixes household cost estimates, broad claims about Indian tap-water safety, contaminant removal and purifier selection. Generic Jal Shakti/BIS/FSSAI/MoHUA home pages do not establish local supply quality or which treatment is appropriate for a specific contaminant; the statement that boiling 'concentrates whatever is dissolved' is too broad. Proposed rewrite should distinguish microbial from chemical risks, require local water-test/utility evidence, and remove universal purifier advice. Qualified public-health/water review remains necessary. No source passage was independently verified in this triage."
+    },
+    "5-15": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 05 triage. The tip leads with 11.4% versus 17.9% annual returns from US brokerage accounts in 1991–1996 and attributes most of the gap to transaction costs, then extends the principle to India. The cited study is US/period-specific and the current India cost references are generic regulator portals; this does not establish a current India effect size. Proposed rewrite must keep the US sample and dates explicit, remove any implied Indian return estimate, and add current India-specific evidence before presenting it as local guidance. Qualified financial review remains necessary. No source passage was independently verified in this triage."
+    },
+    "5-17": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 05 triage. The tip combines US mutual-fund research and the US SPIVA scorecard with broad claims about actively managed funds, while the India references are generic RBI/SEBI/IRDAI portals. The US figures do not establish India-specific category performance or fees. Proposed rewrite should separate the international research from Indian evidence, use the exact SPIVA India scorecard and its methodology/date if making an India claim, and avoid universal investment recommendations. Qualified financial review remains necessary. No source passage was independently verified in this triage."
     }
   }
 }
