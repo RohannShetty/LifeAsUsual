@@ -107,13 +107,14 @@ test.describe('protected chapter and guide route source inventory', () => {
     expect(errors.some((error) => error.includes('direct-alias.astro'))).toBe(true);
     expect(errors.some((error) => error.includes('nested/alternate.mdx'))).toBe(true);
     expect(errors.some((error) => error.includes('legacy.html'))).toBe(true);
-  });;
+  });
 
   test('removing an expected dynamic route template fails closed', () => {
-    expect(protectedRouteSourceErrors(
+    const errors = protectedRouteSourceErrors(
       'chapter',
       ['index.astro'],
       ['index.astro', '[n]-[slug].astro']
-    ).join('\\n')).toMatch(/Required chapter route template is missing/);
+    );
+    expect(errors.some((error) => error.includes('Required chapter route template is missing'))).toBe(true);
   });
 });
