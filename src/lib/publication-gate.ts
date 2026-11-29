@@ -61,3 +61,44 @@ export function publicationInventoryErrors(
 
   return errors;
 }
+
+
+/**
+ * Keep the chapter and guide URL namespaces behind their declared data-driven
+ * templates. A new static page or alternate dynamic route in either directory
+ * would bypass the route lists and publication declarations above, so fail
+ * closed until that route is deliberately brought into the publication model.
+ */
+export function protectedRouteSourceErrors(
+  namespace: 'chapter' | 'guide',
+  pageFiles: string[],
+  expectedFiles: string[]
+): string[] {
+  const errors: string[] = [];
+  const normalize = (file: string) => file.replaceAll('\\\\', '/').replace(/^\\.\\//, '');
+  const actualFiles = pageFiles.map(normalize);
+  const actual = new Set(actualFiles);
+  const expected = new Set(expectedFiles.map(normalize));
+
+  if (actual.size !== actualFiles.length) {
+    const seen = new Set<string>();
+    for (const file of actualFiles) {
+      if (seen.has(file)) errors.push('Duplicate ' + namespace + ' route source file: ' + file);
+      seen.add(file);
+    }
+  }
+
+  for (const file of expected) {
+    if (!actual.has(file)) {
+      errors.push('Required ' + namespace + ' route template is missing: ' + file);
+    }
+  }
+  for (const file of actual) {
+    if (!expected.has(file)) {
+      errors.push(
+        'Unexpected public ' + namespace + ' route source could bypass the generated publication inventory: ' + file
+      );
+    }
+  }
+  return errors;
+}
