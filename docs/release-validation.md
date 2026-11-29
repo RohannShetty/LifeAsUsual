@@ -60,7 +60,7 @@ India-first publication gate failed closed:
 
 **Do not** satisfy this by inventing a review, marking high-risk content as low risk, or deleting the route check. Publish the route only after the documented review exists; until then the page stays off `master`.
 
-Coverage limit: the gate only sees `/help` routes, and it only understands `.astro` pages (another format under that tree fails closed rather than being ignored). It does not yet cover India-original routes outside `/help`, such as anything added under `/guides/`. Extending it to every India-original route is still open work.
+Coverage limit: `/help` routes are discovered from their actual page files and every route must have a canonical claim-level record. Chapter and guide routes are generated from their canonical data lists and checked against their publication declarations; the gate now also rejects any additional public page source under `src/pages/chapters/` or `src/pages/guides/` beyond the two expected files in each namespace (`index.astro` plus the data-driven dynamic template). This blocks an unregistered static alias, alternate dynamic route, Markdown/MDX route or HTML route from silently bypassing those inventories. It does **not** give inherited chapters or guides claim-level verification: chapters remain visibly AI-draft-labelled, guides remain explicitly inherited/unverified, and only `/help/report-financial-cyber-fraud/` has a canonical claim/source record. The wider P2.3 task, including claim-level records for actionable chapter/guide routes and checks against other possible publication paths, remains open.
 
 ## Deployment verification
 
