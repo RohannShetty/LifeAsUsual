@@ -75,10 +75,9 @@ export function protectedRouteSourceErrors(
   expectedFiles: string[]
 ): string[] {
   const errors: string[] = [];
-  const normalize = (file: string) => file.replaceAll('\\\\', '/').replace(/^\\.\\//, '');
-  const actualFiles = pageFiles.map(normalize);
+  const actualFiles = [...pageFiles];
   const actual = new Set(actualFiles);
-  const expected = new Set(expectedFiles.map(normalize));
+  const expected = new Set(expectedFiles);
 
   if (actual.size !== actualFiles.length) {
     const seen = new Set<string>();
