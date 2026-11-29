@@ -103,11 +103,11 @@ test.describe('protected chapter and guide route source inventory', () => {
       'guide',
       ['index.astro', '[slug].astro', 'direct-alias.astro', 'nested/alternate.mdx', 'legacy.html'],
       ['index.astro', '[slug].astro']
-    ).join('\\n');
-    expect(errors).toMatch(/direct-alias\\.astro/);
-    expect(errors).toMatch(/nested\\/alternate\\.mdx/);
-    expect(errors).toMatch(/legacy\\.html/);
-  });
+    );
+    expect(errors.some((error) => error.includes('direct-alias.astro'))).toBe(true);
+    expect(errors.some((error) => error.includes('nested/alternate.mdx'))).toBe(true);
+    expect(errors.some((error) => error.includes('legacy.html'))).toBe(true);
+  });;
 
   test('removing an expected dynamic route template fails closed', () => {
     expect(protectedRouteSourceErrors(
