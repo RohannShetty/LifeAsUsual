@@ -13,7 +13,11 @@ export const CHAPTER_NOTICE_MARKERS = [
   'do not establish that every claim has a matching primary source',
   'AI-reviewed drafts, not professional sign-off.',
 ];
-export const TIPCARD_MARKERS = ['AI-reviewed draft', 'Automated source checks are not professional verification.'];
+export const TIPCARD_MARKERS = [
+  'AI-reviewed draft',
+  'Automated source checks are not professional verification.',
+  'Inherited Grade'
+];
 export const FORBIDDEN_VERIFICATION_PHRASES = [
   'verified for India', 'India-verified', 'clinically verified', 'legally verified', 'specialist-approved',
   'independently verified', 'independently checked',

@@ -15,7 +15,10 @@ const pendingHumanReview = Astro.props.pendingHumanReview === true;
 
 // Evidence ring styling
 const evidenceGrade = tip.evidenceGrade; // A, B, C
-const evidenceLabel = `Evidence Grade ${evidenceGrade}`;
+const isHumanReviewedTip = tip.reviewStatus === 'reviewed';
+const evidenceLabel = isHumanReviewedTip
+  ? `Evidence Grade ${evidenceGrade}`
+  : `Inherited Grade ${evidenceGrade} — describes the upstream source type, not claim-level passage verification for India`;
 
 // Anchor ID format: #c-t e.g. #1-1
 const anchorId = `${tip.chapter}-${tip.tip}`;
@@ -96,7 +99,7 @@ if (isIndiaTip) {
             {evidenceGrade === 'A' && <circle cx="8" cy="8" r="4" fill="currentColor" />}
             {evidenceGrade === 'B' && <path d="M 8 2 A 6 6 0 0 1 8 14 Z" fill="currentColor" />}
           </svg>
-          <span>Grade {evidenceGrade}</span>
+          <span>{isHumanReviewedTip ? `Grade ${evidenceGrade}` : `Source Grade ${evidenceGrade}`}</span>
         </span>
 
         {tip.disputed && (
