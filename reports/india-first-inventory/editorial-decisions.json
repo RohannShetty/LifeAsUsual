@@ -312,6 +312,156 @@
       "disposition": "PROPOSED_REWRITE",
       "author": "editorial source audit (agent), owner sign-off pending",
       "rationale": "Chapter 5 batch 05 triage. The tip combines US mutual-fund research and the US SPIVA scorecard with broad claims about actively managed funds, while the India references are generic RBI/SEBI/IRDAI portals. The US figures do not establish India-specific category performance or fees. Proposed rewrite should separate the international research from Indian evidence, use the exact SPIVA India scorecard and its methodology/date if making an India claim, and avoid universal investment recommendations. Qualified financial review remains necessary. No source passage was independently verified in this triage."
+    },
+    "5-5": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. Every citation is a portal home page (India Code, india.gov.in, incometax.gov.in); none states a scheme's payout share or the prohibition the tip relies on. The prohbition of online money gaming is now statutory: the Promotion and Regulation of Online Gaming Act, 2025, ss.5-7 (https://www.meity.gov.in/static/uploads/2025/10/8a7f103cefc68ed8aaa2ebc9a2ed7c13.pdf, read here), which is not cited. The Lotteries (Regulation) Act, 1998 passage was not retrieved (India Code serves it as a PDF). Rewrite should cite the Act actually relied on, per State draw."
+    },
+    "5-11": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. The substantive evidence is US: Best Buy 2003 and an '18 times gross margin' figure the tip itself attributes to a 2004 Business Week estimate. The Chen/Kalra/Sun paper (doi 10.1086/605298) could not be opened (Wiley/Cloudflare), so the 10-50% of price range and the margin figures remain unverified. consumeraffairs.nic.in and bis.gov.in are home pages that say nothing about extended warranties. Rewrite must label the US evidence and add an Indian source for any Indian price claim."
+    },
+    "5-18": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. The rule behind the direct-plan sentence was verified: SEBI circular CIR/IMD/DF/21/2012, 13 Sep 2012, section D.1-D.2, states the direct plan 'shall have a lower expense ratio excluding distribution expenses, commission, etc., and no commission shall be paid from such plans... The plan shall also have a separate NAV' (https://www.sebi.gov.in/sebi_data/attachdocs/1347547815927.pdf). The tip cites sebi.gov.in and an Indian Contract Act page instead. Cite the circular and the scheme's published total expense ratio; keep the compounding illustration but name its assumption."
+    },
+    "5-19": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. Markowitz (1952), doi 10.1111/j.1540-6261.1952.tb01525.x, could not be fetched (Wiley/Cloudflare) and the tip's own caveat says the paper gives no magnitude; sebi.gov.in is cited at portal level. The 'one platform' sentence is counterparty risk, not portfolio variance, and cannot ride on Markowitz. Rewrite should separate market risk (diversification) from platform/broker risk (SEBI intermediary and client-asset rules) and cite each claim to a readable source."
+    },
+    "5-21": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. The only substantive citation is the US study (doi 10.1257/aer.96.3.694), which was not fetched; the Indian links are consumer helpline home pages. The figures in the body ($70 a month, 4.3 visits, $10 pass) are US prices and the text reads as advice on Indian gyms. Rewrite must say the sample is US, remove the implied Indian price comparison unless an Indian source is found, and keep the overconfidence point as the transferable part."
+    },
+    "5-22": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. The refund-on-closure sentence is not supported by the cited pages: mohua.gov.in is the housing ministry page, and the RERA statute it carries does not govern gym, salon or coaching deposits. consumeraffairs and edaakhil are portals. The body already concedes there is no single statute for prepaid service deposits, so rewrite should rest the advice on the contract and on the Consumer Protection Act, 2019 ('unfair trade practice', s.2(47)), and drop the implied statutory refund right. No statutory passage was read in this triage."
+    },
+    "5-23": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. Verified: the Consumer Protection (E-Commerce) Rules, 2020, r.6(3)(c) obliges a marketplace to display 'information relating to return, refund, exchange, warranty and guarantee, delivery and shipment, modes of payment, and grievance redressal mechanism' (https://consumeraffairs.gov.in/public/upload/files/E%20commerce%20rules_1732703966.pdf, read here). The prose states this correctly but cites only three home pages. Cite r.6(3)(c) and keep the honest negative that India has no general statutory seven-day return."
+    },
+    "5-24": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. The anchoring research is not cited at all (the source list has no study) and the maximum-retail-price ceiling is a Legal Metrology Act, 2009 point with no Legal Metrology citation; three consumer portal home pages are listed. Rewrite should cite one anchoring study and the Legal Metrology provision, or drop the legal claim about 'strike-through' prices. No source passage was independently verified for this tip."
+    },
+    "5-28": {
+      "disposition": "PROPOSED_HOLD",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. The body is written for a 'mortgage' and claims 'bank apps have a prepayment calculator'; no cited page supports either, and rbi.org.in and nhb.org.in are home pages. The applicable Indian rule, read here, is the RBI (Pre-payment Charges on Loans) Directions, 2025, para 5(i): for individual non-business loans an RE 'shall not levy pre-payment charges', with para 3(ii) applying to loans sanctioned or renewed from 1 January 2026 (https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12878). Because the tip is partly right for India for a US reason, a named financial/tax reviewer must fix the rate comparison (after-tax return vs loan rate, floating vs fixed)."
+    },
+    "5-29": {
+      "disposition": "PROPOSED_KEEP",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. Both substantive statements check out: BIS publishes IS 19000:2022, Online Consumer Reviews - Principles and Requirements (BIS conformity-scheme page), and E-Commerce Rules r.6(3)(a) requires a marketplace to display the seller's business name, whether registered, geographic address, customer-care number and rating. The prose is hedged and claims no legal right it does not have. Keep; the reviewer should add the IS number and the r.6(3)(a) citation to the sources string."
+    },
+    "5-30": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. The negative in the body is correct and now the headline: no rule obliges a platform to name the livestream host. But the benefit line still implies a duty to name 'the influencer'. E-Commerce Rules r.6(3)(a) covers seller details, and its proviso only requires the marketplace, on written post-purchase request, to give the seller's headquarters address, website and email - read at https://consumeraffairs.gov.in/public/upload/files/E%20commerce%20rules_1732703966.pdf. The 2022 influencer-endorsement guidelines were not fetched; cite or drop that sentence."
+    },
+    "5-31": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. No Food Safety and Standards Act, 2006 passage was retrieved (India Code serves it as a PDF), so the compensation route is asserted and not verified; the three citations are FSSAI and consumer-affairs home pages. The legacy 'ten times the price, minimum 1,000' formula has already been removed, correctly. Rewrite must name the provision it relies on (FSS Act adjudication/compensation; Consumer Protection Act, 2019) or hold the remedy detail."
+    },
+    "5-32": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. The BIS half is supportable: the BIS Act, 2016 compulsory-certification list and the BIS Care licence lookup exist, and the hallmarking FAQ confirms app-based verification. The BEE half is not: beeindia.gov.in is cited as a home page and the star-label schedule (which appliances are covered, what annual consumption means) was not read. Rewrite should add the BEE schedule reference or restrict the sentence to what BIS certification actually means."
+    },
+    "5-33": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. The body sensibly quotes no GST rate, but every fiscal claim (GST on gold jewellery, customs duty on a watch) needs a CBIC rate reference and cbic.gov.in is cited only as a home page; bis.gov.in supports purity, not resale value. Rewrite should either cite the CBIC heading or keep the argument qualitative ('making charge and indirect tax are not recoverable on resale'). No rate passage was verified here."
+    },
+    "5-34": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. Contradicted by the live scheme: the body lists 'the assaying centre's mark', which is the pre-2021 four-mark hallmark. BIS Hallmarking FAQ Q9 says that since HUID began on 1 July 2021 a hallmark has three marks - BIS logo, purity in caratage and fineness, and the six-digit HUID - and Q8 says the HUID can be checked in the BIS Care app (https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/hallmarking-faq?lang=en). The gemstone half is sound as written. Fix the mark list."
+    },
+    "5-35": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. The prohibition point is now statutory and supports the caveat: the Promotion and Regulation of Online Gaming Act, 2025, ss.5-7, prohibits online money games, their advertising and fund transfer (https://www.meity.gov.in/static/uploads/2025/10/8a7f103cefc68ed8aaa2ebc9a2ed7c13.pdf, read here); its arrangement of sections contains no odds-disclosure provision, which supports the 'no disclosure right' claim. Say 'no odds-disclosure statute' rather than 'no statute', and cite the Act instead of three home pages."
+    },
+    "5-36": {
+      "disposition": "PROPOSED_KEEP",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. The claim is generic and correct: the FSSAI Food Safety and Standards (Labelling and Display) Regulations, 2020 impose mandatory declarations on packaged food, and a loose product is not required to carry the full label. The body is already hedged ('so ask'). The regulation's existence, title and Version-VIII (09.09.2025) status were confirmed from fssai.gov.in; specific clauses were not re-read, so the reviewer should add the regulation number to the sources string."
+    },
+    "5-37": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. Odean (1998) was fetched and the figures match exactly: Table I, entire year, PLR 0.098, PGR 0.148, difference -0.050 (t = -35), and the paper states the following-year excess return is '3.4 percent more' for sold winners than for unsold losers (https://faculty.haas.berkeley.edu/odean/papers/disposition/disposit.pdf). The evidence needs no correction and the body dates the US sample honestly. The gap is Indian: no capital-gains set-off or STT frame, and sebi.gov.in is a home page. Rewrite for the Indian tax consequence."
+    },
+    "5-39": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. The rule is sound but the tip repeats decided material: 5-27 already owns the 3-6 month emergency fund, 5-26 owns motor third-party cover, and 5-25 owns term versus savings. It also cites four regulator home pages (IRDAI, policyholder, India Code, RBI). Rewrite should make this the single home of the 'insure only losses your savings cannot absorb' rule and cross-reference the other three instead of restating them. No passage verified."
+    },
+    "5-40": {
+      "disposition": "PROPOSED_KEEP",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. The advice is a priority heuristic, not a legal entitlement, and the tip rates itself C precisely because official Indian guidance on the amount is absent - the honest position. Its three citations are IRDAI/RBI/SEBI home pages, so the reviewer should add a term-insurance definition source (IRDAI product regulations), but the text does not overclaim. Keep; the sources string, not the advice, is what needs work."
+    },
+    "5-41": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. Read in reproduction: IRDAI (Protection of Policyholders' Interests...) Regulations, 2024, reg 20(1) gives 30 days from receipt of the policy document, 'whether received electronically or otherwise', for life policies and new individual health policies 'except for those policies with tenure of less than a year'; reg 20(4) limits deductions to proportionate risk premium, medical examination costs and stamp duty; reg 20(6) requires refund within 7 days (https://indiainsurances.com/law/irdai-ppi-2024, F. No. IRDAI/Reg/11/205/2024). The body's 'every life and health policy' is overbroad, and the official page https://irdai.gov.in/en/web/policy-holder/free-look-period (updated 27 Nov 2026) still says 'at least 15 days (30 days in case of electronic policies...)', contradicting reg 20. Cite the regulation, state the exceptions and note the conflict."
+    },
+    "5-42": {
+      "disposition": "PROPOSED_HOLD",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. The deposit-versus-insurance distinction is real: DICGC's guide states deposits are insured up to Rs 5,00,000 per depositor per bank (https://www.dicgc.org.in/guide-to-deposit-insurance). But the benefit line says a corporate agent 'must not describe...', and that clause of the IRDAI (Registration of Corporate Agents) Regulations, 2015 was not confirmed - the irdai.gov.in fetch timed out and the regulation text was not read. A named insurance/policyholder reviewer must confirm the clause before the duty is published."
+    },
+    "5-43": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. The Indian route is right and checkable: https://bimabharosa.irdai.gov.in/ resolved and states complaints are attended within 14 days, and the Insurance Ombudsman Rules, 2017 exist on India Code (last amended 18.5.2021), though their text was not read. The legacy 12378 hotline and 'refund agent' framing have already been replaced. Remaining defect: the claimed time-bound insurer reply has no PPI-regulation citation. Add the clause or soften it."
+    },
+    "5-44": {
+      "disposition": "PROPOSED_HOLD",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. Nomination under s.39 of the Insurance Act, 1938 and the nominee-versus-heir distinction are legal claims; India Code serves that Act only as a PDF and the section text was not read, so the stated consequence (insurer discharged by paying the nominee; heirs must then pursue succession) is unverified here. A named legal reviewer must confirm s.39 and the succession position before publication, including whether the 'register your family can find' advice belongs in this tip."
+    },
+    "5-45": {
+      "disposition": "PROPOSED_HOLD",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. The tax statements (flat rate, no set-off of losses, TDS on each transfer) are asserted without a section, and incometax.gov.in is cited as a home page; the virtual-digital-asset provisions were not read. 'Not legal tender' needs the RBI or Finance Ministry wording, and cybercrime.gov.in and dea.gov.in are home pages. A named tax/legal reviewer must confirm the VDA tax mechanics and the legal-status wording before this is published."
+    },
+    "5-46": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. The headline now correctly rejects the legacy 'minimum bracket' trick, and the CBDT press release 'Income-tax Act, 2025 comes into force from 1st April 2026' exists on incometaxindia.gov.in (1 April 2026, not passage-read). But the body's 'extra deduction of up to Rs 50,000' repeats decided tip 5-20 and cites no section (80CCD(1B) and its successor numbering). Cite the section or drop the number, and cross-reference 5-20 instead of duplicating it."
+    },
+    "5-47": {
+      "disposition": "PROPOSED_KEEP",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. This is low-risk, generic delivery advice: inspect before signing, keep the invoice, warranty and registration papers, treat early defects as warranty claims and major ones under the Consumer Protection Act, 2019. consumeraffairs, morth and consumerhelpline are cited at portal level but the claim leans on no specific rule. Keep; no passage was fetched and none is strictly required."
+    },
+    "5-48": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. The useful part is procedural (check the RC, hypothecation and challans on VAHAN/mParivahan, match chassis and engine numbers, put the no-accident promise in the contract). The defect is the unverified absolute 'India has no public accident-history database', with vahan and parivahan cited as home pages. Rewrite should describe what those services actually show and drop or source the negative; the legacy triple-damages claim is already gone, which is correct."
+    },
+    "5-49": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. The core advice (demand an itemised invoice, refuse an undisclosed 'financial service' fee, compare the dealer's loan with a bank) is sound, but the legal footing is asserted without clause-level citations: the Consumer Protection Act, 2019 unfair/restrictive trade practice provisions, RBI fair-practice directions for the loan and IRDAI rules for insurance are all cited as home pages. The 'cannot force you to buy insurance or a loan from it' sentence needs the specific rule or must be softened. No passage verified."
+    },
+    "5-50": {
+      "disposition": "PROPOSED_REWRITE",
+      "author": "editorial source audit (agent), owner sign-off pending",
+      "rationale": "Chapter 5 batch 06 triage. The operator-liability argument is a Consumer Protection Act, 2019 deficient-service claim and the body states it reasonably, but tourism.gov.in, consumeraffairs and consumerhelpline are home pages and no CPA passage was read. The old 'refund within 30 days, agency must advance it' detail is already gone, correctly. Rewrite should cite the CPA provisions and the tour contract, and keep the honest limit that the overseas shop is outside Indian jurisdiction."
     }
   }
 }
