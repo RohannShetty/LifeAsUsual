@@ -208,3 +208,242 @@ export function summarizeRegister(register: TipExtraction[], duplicates: Duplica
     duplicateClusters: duplicates.length,
   };
 }
+
+export type ClaimEdition = 'LEGACY_SOURCE' | 'INDIA_PUBLICATION';
+
+export interface SourceEntry {
+  citation: string;
+  url: string;
+}
+
+export type SourceRelevance =
+  | 'cited-number-match'
+  | 'cited-entity-match'
+  | 'cited-keyword-match'
+  | 'unassigned';
+
+export interface AssociatedSource {
+  url: string;
+  citation: string;
+  relevance: SourceRelevance;
+  relevanceReason: string;
+  citedByTip: boolean;
+  discoveredIndependently: boolean;
+  addressesClaim: 'unknown' | 'yes' | 'no';
+  applicableToIndia: 'unknown' | 'yes' | 'no';
+}
+
+export interface EditionExtractedClaim {
+  claimId: string;
+  legacyId: string;
+  edition: ClaimEdition;
+  revision: string;
+  field: string;
+  text: string;
+  kind: ExtractedKind;
+  risk: ExtractedRisk;
+  requiresStateEvidence: boolean;
+  sourceCandidates: string[];
+  sources: AssociatedSource[];
+}
+
+export interface EditionTipExtraction {
+  legacyId: string;
+  chapter: number;
+  route: string;
+  edition: ClaimEdition;
+  revision: string;
+  status: ExtractionStatus;
+  claims: EditionExtractedClaim[];
+  unassignedSources: SourceEntry[];
+  notes: string[];
+}
+
+/** Short content revision: any wording change yields a new claim identity. */
+export function contentRevision(parts: string[]): string {
+  const joined = parts.map((part) => (part || '').replace(/\s+/g, ' ').trim()).join('\n');
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < joined.length; index += 1) {
+    hash ^= joined.charCodeAt(index);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return ('0000000' + (hash >>> 0).toString(16)).slice(-8);
+}
+
+/** Split a tip bibliography into citation entries. Format: `Author (year). Title. <url>; ...`. */
+export function parseSourceEntries(sources: string): SourceEntry[] {
+  const entries: SourceEntry[] = [];
+  const seen = new Set<string>();
+  const pattern = /([^;<>]+?)<(https?:\/\/[^<>\s]+)>/g;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(sources || '')) !== null) {
+    entries.push({ citation: match[1].trim().replace(/^;\s*/, ''), url: match[2] });
+    seen.add(match[2]);
+  }
+  // Bare URLs without citation brackets still count as tip-level candidates.
+  const barePattern = /(https?:\/\/[^\s<>;,)\]]+)/g;
+  while ((match = barePattern.exec(sources || '')) !== null) {
+    if (!seen.has(match[1])) {
+      entries.push({ citation: 'uncited URL in tip bibliography', url: match[1] });
+      seen.add(match[1]);
+    }
+  }
+  return entries;
+}
+
+function claimNumbersList(text: string): string[] {
+  return [...new Set((text.match(/\d[\d,.]*\s?%?/g) || []).map((num) => num.replace(/[\s,]/g, '')))];
+}
+
+function claimEntities(text: string): string[] {
+  return [...new Set(
+    (text.match(/\b[A-Z][a-zA-Z-]{4,}\b|\b\d{4,}\b|\b(?:Rs|₹)\s?\d[\d,]*|\b1\d{3,}\b/g) || []),
+  )];
+}
+
+/**
+ * Associate bibliography entries to one claim. Only entries sharing a number,
+ * named entity or keyword majority count as candidates; the rest stay
+ * unassigned at tip level instead of being blasted onto every sentence.
+ */
+export function associateSources(claimText: string, entries: SourceEntry[]): AssociatedSource[] {
+  const numbers = claimNumbersList(claimText);
+  const entities = claimEntities(claimText).map((entity) => entity.toLowerCase());
+  const words = new Set(
+    claimText.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((word) => word.length >= 5),
+  );
+  const out: AssociatedSource[] = [];
+  for (const entry of entries) {
+    const haystack = (entry.citation + ' ' + entry.url).toLowerCase();
+    const numberHit = numbers.find((num) => haystack.includes(num.toLowerCase()));
+    if (numberHit) {
+      out.push({
+        url: entry.url, citation: entry.citation, relevance: 'cited-number-match',
+        relevanceReason: 'shares figure ' + numberHit + ' with the claim',
+        citedByTip: true, discoveredIndependently: false, addressesClaim: 'unknown', applicableToIndia: 'unknown',
+      });
+      continue;
+    }
+    const entityHit = entities.find((entity) => haystack.includes(entity));
+    if (entityHit) {
+      out.push({
+        url: entry.url, citation: entry.citation, relevance: 'cited-entity-match',
+        relevanceReason: 'shares entity ' + entityHit + ' with the claim',
+        citedByTip: true, discoveredIndependently: false, addressesClaim: 'unknown', applicableToIndia: 'unknown',
+      });
+      continue;
+    }
+    const citationWords = new Set(
+      entry.citation.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((word) => word.length >= 5),
+    );
+    const overlap = [...words].filter((word) => citationWords.has(word));
+    if (overlap.length >= Math.max(2, Math.ceil(words.size / 2))) {
+      out.push({
+        url: entry.url, citation: entry.citation, relevance: 'cited-keyword-match',
+        relevanceReason: 'shares ' + overlap.length + ' distinctive words with the claim',
+        citedByTip: true, discoveredIndependently: false, addressesClaim: 'unknown', applicableToIndia: 'unknown',
+      });
+    }
+  }
+  return out;
+}
+
+const EDITION_FIELD_ORDER = ['title', 'inPlainWords', 'benefit', 'cost', 'caveats'] as const;
+
+/** Edition-aware extraction: stable per-edition, per-revision claim identities. */
+export function extractTipEdition(tip: TipText, slug: string, edition: ClaimEdition): EditionTipExtraction {
+  const route = routeFor(tip.chapter, slug, tip.id);
+  const fieldTexts: { field: string; text: string }[] = [];
+  for (const field of EDITION_FIELD_ORDER) {
+    const value = tip[field] || '';
+    for (const sentence of splitSentences(value)) fieldTexts.push({ field, text: sentence });
+  }
+  const revision = contentRevision([tip.title, tip.inPlainWords, tip.benefit, tip.cost, tip.caveats]);
+  const notes: string[] = [];
+  if (tip.disputed || tip.stillVerifying) notes.push('Edition marks this tip disputed or still verifying; extraction needs review.');
+  const entries = parseSourceEntries(tip.sources || '');
+  const used = new Set<string>();
+  const claims: EditionExtractedClaim[] = [];
+  let factualIndex = 0;
+  for (const { field, text } of fieldTexts) {
+    if (classifyKind(text) !== 'factual') continue;
+    factualIndex += 1;
+    const sources = associateSources(text, entries);
+    sources.forEach((source) => used.add(source.url));
+    const editionTag = edition === 'LEGACY_SOURCE' ? 'legacy' : 'india';
+    claims.push({
+      claimId: tip.id + ':' + editionTag + ':' + revision + ':c' + factualIndex,
+      legacyId: tip.id,
+      edition,
+      revision,
+      field,
+      text,
+      kind: 'factual',
+      risk: classifyRisk(text),
+      requiresStateEvidence: STATE_MARKERS.test(text),
+      sourceCandidates: sources.map((source) => source.url),
+      sources,
+    });
+  }
+  const prose = [tip.title, tip.inPlainWords, tip.benefit, tip.cost, tip.caveats].filter(Boolean).join(' ');
+  let status: ExtractionStatus;
+  if (!prose.trim()) status = 'EXTRACTION_FAILED';
+  else if (tip.disputed || tip.stillVerifying) status = 'EXTRACTION_REQUIRES_REVIEW';
+  else if (claims.length === 0) status = 'NO_FACTUAL_CLAIM';
+  else status = 'CLAIMS_EXTRACTED';
+  if (!prose.trim()) notes.push('Empty tip text on both sides.');
+  return {
+    legacyId: tip.id,
+    chapter: tip.chapter,
+    route,
+    edition,
+    revision,
+    status,
+    claims,
+    unassignedSources: entries.filter((entry) => !used.has(entry.url)),
+    notes,
+  };
+}
+
+export interface CrossEditionEntry {
+  legacyId: string;
+  presence: 'both' | 'legacy-only' | 'india-only';
+  carriedForward: string[];
+  absentInIndia: string[];
+  newInIndia: string[];
+}
+
+/**
+ * Structural cross-edition mapping by normalized claim text. Defect labels
+ * (LEGACY_DEFECT, FIXED_IN_INDIA_EDITION) come from adjudication overlays,
+ * never from text similarity alone.
+ */
+export function mapCrossEdition(legacy: EditionTipExtraction[], india: EditionTipExtraction[]): CrossEditionEntry[] {
+  const indiaById = new Map(india.map((entry) => [entry.legacyId, entry]));
+  const legacyIds = new Set(legacy.map((entry) => entry.legacyId));
+  const out: CrossEditionEntry[] = [];
+  for (const legacyEntry of legacy) {
+    const indiaEntry = indiaById.get(legacyEntry.legacyId);
+    if (!indiaEntry) {
+      out.push({ legacyId: legacyEntry.legacyId, presence: 'legacy-only', carriedForward: [], absentInIndia: legacyEntry.claims.map((claim) => normalizeClaim(claim.text)), newInIndia: [] });
+      continue;
+    }
+    const indiaKeys = new Set(indiaEntry.claims.map((claim) => normalizeClaim(claim.text)));
+    const carriedForward: string[] = [];
+    const absentInIndia: string[] = [];
+    for (const claim of legacyEntry.claims) {
+      const key = normalizeClaim(claim.text);
+      if (key.length > 0 && indiaKeys.has(key)) carriedForward.push(key);
+      else absentInIndia.push(key);
+    }
+    const legacyKeys = new Set(legacyEntry.claims.map((claim) => normalizeClaim(claim.text)));
+    const newInIndia = indiaEntry.claims.map((claim) => normalizeClaim(claim.text)).filter((key) => key.length > 0 && !legacyKeys.has(key));
+    out.push({ legacyId: legacyEntry.legacyId, presence: 'both', carriedForward, absentInIndia, newInIndia });
+  }
+  for (const indiaEntry of india) {
+    if (!legacyIds.has(indiaEntry.legacyId)) {
+      out.push({ legacyId: indiaEntry.legacyId, presence: 'india-only', carriedForward: [], absentInIndia: [], newInIndia: indiaEntry.claims.map((claim) => normalizeClaim(claim.text)) });
+    }
+  }
+  return out;
+}

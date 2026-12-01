@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { EvidenceArtifact, RetrievalAttemptRecord, RetrievalState } from '../src/lib/confidence-scoring';
-import type { TipExtraction } from '../src/lib/claim-extraction';
+import type { EditionTipExtraction } from '../src/lib/claim-extraction';
 import {
   assessPassage,
   cacheKey,
@@ -149,13 +149,17 @@ const limit = limitArg ? Number.parseInt(limitArg.split('=')[1], 10) : 25;
 const riskArg = args.find((arg) => arg.startsWith('--risk='));
 const onlyRisk = riskArg ? riskArg.split('=')[1].split(',') : ['critical', 'high'];
 
-const register = readJson<TipExtraction[]>(path.join(outDir, 'claim-register.json'));
+const offsetArg = args.find((arg) => arg.startsWith('--offset='));
+const offset = offsetArg ? Number.parseInt(offsetArg.split('=')[1], 10) : 0;
+
+const register = readJson<EditionTipExtraction[]>(path.join(outDir, 'claim-register-india.json'));
 const ranked = register
   .flatMap((entry) => entry.claims.map((claim) => ({ entry, claim })))
   .filter(({ claim }) => onlyRisk.includes(claim.risk) && claim.sourceCandidates.length > 0);
 const riskOrder = { critical: 0, high: 1, medium: 2, low: 3 } as const;
 ranked.sort((a, b) => riskOrder[a.claim.risk] - riskOrder[b.claim.risk]);
-const batch = ranked.slice(0, Number.isFinite(limit) ? limit : 25);
+const start = Number.isFinite(offset) && offset > 0 ? offset : 0;
+const batch = ranked.slice(start, start + (Number.isFinite(limit) ? limit : 25));
 
 const artifacts: EvidenceArtifact[] = [];
 const attemptLog: ({ claimId: string } & RetrievalAttemptRecord)[] = [];
@@ -356,8 +360,26 @@ for (const { claim } of batch) {
 }
 
 fs.mkdirSync(outDir, { recursive: true });
-fs.writeFileSync(path.join(outDir, 'retrieval-artifacts.json'), JSON.stringify(artifacts, null, 2) + '\n');
-fs.writeFileSync(path.join(outDir, 'retrieval-attempts.json'), JSON.stringify(attemptLog, null, 2) + '\n');
+// Cumulative store: new artifacts replace prior records for the same claims.
+let priorArtifacts: EvidenceArtifact[] = [];
+try {
+  const prior = readJson<EvidenceArtifact[]>(path.join(outDir, 'retrieval-artifacts.json'));
+  if (Array.isArray(prior)) priorArtifacts = prior;
+} catch {
+  priorArtifacts = [];
+}
+const rerunIds = new Set(artifacts.map((artifact) => artifact.claimId));
+const merged = [...priorArtifacts.filter((artifact) => !rerunIds.has(artifact.claimId)), ...artifacts];
+let priorAttempts: ({ claimId: string } & RetrievalAttemptRecord)[] = [];
+try {
+  const priorLog = readJson<({ claimId: string } & RetrievalAttemptRecord)[]>(path.join(outDir, 'retrieval-attempts.json'));
+  if (Array.isArray(priorLog)) priorAttempts = priorLog;
+} catch {
+  priorAttempts = [];
+}
+const mergedAttempts = [...priorAttempts.filter((entry) => !rerunIds.has(entry.claimId)), ...attemptLog];
+fs.writeFileSync(path.join(outDir, 'retrieval-artifacts.json'), JSON.stringify(merged, null, 2) + '\n');
+fs.writeFileSync(path.join(outDir, 'retrieval-attempts.json'), JSON.stringify(mergedAttempts, null, 2) + '\n');
 
 console.log('retrieve-evidence: batch ' + batch.length + ', artifacts ' + artifacts.length +
   ', passage-verified ' + passageVerified + ', browser renders ' + browserRenders + ', PDFs parsed ' + pdfsParsed);

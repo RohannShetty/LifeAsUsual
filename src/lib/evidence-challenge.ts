@@ -123,6 +123,112 @@ export function researchFor(claimId: string, research: ChallengeResearch[]): Cha
   return research.find((entry) => entry.claimId === claimId);
 }
 
+/**
+ * Cross-edition research matching: a research/adjudication record authored
+ * against a legacy claim ID applies to an India-edition claim only when the
+ * legacy claim text matches (normalized). Fixed-in-India claims naturally
+ * find no counterpart and stay out of the India batch.
+ */
+export function researchForClaim(
+  claim: { claimId: string; legacyId: string; text: string },
+  research: ChallengeResearch[],
+  legacyTexts: Map<string, string>,
+  normalize: (text: string) => string,
+): ChallengeResearch | undefined {
+  const direct = researchFor(claim.claimId, research);
+  if (direct) return direct;
+  const prefix = claim.legacyId + '-c';
+  const claimKey = normalize(claim.text);
+  for (const entry of research) {
+    if (!entry.claimId.startsWith(prefix)) continue;
+    if (!/^\d+$/.test(entry.claimId.slice(prefix.length))) continue;
+    const legacyText = legacyTexts.get(entry.claimId);
+    if (legacyText === undefined) continue;
+    const legacyKey = normalize(legacyText);
+    // Exact sentence match, or the same sentence carried inside a legacy multi-sentence claim.
+    if (legacyKey === claimKey) return entry;
+    if (claimKey.length >= 40 && legacyKey.includes(claimKey)) return entry;
+  }
+  return undefined;
+}
+
+export type AdjudicationRelationship =
+  | 'DIRECT_SUPPORT'
+  | 'DIRECT_CONTRADICTION'
+  | 'PARTIAL_SUPPORT'
+  | 'SCOPE_OR_POPULATION_MISMATCH'
+  | 'CONTEXT_ONLY'
+  | 'INSUFFICIENT_EVIDENCE';
+
+export interface AdjudicationDimensions {
+  endpoint: 'match' | 'mismatch' | 'unknown';
+  measure: 'match' | 'mismatch' | 'unknown';
+  population: 'match' | 'mismatch' | 'unknown';
+  window: 'match' | 'mismatch' | 'unknown';
+  jurisdiction: 'match' | 'mismatch' | 'unknown';
+  revision: 'match' | 'mismatch' | 'unknown';
+}
+
+export interface ChallengeAdjudication {
+  claimId: string;
+  adjudicatedAt: string;
+  adjudicatedBy: string;
+  priorOutcome: ChallengeOutcome;
+  correctedOutcome: ChallengeOutcome;
+  relationship: AdjudicationRelationship;
+  dimensions: AdjudicationDimensions;
+  reason: string;
+  sources: ChallengeSource[];
+  preservesPriorRecord: boolean;
+}
+
+export function adjudicationFor(claimId: string, adjudications: ChallengeAdjudication[]): ChallengeAdjudication | undefined {
+  return adjudications.find((entry) => entry.claimId === claimId);
+}
+
+export function adjudicationForClaim(
+  claim: { claimId: string; legacyId: string; text: string },
+  adjudications: ChallengeAdjudication[],
+  legacyTexts: Map<string, string>,
+  normalize: (text: string) => string,
+): ChallengeAdjudication | undefined {
+  const direct = adjudicationFor(claim.claimId, adjudications);
+  if (direct) return direct;
+  const prefix = claim.legacyId + '-c';
+  const claimKey = normalize(claim.text);
+  for (const entry of adjudications) {
+    if (!entry.claimId.startsWith(prefix)) continue;
+    if (!/^\d+$/.test(entry.claimId.slice(prefix.length))) continue;
+    const legacyText = legacyTexts.get(entry.claimId);
+    if (legacyText === undefined) continue;
+    const legacyKey = normalize(legacyText);
+    if (legacyKey === claimKey) return entry;
+    if (claimKey.length >= 40 && legacyKey.includes(claimKey)) return entry;
+  }
+  return undefined;
+}
+
+/**
+ * Deterministic adjudication: the same endpoint, measure, population, window,
+ * jurisdiction and revision must be compared. A boolean flag alone never
+ * decides; contradictions on a different endpoint are insufficient evidence.
+ */
+export function adjudicateFinding(
+  assessment: 'supports' | 'partial' | 'unrelated' | 'contradicts',
+  dimensions: AdjudicationDimensions,
+): AdjudicationRelationship {
+  if (assessment === 'unrelated') return 'INSUFFICIENT_EVIDENCE';
+  if (assessment === 'contradicts') {
+    return dimensions.endpoint === 'match' ? 'DIRECT_CONTRADICTION' : 'INSUFFICIENT_EVIDENCE';
+  }
+  if (assessment === 'partial') return 'PARTIAL_SUPPORT';
+  const values = [dimensions.endpoint, dimensions.measure, dimensions.population, dimensions.window, dimensions.jurisdiction, dimensions.revision];
+  if (values.every((value) => value === 'match')) return 'DIRECT_SUPPORT';
+  if (dimensions.population === 'mismatch' || dimensions.jurisdiction === 'mismatch') return 'SCOPE_OR_POPULATION_MISMATCH';
+  if (values.some((value) => value === 'mismatch')) return 'PARTIAL_SUPPORT';
+  return 'CONTEXT_ONLY';
+}
+
 export function authorityHeuristic(url: string): number {
   const host = hostOf(url);
   if (host.endsWith('rbi.org.in') || host.endsWith('sebi.gov.in') || host.endsWith('irdai.gov.in')) return 19;
