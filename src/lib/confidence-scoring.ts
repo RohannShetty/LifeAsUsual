@@ -29,6 +29,73 @@ export type ConfidenceRecommendation =
   | 'rewrite-or-hold'
   | 'hold';
 
+export type ArtifactRelationship = 'supports' | 'contradicts' | 'qualifies' | 'contextual';
+export type RetrievalMethod = 'browser-fetch' | 'http-fetch' | 'pdf-extract' | 'manual-transcription';
+export type FreshnessStatus = 'current' | 'stale' | 'superseded' | 'unknown';
+export type ArtifactVerification = 'unverified' | 'spot-checked' | 'independently-verified';
+
+/**
+ * A single actual retrieval event. A URL in the inventory is not retrieval;
+ * only a record with a stored relevant passage, exact locator and retrieval
+ * metadata counts toward the retrieved-passage requirement.
+ */
+export interface EvidenceArtifact {
+  claimId: string;
+  sourceId: string;
+  /** URL as listed in the source record. */
+  sourceUrl: string;
+  /** URL after redirects, as actually fetched. */
+  canonicalUrl: string;
+  publisher: string;
+  issuingAuthority: string;
+  jurisdiction: string;
+  docType: string;
+  publicationDate?: string;
+  effectiveDate?: string;
+  /** ISO-8601 retrieval timestamp. */
+  retrievedAt: string;
+  /** e.g. 'http-200', 'browser-rendered', 'http-404', 'fetch-failed'. */
+  retrievalStatus: string;
+  /** Exact page, section, paragraph or table locator. */
+  locator: string;
+  /** Short claim-relevant extracted passage. Empty means nothing retrieved. */
+  passage: string;
+  /** Hex hash of the retrieved content snapshot. */
+  contentHash: string;
+  relationship: ArtifactRelationship;
+  retrievalMethod: RetrievalMethod;
+  freshness: FreshnessStatus;
+  verificationStatus: ArtifactVerification;
+}
+
+export type EvidenceLevel = 'passage-verified' | 'metadata-only' | 'none';
+
+const SUCCESSFUL_RETRIEVAL = /^(http-[23]|browser-rendered|pdf-extracted)/;
+
+/** Artifacts that genuinely satisfy the retrieved-passage requirement. */
+export function passageVerifiedArtifacts(claimId: string, artifacts: EvidenceArtifact[]): EvidenceArtifact[] {
+  return artifacts.filter(
+    (artifact) =>
+      artifact.claimId === claimId &&
+      (artifact.relationship === 'supports' || artifact.relationship === 'qualifies') &&
+      artifact.locator?.trim().length >= 4 &&
+      artifact.passage?.trim().length >= 20 &&
+      SUCCESSFUL_RETRIEVAL.test(artifact.retrievalStatus) &&
+      artifact.freshness !== 'superseded',
+  );
+}
+
+export function evidenceLevelFor(
+  claimId: string,
+  artifacts: EvidenceArtifact[],
+  hasMetadataSource: boolean,
+): EvidenceLevel {
+  if (passageVerifiedArtifacts(claimId, artifacts).length > 0) return 'passage-verified';
+  if (hasMetadataSource) return 'metadata-only';
+  return 'none';
+}
+
+
 export interface ClaimConfidenceInput {
   claimId: string;
   risk: ClaimRisk;
@@ -39,8 +106,12 @@ export interface ClaimConfidenceInput {
   corroboration: number;
   contradictionHandling: number;
   traceability: number;
-  /** A retrieved passage/section/page directly supporting the wording. */
+  /** Metadata indicates a supporting source exists (URL + locator on record).
+   * This is NOT retrieval. Only qualifying retrieval artifacts satisfy the
+   * retrieved-passage requirement; without them the level is metadata-only. */
   hasRetrievedPassage: boolean;
+  /** Actual retrieval records. Absent or empty means metadata-only at best. */
+  retrievalArtifacts?: EvidenceArtifact[];
   hasUnresolvedContradiction: boolean;
   /** Passing qualified-human verification covering this claim revision. */
   hasQualifiedReview: boolean;
@@ -54,6 +125,10 @@ export interface ClaimConfidence {
   risk: ClaimRisk;
   total: number;
   band: ConfidenceBand;
+  /** passage-verified requires a qualifying retrieval artifact; otherwise
+   * metadata-only (or none). Metadata-only can never share the status of
+   * passage-verified evidence. */
+  evidenceLevel: EvidenceLevel;
   holds: string[];
   recommendation: ConfidenceRecommendation;
   factors: Record<keyof typeof CONFIDENCE_WEIGHTS, number>;
@@ -94,8 +169,12 @@ export function scoreClaim(input: ClaimConfidenceInput): ClaimConfidence {
     input.contradictionHandling +
     input.traceability;
 
+  const artifacts = input.retrievalArtifacts ?? [];
+  const evidenceLevel = evidenceLevelFor(input.claimId, artifacts, input.hasRetrievedPassage);
+
   const holds: string[] = [];
-  if (!input.hasRetrievedPassage) holds.push('no-retrieved-passage');
+  if (evidenceLevel === 'none') holds.push('no-retrieved-passage');
+  else if (evidenceLevel === 'metadata-only') holds.push('passage-retrieval-pending');
   if (input.hasUnresolvedContradiction) holds.push('unresolved-contradiction');
   if (!input.adversarialReviewed) holds.push('adversarial-review-pending');
   if (
@@ -133,6 +212,7 @@ export function scoreClaim(input: ClaimConfidenceInput): ClaimConfidence {
     risk: input.risk,
     total,
     band,
+    evidenceLevel,
     holds,
     recommendation,
     factors: {

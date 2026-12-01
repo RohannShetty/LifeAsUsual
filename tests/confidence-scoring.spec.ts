@@ -2,11 +2,36 @@ import { expect, test } from '@playwright/test';
 import {
   assessChapter,
   bandFor,
+  evidenceLevelFor,
   scoreClaim,
   type ClaimConfidenceInput,
+  type EvidenceArtifact,
 } from '../src/lib/confidence-scoring';
 
-const base = (overrides: Partial<ClaimConfidenceInput> = {}): ClaimConfidenceInput => ({
+const artifact = (overrides: Partial<EvidenceArtifact> = {}): EvidenceArtifact => ({
+  claimId: 'test-claim',
+  sourceId: 'fixture-doc',
+  sourceUrl: 'https://example.org/test/document',
+  canonicalUrl: 'https://example.org/test/document',
+  publisher: 'Fixture publisher',
+  issuingAuthority: 'Fixture authority',
+  jurisdiction: 'IN',
+  docType: 'guidance-page',
+  retrievedAt: '2026-12-01T00:00:00.000Z',
+  retrievalStatus: 'http-200',
+  locator: 'Section 3: Example process',
+  passage: 'A synthetic retrieved passage supporting the claim wording.',
+  contentHash: 'fixture-hash',
+  relationship: 'supports',
+  retrievalMethod: 'http-fetch',
+  freshness: 'current',
+  verificationStatus: 'unverified',
+  ...overrides,
+});
+
+const base = (overrides: Partial<ClaimConfidenceInput> = {}): ClaimConfidenceInput => {
+  const claimId = overrides.claimId ?? 'test-claim';
+  return {
   claimId: 'test-claim',
   risk: 'low',
   sourceAuthority: 18,
@@ -17,11 +42,13 @@ const base = (overrides: Partial<ClaimConfidenceInput> = {}): ClaimConfidenceInp
   contradictionHandling: 9,
   traceability: 5,
   hasRetrievedPassage: true,
+  retrievalArtifacts: [artifact({ claimId })],
   hasUnresolvedContradiction: false,
   hasQualifiedReview: false,
   adversarialReviewed: true,
   ...overrides,
-});
+};
+};
 
 test.describe('confidence scoring model (synthetic fixtures)', () => {
   test('bands follow the approved 90/80/65 cutoffs', () => {
@@ -43,7 +70,8 @@ test.describe('confidence scoring model (synthetic fixtures)', () => {
   });
 
   test('a missing passage holds the claim regardless of the total', () => {
-    const result = scoreClaim(base({ hasRetrievedPassage: false }));
+    const result = scoreClaim(base({ hasRetrievedPassage: false, retrievalArtifacts: [] }));
+    expect(result.evidenceLevel).toBe('none');
     expect(result.holds).toContain('no-retrieved-passage');
     expect(result.recommendation).toBe('hold');
   });
@@ -105,6 +133,31 @@ test.describe('confidence scoring model (synthetic fixtures)', () => {
     });
     expect(chapter.lowestCritical).toBe(weak.total);
     expect(chapter.state).toBe('hold');
+  });
+
+  test('metadata-only evidence never shares passage-verified status', () => {
+    const result = scoreClaim(base({ retrievalArtifacts: [] }));
+    expect(result.total).toBe(90);
+    expect(result.evidenceLevel).toBe('metadata-only');
+    expect(result.holds).toContain('passage-retrieval-pending');
+    expect(result.recommendation).toBe('hold');
+  });
+
+  test('a failed, superseded or empty retrieval does not verify a claim', () => {
+    expect(evidenceLevelFor('x', [artifact({ claimId: 'x' })], true)).toBe('passage-verified');
+    expect(evidenceLevelFor('x', [artifact({ claimId: 'x', retrievalStatus: 'http-404' })], true)).toBe(
+      'metadata-only',
+    );
+    expect(evidenceLevelFor('x', [artifact({ claimId: 'x', freshness: 'superseded' })], true)).toBe(
+      'metadata-only',
+    );
+    expect(evidenceLevelFor('x', [artifact({ claimId: 'x', passage: 'too short' })], true)).toBe(
+      'metadata-only',
+    );
+    expect(evidenceLevelFor('x', [], false)).toBe('none');
+    const failed = scoreClaim(base({ retrievalArtifacts: [artifact({ retrievalStatus: 'http-404' })] }));
+    expect(failed.evidenceLevel).toBe('metadata-only');
+    expect(failed.holds).toContain('passage-retrieval-pending');
   });
 
   test('out-of-range factors fail fast instead of silently capping', () => {
