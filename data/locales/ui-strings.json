@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "locales": {
     "en-IN": {
       "code": "en-IN",
@@ -9,6 +9,14 @@
       "englishName": "English (India)",
       "script": "Latin",
       "coverageStatus": "pilot-active",
+      "review": {
+        "status": "source",
+        "method": "Authored as the English source strings for this codebase.",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "sourceLocale": null,
+        "note": "English (India) is the source language, so these strings are not a translation. This record does not claim expert sign-off of the wording."
+      },
       "strings": {
         "navChapters": "Chapters",
         "navGuides": "Guides",
@@ -45,6 +53,14 @@
       "englishName": "Hindi (India)",
       "script": "Devanagari",
       "coverageStatus": "pilot-foundation",
+      "review": {
+        "status": "unverified",
+        "method": "machine-drafted, no independent review",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "sourceLocale": "en-IN",
+        "note": "Machine-drafted pilot strings. No named reviewer, review date or independent review is recorded; treat every Hindi string as unverified."
+      },
       "strings": {
         "navChapters": "अध्याय",
         "navGuides": "मार्गदर्शिकाएँ",
@@ -81,6 +97,14 @@
       "englishName": "Marathi (India)",
       "script": "Devanagari",
       "coverageStatus": "pilot-foundation",
+      "review": {
+        "status": "unverified",
+        "method": "machine-drafted, no independent review",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "sourceLocale": "en-IN",
+        "note": "Machine-drafted pilot strings. No named reviewer, review date or independent review is recorded; treat every Marathi string as unverified."
+      },
       "strings": {
         "navChapters": "प्रकरणे",
         "navGuides": "मार्गदर्शक",

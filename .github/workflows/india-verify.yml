@@ -46,6 +46,9 @@ jobs:
       - name: Type-check Astro project
         run: npm run check
 
+      - name: Verify locale review provenance
+        run: npm run verify:locales -- --check && node --experimental-strip-types --test tests/verify-locales.test.mjs
+
       - name: Build the site
         run: npm run build
 
