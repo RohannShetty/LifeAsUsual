@@ -29,6 +29,8 @@ export interface OfflinePackManifest {
 export interface TrustSummary {
   eligibleHelpRoutes: Set<string>;
   ownerSelfReviewHelpRoutes?: Set<string>;
+  /** High/critical help routes without independent qualified review for this revision. */
+  specialistReviewRequiredHelpRoutes: Set<string>;
   reviewedGuideRoutes: Set<string>;
   approvedChecklistCount: number;
 }
@@ -231,6 +233,14 @@ export function evaluatePackEligibility(pack: OfflinePack, trust?: TrustSummary)
         };
       }
       continue;
+    }
+
+    if (trust.specialistReviewRequiredHelpRoutes.has(route)) {
+      return {
+        eligibility: 'awaiting-review',
+        reason: 'Awaiting independent qualified review — high-risk claims cannot be downloaded offline until the current revision has the required specialist review.',
+        ownerSelfReviewOnly: Boolean(trust.ownerSelfReviewHelpRoutes?.has(route))
+      };
     }
 
     if (trust.eligibleHelpRoutes.has(route)) {
