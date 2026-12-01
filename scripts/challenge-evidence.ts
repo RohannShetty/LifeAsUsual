@@ -9,10 +9,10 @@ import {
 import type { EditionTipExtraction, TipExtraction } from '../src/lib/claim-extraction';
 import { normalizeClaim } from '../src/lib/claim-extraction';
 import {
-  adjudicationForClaim,
+  adjudicationMatchForClaim,
   authorityHeuristic,
   challengeClaim,
-  researchForClaim,
+  researchMatchForClaim,
   type ChallengeAdjudication,
   type ChallengeOutcome,
   type ChallengeRecord,
@@ -104,9 +104,26 @@ const reviewedAt = new Date().toISOString();
 const challenges: ChallengeRecord[] = [];
 const scores: ClaimConfidence[] = [];
 for (const { claim } of batch) {
-  const record = challengeClaim(claim, artifacts, reviewedAt, researchForClaim(claim, research, legacyTexts, normalizeClaim));
+  const researchMatch = researchMatchForClaim(claim, research, legacyTexts, normalizeClaim);
+  const record = challengeClaim(claim, artifacts, reviewedAt, researchMatch?.record);
+  if (researchMatch && researchMatch.fromClaimId !== claim.claimId) {
+    record.issues.push('cross-edition ' + researchMatch.matchKind + ' research carryover from ' + researchMatch.fromClaimId + ' — manual review preserved; applies provisionally');
+  }
   // Adjudication corrections supersede the outcome but preserve the prior record.
-  const correction = adjudicationForClaim(claim, adjudications, legacyTexts, normalizeClaim);
+  const correctionMatch = adjudicationMatchForClaim(claim, adjudications, legacyTexts, normalizeClaim);
+  const correction = correctionMatch?.record;
+  if (correctionMatch && correctionMatch.fromClaimId !== claim.claimId) {
+    record.issues.push('cross-edition ' + correctionMatch.matchKind + ' adjudication carryover from ' + correctionMatch.fromClaimId + ' — manual review preserved; applies provisionally');
+  }
+  // An ambiguous containment carryover can never underwrite an adversarial pass.
+  if (
+    record.outcome === 'PASSED' &&
+    ((researchMatch && researchMatch.fromClaimId !== claim.claimId && researchMatch.matchKind === 'containment') ||
+      (correctionMatch && correctionMatch.fromClaimId !== claim.claimId && correctionMatch.matchKind === 'containment'))
+  ) {
+    record.outcome = 'QUALIFIED';
+    record.issues.push('capped from PASSED: sole cross-edition link is containment, manual review preserved');
+  }
   if (correction && correction.preservesPriorRecord) {
     record.outcome = correction.correctedOutcome;
     record.issues.push('adjudication ' + correction.relationship + ': ' + correction.reason);

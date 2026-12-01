@@ -8,6 +8,15 @@ This ledger is the recovery checkpoint for an interrupted run. It records the
 current master, what merged, exact-head evidence, unmerged work, and the next
 safe action. It is not a release declaration.
 
+## Phase 2D run — 1 December 2026 (matcher, batches 02/03, travel slice, offline packs)
+
+- **Start of run:** local `e998031` already at origin/master; production smoke 7/7 routes 200.
+- **Unmerged evidence:** matcher fixture suite + M-2/M-5 fixes + carryover provenance (`src/lib/evidence-challenge.ts`, `scripts/challenge-evidence.ts`, `tests/evidence-cross-edition.spec.ts`, `reports/evidence/cross-edition-validation.md`); batch 02 + batch 03 retrieve/challenge with human-review annotations; travel slice 14-step pack (`scripts/retrieve-slice.ts`, `reports/evidence/slice-travel-21*.md/json`); M-1/M-4 inspected (fail-closed/conservative, no change).
+- **Unmerged product:** offline packs (`data/offline-packs.json`, `src/lib/offline-packs.ts`, `public/sw.js`, `src/pages/offline.astro`, `tests/offline-packs*.spec.ts`, `tests/sw-offline-assets.test.mjs`); refreshed perf baseline (localhost variance noted).
+- **Checks on branch:** astro check 0 errors; node --test green except pre-existing Windows-CRLF `verify-actions-pinned` env failure (CI-untouched files, Linux CI unaffected); 756 Playwright tests green, 0 failed (full run cut by 600s timeout; all 37 spec files covered, 7 node-test .mjs files covered separately).
+- **PR74/75:** #74 stale base (`4dd52d7`), #75 CONFLICTING (`53f616b`) with per-file resolution analysis; both stay draft pending qualified reviews. Stray ch5 branch untouched.
+- **Next safe action:** split evidence/product PRs, exact-head CI, merge only if green; then register deep-link enrichment before any batch re-run; qualified reviews remain the gating dependency.
+
 ## Fix pass — 1 December 2026 (final-review findings, one pass, TDD)
 
 Final review (fresh reviewer): 100 + 4 + 24 specs green in review sandbox; tsc clean.

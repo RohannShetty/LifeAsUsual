@@ -1,0 +1,41 @@
+{
+  "$comment": "Slice-travel-21 claim-specific source associations. Each URL comes from the tip bibliography in data/en-in/chapters/21-travel-and-abroad-safety.json or from an official page reached through it. addressesClaim is unknown until the retrieval pass extracts a passage; unassigned entries stay tip-level.",
+  "associations": [
+    {
+      "claimId": "21-1:india:38eb8e45:c2",
+      "claimShort": "No Indian law forbids travel under an advisory; no immigration stop on that ground.",
+      "urls": ["https://www.mea.gov.in/", "https://www.madad.gov.in/"],
+      "rationale": "Negative claim: support can only come from advisory wording framed as guidance without any prohibition or exit-control language. MEA advisory pages and MADAD (the mission-help portal) are the authoritative places such wording would appear."
+    },
+    {
+      "claimId": "21-2:india:d9f46bfa:c1",
+      "claimShort": "Consular officer can issue an emergency certificate, contact police/hospital, inform family.",
+      "urls": ["https://www.mea.gov.in/", "https://www.madad.gov.in/", "https://www.mea.gov.in/indian-missions-abroad.htm"],
+      "rationale": "MADAD portal describes mission services to Indians abroad; CPV/missions pages describe emergency certificates and consular help. Tip bibliography sources."
+    },
+    {
+      "claimId": "21-2:india:d9f46bfa:c2",
+      "claimShort": "A consulate cannot override local law or pay a fine.",
+      "urls": ["https://www.mea.gov.in/", "https://www.madad.gov.in/"],
+      "rationale": "Consular limitation statements appear on MEA/MADad guidance about what missions cannot do. Tip bibliography sources."
+    },
+    {
+      "claimId": "21-13:india:0109d409:c1",
+      "claimShort": "Prohibited items seized/destroyed; undeclared item confiscated with penalty under Customs Act 1962.",
+      "urls": ["https://www.cbic.gov.in/", "https://www.indiacode.nic.in/"],
+      "rationale": "Register-associated candidates: CBIC baggage/customs guidance and the India Code statute text."
+    },
+    {
+      "claimId": "21-13:india:0109d409:c2",
+      "claimShort": "Plant Quarantine Order 2003 under DIP Act 1914 lists permit-required imports; enforced by plant protection service.",
+      "urls": ["https://ppqs.gov.in/", "https://www.indiacode.nic.in/"],
+      "rationale": "Register-associated candidates: PPQS (the enforcing plant protection service) and the India Code statute text."
+    },
+    {
+      "claimId": "21-13:india:0109d409:c3",
+      "claimShort": "Baggage governed by Customs Act 1962 and Baggage Rules; undeclared goods confiscated, penalty assessed by officer.",
+      "urls": ["https://www.cbic.gov.in/", "https://www.indiacode.nic.in/"],
+      "rationale": "Register-associated candidates: CBIC baggage-rules guidance and the India Code statute text."
+    }
+  ]
+}

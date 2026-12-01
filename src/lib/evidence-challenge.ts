@@ -143,28 +143,61 @@ export function researchFor(claimId: string, research: ChallengeResearch[]): Cha
  * against a legacy claim ID applies to an India-edition claim only when the
  * legacy claim text matches (normalized). Fixed-in-India claims naturally
  * find no counterpart and stay out of the India batch.
+ *
+ * `containment` matches are provisional: the India sentence survives inside
+ * a longer legacy sentence, but surrounding qualifiers may differ, so
+ * callers must preserve manual review instead of treating the carryover
+ * as verified. See reports/evidence/cross-edition-validation.md.
  */
+export type CrossEditionMatchKind = 'direct' | 'exact' | 'containment';
+
+export interface CrossEditionMatch<T> {
+  record: T;
+  matchKind: CrossEditionMatchKind;
+  fromClaimId: string;
+}
+
+function findCrossEdition<T>(
+  claim: { claimId: string; legacyId: string; text: string },
+  records: T[],
+  idOf: (record: T) => string,
+  direct: T | undefined,
+  legacyTexts: Map<string, string>,
+  normalize: (text: string) => string,
+): CrossEditionMatch<T> | undefined {
+  if (direct) return { record: direct, matchKind: 'direct', fromClaimId: claim.claimId };
+  const prefix = claim.legacyId + '-c';
+  const claimKey = normalize(claim.text);
+  for (const record of records) {
+    const id = idOf(record);
+    if (!id.startsWith(prefix)) continue;
+    if (!/^\d+$/.test(id.slice(prefix.length))) continue;
+    const legacyText = legacyTexts.get(id);
+    if (legacyText === undefined) continue;
+    const legacyKey = normalize(legacyText);
+    // Exact sentence match, or the same sentence carried inside a legacy multi-sentence claim.
+    if (legacyKey === claimKey) return { record, matchKind: 'exact', fromClaimId: id };
+    if (claimKey.length >= 40 && legacyKey.includes(claimKey)) return { record, matchKind: 'containment', fromClaimId: id };
+  }
+  return undefined;
+}
+
+export function researchMatchForClaim(
+  claim: { claimId: string; legacyId: string; text: string },
+  research: ChallengeResearch[],
+  legacyTexts: Map<string, string>,
+  normalize: (text: string) => string,
+): CrossEditionMatch<ChallengeResearch> | undefined {
+  return findCrossEdition(claim, research, (entry) => entry.claimId, researchFor(claim.claimId, research), legacyTexts, normalize);
+}
+
 export function researchForClaim(
   claim: { claimId: string; legacyId: string; text: string },
   research: ChallengeResearch[],
   legacyTexts: Map<string, string>,
   normalize: (text: string) => string,
 ): ChallengeResearch | undefined {
-  const direct = researchFor(claim.claimId, research);
-  if (direct) return direct;
-  const prefix = claim.legacyId + '-c';
-  const claimKey = normalize(claim.text);
-  for (const entry of research) {
-    if (!entry.claimId.startsWith(prefix)) continue;
-    if (!/^\d+$/.test(entry.claimId.slice(prefix.length))) continue;
-    const legacyText = legacyTexts.get(entry.claimId);
-    if (legacyText === undefined) continue;
-    const legacyKey = normalize(legacyText);
-    // Exact sentence match, or the same sentence carried inside a legacy multi-sentence claim.
-    if (legacyKey === claimKey) return entry;
-    if (claimKey.length >= 40 && legacyKey.includes(claimKey)) return entry;
-  }
-  return undefined;
+  return researchMatchForClaim(claim, research, legacyTexts, normalize)?.record;
 }
 
 export type AdjudicationRelationship =
@@ -201,26 +234,22 @@ export function adjudicationFor(claimId: string, adjudications: ChallengeAdjudic
   return adjudications.find((entry) => entry.claimId === claimId);
 }
 
+export function adjudicationMatchForClaim(
+  claim: { claimId: string; legacyId: string; text: string },
+  adjudications: ChallengeAdjudication[],
+  legacyTexts: Map<string, string>,
+  normalize: (text: string) => string,
+): CrossEditionMatch<ChallengeAdjudication> | undefined {
+  return findCrossEdition(claim, adjudications, (entry) => entry.claimId, adjudicationFor(claim.claimId, adjudications), legacyTexts, normalize);
+}
+
 export function adjudicationForClaim(
   claim: { claimId: string; legacyId: string; text: string },
   adjudications: ChallengeAdjudication[],
   legacyTexts: Map<string, string>,
   normalize: (text: string) => string,
 ): ChallengeAdjudication | undefined {
-  const direct = adjudicationFor(claim.claimId, adjudications);
-  if (direct) return direct;
-  const prefix = claim.legacyId + '-c';
-  const claimKey = normalize(claim.text);
-  for (const entry of adjudications) {
-    if (!entry.claimId.startsWith(prefix)) continue;
-    if (!/^\d+$/.test(entry.claimId.slice(prefix.length))) continue;
-    const legacyText = legacyTexts.get(entry.claimId);
-    if (legacyText === undefined) continue;
-    const legacyKey = normalize(legacyText);
-    if (legacyKey === claimKey) return entry;
-    if (claimKey.length >= 40 && legacyKey.includes(claimKey)) return entry;
-  }
-  return undefined;
+  return adjudicationMatchForClaim(claim, adjudications, legacyTexts, normalize)?.record;
 }
 
 /**
@@ -240,7 +269,13 @@ export function adjudicateFinding(
     }
     return 'DIRECT_CONTRADICTION';
   }
-  if (assessment === 'partial') return 'PARTIAL_SUPPORT';
+  if (assessment === 'partial') {
+    if (dimensions.endpoint !== 'match') return 'INSUFFICIENT_EVIDENCE';
+    if (dimensions.population === 'mismatch' || dimensions.jurisdiction === 'mismatch') {
+      return 'SCOPE_OR_POPULATION_MISMATCH';
+    }
+    return 'PARTIAL_SUPPORT';
+  }
   const values = [dimensions.endpoint, dimensions.measure, dimensions.population, dimensions.window, dimensions.jurisdiction, dimensions.revision];
   if (values.every((value) => value === 'match')) return 'DIRECT_SUPPORT';
   if (dimensions.population === 'mismatch' || dimensions.jurisdiction === 'mismatch') return 'SCOPE_OR_POPULATION_MISMATCH';
