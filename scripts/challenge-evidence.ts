@@ -18,6 +18,7 @@ import {
   type ChallengeRecord,
   type ChallengeResearch,
 } from '../src/lib/evidence-challenge';
+import { selectEvidenceBatch } from '../src/lib/evidence-selection';
 
 /**
  * Independent adversarial challenge (first slice).
@@ -45,8 +46,12 @@ function readJson<T extends object>(file: string): T {
 }
 
 const args = process.argv.slice(2);
+const claimIdsArg = args.find((arg) => arg.startsWith('--claim-ids='));
+const requestedClaimIds = claimIdsArg === undefined
+  ? undefined
+  : claimIdsArg.slice('--claim-ids='.length).split(',').map((id) => id.trim());
 const limitArg = args.find((arg) => arg.startsWith('--limit='));
-const limit = limitArg ? Number.parseInt(limitArg.split('=')[1], 10) : 25;
+const limit = limitArg ? Number.parseInt(limitArg.split('=')[1], 10) : requestedClaimIds?.length ?? 25;
 const riskArg = args.find((arg) => arg.startsWith('--risk='));
 const onlyRisk = riskArg ? riskArg.split('=')[1].split(',') : ['critical', 'high'];
 
@@ -91,14 +96,13 @@ const offset = offsetArg ? Number.parseInt(offsetArg.split('=')[1], 10) : 0;
 const labelArg = args.find((arg) => arg.startsWith('--label='));
 const label = labelArg ? labelArg.split('=')[1] : 'batch-01';
 
-const ranked = register
-  .flatMap((entry) => entry.claims.map((claim) => ({ entry, claim })))
-  .filter(({ claim }) => onlyRisk.includes(claim.risk) && claim.sourceCandidates.length > 0);
-const riskOrder = { critical: 0, high: 1, medium: 2, low: 3 } as const;
-ranked.sort((a, b) => riskOrder[a.claim.risk] - riskOrder[b.claim.risk]);
-const size = Number.isFinite(limit) ? limit : 25;
-const start = Number.isFinite(offset) && offset > 0 ? offset : 0;
-const batch = ranked.slice(start, start + size);
+const ranked = register.flatMap((entry) => entry.claims.map((claim) => ({ entry, claim })));
+const batch = selectEvidenceBatch(ranked, {
+  claimIds: requestedClaimIds,
+  riskLevels: onlyRisk,
+  offset,
+  limit,
+});
 
 const reviewedAt = new Date().toISOString();
 const challenges: ChallengeRecord[] = [];
@@ -195,5 +199,8 @@ const lines = [
 ];
 fs.writeFileSync(path.join(outDir, reportFile), lines.join('\n'));
 
+if (requestedClaimIds !== undefined) {
+  console.log('challenge-evidence: exact claim selection ' + batch.map(({ claim }) => claim.claimId).join(', '));
+}
 console.log('challenge-evidence: ' + batch.length + ' challenged (' + JSON.stringify(byOutcome) + '), held ' + held + '/' + scores.length);
 console.log('wrote ' + outDir + '/' + recordFile + ', ' + outDir + '/' + reportFile);
