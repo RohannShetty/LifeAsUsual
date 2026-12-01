@@ -138,6 +138,14 @@ test.describe('offline guide trust requires a canonical publication record', () 
     const derived = deriveGuideOfflineTrust(policy, [{ route, lesson: guideLesson('low', false) }]);
     expect(derived.reviewedGuideRoutes.has(route)).toBe(true);
     expect(derived.specialistReviewRequiredGuideRoutes.has(route)).toBe(false);
+    const result = evaluatePackEligibility(guidePack(), {
+      eligibleHelpRoutes: new Set(),
+      reviewedGuideRoutes: derived.reviewedGuideRoutes,
+      specialistReviewRequiredHelpRoutes: new Set(),
+      specialistReviewRequiredGuideRoutes: derived.specialistReviewRequiredGuideRoutes,
+      approvedChecklistCount: 0
+    });
+    expect(result.eligibility).toBe('eligible');
   });
 });
 
