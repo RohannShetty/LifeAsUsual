@@ -1,7 +1,7 @@
 # LifeAsUsual — India-First Product Completion Plan (P0–P9)
 
 > **Status:** ACTIVE DELIVERY PLAN, not a claim of completion  
-> **Plan revision:** 2026-11-28 · baseline must be refreshed at each agent run  
+> **Plan revision:** 2026-12-01 · baseline refreshed after Phase 2D; refresh at each agent run  
 > **Repository:** https://github.com/RohannShetty/LifeAsUsual  
 > **Canonical goal:** https://github.com/RohannShetty/LifeAsUsual/issues/4  
 > **Approved roadmap:** `docs/india-first-roadmap.md`  
@@ -108,7 +108,24 @@ Where earlier wording in this file conflicts with these, this block wins: P0's p
 - **#102** (review fix pass, merged as `d39d40e`): I-1 scope symmetry, I-2 qualifying-research signal, I-3 retrieved adjudication sources, M-3 label fix; 232/232 green. Minors M-1/M-2/M-4/M-5 deferred in ledger.
 - **Release status:** unchanged — no P0–P9 gate closed, epic open, public promotion not authorized.
 
-### 0.2f Delivery snapshot 1 December 2026, phase 2D (matcher, batches 02/03, travel slice, offline packs; refresh before changing checkboxes)
+
+### 0.2g Delivery snapshot 1 December 2026 — Phase 2D completed
+
+- **Master/production:** `e5b1e3e` (`e5b1e3e638154991ebd19af19f7539be8477f259`) = `origin/master`. Post-merge India verification [46637142414](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46637142414) and Pages deployment [46637142476](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46637142476) both succeeded. Production smoke: 6/6 routes returned HTTP 200, including `/offline/`.
+- **Merged:** #104 as `af21b32` (cross-edition matcher, batch 02/03 evidence, travel-21 slice, test/device preparation); #105 as `e5b1e3e` (selective offline packs, stale warnings, honest offline states and refreshed performance baseline). Exact-head required checks passed before merge.
+- **Evidence inventory:** 4,756 LEGACY_SOURCE claims and 4,168 INDIA_PUBLICATION claims across 765 IDs. Cross-edition map: 1,748 carried, 3,008 absent and 2,420 new. These are mapping classifications, not verified claims or publication approvals.
+- **Batch 02:** 25/25 challenged; 0 passed; one suspected wrong-source machine contradiction on `6-30:c7` remains held for adjudication; remaining records remain held/pending according to per-claim evidence. Do not repeat retrieval until register deep-link enrichment changes the candidate set.
+- **Travel vertical slice:** 30 retrieval attempts; 0 verified passages; 8/8 claims held. It is a completed pipeline exercise, not an approved or published content slice.
+- **PWA/offline:** selective packs UI and service-worker pack caches shipped. Pack records disclose their current status; the packs are not evidence of approved content. Staleness warnings and honest unsaved/failed states are implemented. Audio packs remain unimplemented.
+- **Performance:** recorded bundle/LCP baseline is 157–202 KB and 420–1,064 ms under differing test conditions; do not compare values as a controlled before/after result unless conditions match.
+- **Tests:** reported 756 Playwright tests passed, 0 failed; evidence suite 232/232 green; Astro check had 0 errors; exact-head and post-merge CI passed. The pre-existing Windows-CRLF environment failure was outside files changed in this run and Linux CI remained green.
+- **Physical-device QA:** checklist expanded with pack-download scenarios; every actual-device row remains pending. No device test is claimed.
+- **Open high-risk drafts:** #74 remains draft, head `37e4966`, currently based on `e998031` and therefore behind final master `e5b1e3e`; exact checks reported green on its own head, but qualified financial/legal review remains outstanding. #75 remains untouched/conflicting on old base `53f616b`; no medical review is recorded. Neither is eligible to merge.
+- **Unsubmitted Chapter 5 branch:** `content/ch5-triage-batch-05-20261129` remains untouched pending owner confirmation.
+- **Release status:** all P0–P9 gates remain open; no public promotion authorized. Batch 04+ is deferred until register deep-link enrichment changes the candidate pool. Label-semantics correction requires its own editorial PR. Hindi/Marathi pilots, state overlays and audio remain outstanding.
+- **Next safe work:** (1) enrich claim-register sources with direct official deep links and section/page locators; (2) adjudicate the suspected M-4 wrong-source match and correct label semantics in a separate reviewed PR; (3) process a genuinely eligible low/medium-risk India-publication claim end-to-end; (4) finish offline-pack production acceptance, including asset completeness, cache refresh/removal and withdrawn-content handling; (5) continue product/localization work in parallel. Do not re-run batches against unchanged source candidates.
+
+### 0.2f Historical pre-merge snapshot 1 December 2026, phase 2D (matcher, batches 02/03, travel slice, offline packs; refresh before changing checkboxes)
 
 - **Master:** `e998031` (review fix pass + PR102 merge). Verified = origin/master; production smoke 7/7 routes 200 (incl. `/help/report-financial-cyber-fraud/`, `/checklists/`, `/offline/`, `/guides/home-emergency-equipment-checklist/`).
 - **Evidence (this cycle, unmerged):** cross-edition matcher validated with 12-fixture suite (`tests/evidence-cross-edition.spec.ts`, precision/recall 10/10 + ambiguous case locked to provisional `containment`); M-2/M-5 fixed, carryover provenance wired into the challenge runner with a PASSED-cap on containment (`reports/evidence/cross-edition-validation.md`). Batch 02 retrieved + challenged (25 claims: 0 passed, 1 machine-CONTRADICTED flagged as suspected wrong-source M-4 match on `6-30:c7`, 21 pending on gov-host blocks; annotated, all held). Batch 03 retrieved + challenged (25 critical: 0/0/0/5/20, all held; passages weak or mis-associated, homepage-candidate enrichment scheduled before any re-run). Travel slice (21-1/21-2/21-13) through all 14 pipeline steps: 30 honest attempts, 0 passages (JS shells, captcha, gov-host blocks), 8/8 HELD, publication not eligible; `evidenceGrade A` / `source-checked` label accuracy flagged for a separate editorial PR (`reports/evidence/slice-travel-21.md`). New `scripts/retrieve-slice.ts` targeted driver. Nothing published or reworded; no approval asserted.
