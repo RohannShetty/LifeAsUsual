@@ -17,7 +17,9 @@
         "kind": "factual",
         "risk": "low",
         "requiresStateEvidence": false,
-        "sourceCandidates": [],
+        "sourceCandidates": [
+          "https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries"
+        ],
         "sources": []
       },
       {
@@ -31,6 +33,7 @@
         "risk": "low",
         "requiresStateEvidence": false,
         "sourceCandidates": [
+          "https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries",
           "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813573"
         ],
         "sources": [
@@ -57,6 +60,7 @@
         "risk": "low",
         "requiresStateEvidence": false,
         "sourceCandidates": [
+          "https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries",
           "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813573"
         ],
         "sources": [
@@ -83,6 +87,7 @@
         "risk": "low",
         "requiresStateEvidence": false,
         "sourceCandidates": [
+          "https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries",
           "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813573"
         ],
         "sources": [
@@ -108,7 +113,9 @@
         "kind": "factual",
         "risk": "low",
         "requiresStateEvidence": false,
-        "sourceCandidates": [],
+        "sourceCandidates": [
+          "https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries"
+        ],
         "sources": []
       },
       {
@@ -122,6 +129,7 @@
         "risk": "low",
         "requiresStateEvidence": false,
         "sourceCandidates": [
+          "https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries",
           "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813573"
         ],
         "sources": [
@@ -147,7 +155,9 @@
         "kind": "factual",
         "risk": "low",
         "requiresStateEvidence": false,
-        "sourceCandidates": [],
+        "sourceCandidates": [
+          "https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries"
+        ],
         "sources": []
       },
       {
@@ -161,6 +171,7 @@
         "risk": "low",
         "requiresStateEvidence": false,
         "sourceCandidates": [
+          "https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries",
           "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813573"
         ],
         "sources": [
@@ -627,12 +638,23 @@
         "risk": "low",
         "requiresStateEvidence": false,
         "sourceCandidates": [
-          "https://doi.org/10.1016/S0140-6736(15)01225-8"
+          "https://doi.org/10.1016/S0140-6736(15)01225-8",
+          "https://doi.org/10.1016/S0140-6736(15"
         ],
         "sources": [
           {
             "url": "https://doi.org/10.1016/S0140-6736(15)01225-8",
             "citation": "Ettehad D et al. (2016). Blood pressure lowering for prevention of cardiovascular disease and death: a systematic review and meta-analysis. Lancet.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 10 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(15",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 10 with the claim",
             "citedByTip": true,
@@ -653,12 +675,23 @@
         "risk": "low",
         "requiresStateEvidence": false,
         "sourceCandidates": [
-          "https://doi.org/10.1016/S0140-6736(15)01225-8"
+          "https://doi.org/10.1016/S0140-6736(15)01225-8",
+          "https://doi.org/10.1016/S0140-6736(15"
         ],
         "sources": [
           {
             "url": "https://doi.org/10.1016/S0140-6736(15)01225-8",
             "citation": "Ettehad D et al. (2016). Blood pressure lowering for prevention of cardiovascular disease and death: a systematic review and meta-analysis. Lancet.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 10 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(15",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 10 with the claim",
             "citedByTip": true,
@@ -1151,7 +1184,9 @@
         "kind": "factual",
         "risk": "low",
         "requiresStateEvidence": false,
-        "sourceCandidates": [],
+        "sourceCandidates": [
+          "https://www.who.int/news-room/fact-sheets/detail/drowning"
+        ],
         "sources": []
       },
       {
@@ -1165,8 +1200,8 @@
         "risk": "low",
         "requiresStateEvidence": false,
         "sourceCandidates": [
-          "https://doi.org/10.1136/ip.2010.028688",
-          "https://www.who.int/news-room/fact-sheets/detail/drowning"
+          "https://www.who.int/news-room/fact-sheets/detail/drowning",
+          "https://doi.org/10.1136/ip.2010.028688"
         ],
         "sources": [
           {
@@ -1201,7 +1236,9 @@
         "kind": "factual",
         "risk": "low",
         "requiresStateEvidence": false,
-        "sourceCandidates": [],
+        "sourceCandidates": [
+          "https://www.who.int/news-room/fact-sheets/detail/drowning"
+        ],
         "sources": []
       }
     ],
@@ -3245,6 +3282,10 @@
       {
         "citation": "Ministry of Health and Family Welfare.",
         "url": "https://mohfw.gov.in/"
+      },
+      {
+        "citation": "uncited URL in tip bibliography",
+        "url": "https://doi.org/10.1016/S2215-0366(16"
       }
     ],
     "notes": []
@@ -4122,6 +4163,10 @@
       {
         "citation": "Rodger AJ, Cambiano V, Bruun T, et al. (2019). Risk of HIV transmission through condomless sex in serodifferent gay couples with the HIV-positive partner taking suppressive antiretroviral therapy (PARTNER): final results of a multicentre, prospective, observational study. The Lancet, 393(10189), 2428-2438.",
         "url": "https://doi.org/10.1016/S0140-6736(19)30418-0"
+      },
+      {
+        "citation": "uncited URL in tip bibliography",
+        "url": "https://doi.org/10.1016/S0140-6736(19"
       }
     ],
     "notes": []
@@ -6074,7 +6119,8 @@
         "sourceCandidates": [
           "https://doi.org/10.1056/NEJMoa1011205",
           "https://doi.org/10.1016/S0140-6736(15)00056-2",
-          "https://doi.org/10.1056/NEJMoa1506273"
+          "https://doi.org/10.1056/NEJMoa1506273",
+          "https://doi.org/10.1016/S0140-6736(15"
         ],
         "sources": [
           {
@@ -6100,6 +6146,16 @@
           {
             "url": "https://doi.org/10.1056/NEJMoa1506273",
             "citation": "Molina JM, Capitant C, Spire B, et al. (2015). On-demand preexposure prophylaxis in men at high risk for HIV-1 infection. New England Journal of Medicine, 373(23), 2237–2246.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 15 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(15",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 15 with the claim",
             "citedByTip": true,
@@ -6147,7 +6203,8 @@
         "requiresStateEvidence": false,
         "sourceCandidates": [
           "https://doi.org/10.1016/S0140-6736(15)00056-2",
-          "https://doi.org/10.1097/QAD.0000000000001145"
+          "https://doi.org/10.1097/QAD.0000000000001145",
+          "https://doi.org/10.1016/S0140-6736(15"
         ],
         "sources": [
           {
@@ -6165,6 +6222,16 @@
             "citation": "Fonner VA, Dalglish SL, Kennedy CE, et al. (2016). Effectiveness and safety of oral HIV preexposure prophylaxis for all populations. AIDS, 30(12), 1973–1983.",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 98 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(15",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 40 with the claim",
             "citedByTip": true,
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
@@ -6304,7 +6371,8 @@
           "https://doi.org/10.1016/S0140-6736(15)00056-2",
           "https://doi.org/10.1056/NEJMoa1506273",
           "https://doi.org/10.1097/QAD.0000000000001145",
-          "https://naco.mohfw.gov.in/living-with-hiv-aids/hotlines-helplines/"
+          "https://naco.mohfw.gov.in/living-with-hiv-aids/hotlines-helplines/",
+          "https://doi.org/10.1016/S0140-6736(15"
         ],
         "sources": [
           {
@@ -6352,6 +6420,16 @@
             "citation": "National AIDS Control Organisation. HIV/AIDS helplines: National AIDS Helpline 1097.",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 1097 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(15",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 7 with the claim",
             "citedByTip": true,
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
@@ -6583,7 +6661,12 @@
         "sources": []
       }
     ],
-    "unassignedSources": [],
+    "unassignedSources": [
+      {
+        "citation": "uncited URL in tip bibliography",
+        "url": "https://doi.org/10.1016/S0140-6736(17"
+      }
+    ],
     "notes": [
       "Edition marks this tip disputed or still verifying; extraction needs review."
     ]
@@ -7729,7 +7812,10 @@
           "https://doi.org/10.1001/jama.2021.23732",
           "https://doi.org/10.1016/S0140-6736(21)01637-8",
           "https://doi.org/10.1016/S0140-6736(21)01698-6",
-          "https://doi.org/10.1136/heartasia-2015-010674"
+          "https://doi.org/10.1136/heartasia-2015-010674",
+          "https://doi.org/10.1016/S0140-6736(13",
+          "https://doi.org/10.1016/S0140-6736(07",
+          "https://doi.org/10.1016/S0140-6736(21"
         ],
         "sources": [
           {
@@ -7821,6 +7907,36 @@
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
             "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(13",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 7 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(07",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 7 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(21",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 7 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
           }
         ]
       },
@@ -7905,7 +8021,10 @@
           "https://doi.org/10.1001/jama.2021.23732",
           "https://doi.org/10.1016/S0140-6736(21)01637-8",
           "https://doi.org/10.1016/S0140-6736(21)01698-6",
-          "https://doi.org/10.1136/heartasia-2015-010674"
+          "https://doi.org/10.1136/heartasia-2015-010674",
+          "https://doi.org/10.1016/S0140-6736(13",
+          "https://doi.org/10.1016/S0140-6736(07",
+          "https://doi.org/10.1016/S0140-6736(21"
         ],
         "sources": [
           {
@@ -7987,6 +8106,36 @@
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
             "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(13",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 16 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(07",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 16 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(21",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 16 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
           }
         ]
       }
@@ -8028,7 +8177,8 @@
           "https://doi.org/10.1001/jama.2019.20788",
           "https://doi.org/10.1016/S0140-6736(18)32111-1",
           "https://doi.org/10.1002/hep.29408",
-          "https://doi.org/10.1002/14651858.CD012143.pub3"
+          "https://doi.org/10.1002/14651858.CD012143.pub3",
+          "https://doi.org/10.1016/S0140-6736(18"
         ],
         "sources": [
           {
@@ -8074,6 +8224,16 @@
           {
             "url": "https://doi.org/10.1002/14651858.CD012143.pub3",
             "citation": "Jakobsen JC, Nielsen EE, Feinberg J, et al. (2017). Direct-acting antivirals for chronic hepatitis C. Cochrane Database of Systematic Reviews, CD012143.pub3.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 8 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(18",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 8 with the claim",
             "citedByTip": true,
@@ -8098,7 +8258,8 @@
           "https://doi.org/10.1001/jama.2019.20788",
           "https://doi.org/10.1016/S0140-6736(18)32111-1",
           "https://doi.org/10.1002/hep.29408",
-          "https://doi.org/10.1002/14651858.CD012143.pub3"
+          "https://doi.org/10.1002/14651858.CD012143.pub3",
+          "https://doi.org/10.1016/S0140-6736(18"
         ],
         "sources": [
           {
@@ -8144,6 +8305,16 @@
           {
             "url": "https://doi.org/10.1002/14651858.CD012143.pub3",
             "citation": "Jakobsen JC, Nielsen EE, Feinberg J, et al. (2017). Direct-acting antivirals for chronic hepatitis C. Cochrane Database of Systematic Reviews, CD012143.pub3.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 8 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(18",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 8 with the claim",
             "citedByTip": true,
@@ -8274,7 +8445,8 @@
           "https://doi.org/10.1016/S0140-6736(18)32111-1",
           "https://doi.org/10.1002/hep.29408",
           "https://doi.org/10.1002/14651858.CD012143.pub3",
-          "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c"
+          "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c",
+          "https://doi.org/10.1016/S0140-6736(18"
         ],
         "sources": [
           {
@@ -8310,6 +8482,16 @@
           {
             "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c",
             "citation": "World Health Organization (2026). Hepatitis C fact sheet.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 6 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(18",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 6 with the claim",
             "citedByTip": true,
@@ -8534,7 +8716,8 @@
           "https://doi.org/10.1001/jama.2020.1123",
           "https://doi.org/10.1001/jama.2019.20788",
           "https://doi.org/10.1016/S0140-6736(18)32111-1",
-          "https://doi.org/10.1002/14651858.CD012143.pub3"
+          "https://doi.org/10.1002/14651858.CD012143.pub3",
+          "https://doi.org/10.1016/S0140-6736(18"
         ],
         "sources": [
           {
@@ -8570,6 +8753,16 @@
           {
             "url": "https://doi.org/10.1002/14651858.CD012143.pub3",
             "citation": "Jakobsen JC, Nielsen EE, Feinberg J, et al. (2017). Direct-acting antivirals for chronic hepatitis C. Cochrane Database of Systematic Reviews, CD012143.pub3.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 18 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(18",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 18 with the claim",
             "citedByTip": true,
@@ -8686,7 +8879,8 @@
           "https://doi.org/10.1001/jama.2019.20788",
           "https://doi.org/10.1016/S0140-6736(18)32111-1",
           "https://doi.org/10.1002/hep.29408",
-          "https://doi.org/10.1002/14651858.CD012143.pub3"
+          "https://doi.org/10.1002/14651858.CD012143.pub3",
+          "https://doi.org/10.1016/S0140-6736(18"
         ],
         "sources": [
           {
@@ -8732,6 +8926,16 @@
           {
             "url": "https://doi.org/10.1002/14651858.CD012143.pub3",
             "citation": "Jakobsen JC, Nielsen EE, Feinberg J, et al. (2017). Direct-acting antivirals for chronic hepatitis C. Cochrane Database of Systematic Reviews, CD012143.pub3.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 8 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(18",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 8 with the claim",
             "citedByTip": true,
@@ -10448,12 +10652,23 @@
         "risk": "low",
         "requiresStateEvidence": false,
         "sourceCandidates": [
-          "https://doi.org/10.1016/S0140-6736(10)61388-8"
+          "https://doi.org/10.1016/S0140-6736(10)61388-8",
+          "https://doi.org/10.1016/S0140-6736(10"
         ],
         "sources": [
           {
             "url": "https://doi.org/10.1016/S0140-6736(10)61388-8",
             "citation": "Oberg M et al. (2011). Worldwide burden of disease from exposure to second-hand smoke: a retrospective analysis of data from 192 countries. Lancet.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 40 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(10",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 40 with the claim",
             "citedByTip": true,
@@ -10474,12 +10689,23 @@
         "risk": "low",
         "requiresStateEvidence": false,
         "sourceCandidates": [
-          "https://doi.org/10.1016/S0140-6736(10)61388-8"
+          "https://doi.org/10.1016/S0140-6736(10)61388-8",
+          "https://doi.org/10.1016/S0140-6736(10"
         ],
         "sources": [
           {
             "url": "https://doi.org/10.1016/S0140-6736(10)61388-8",
             "citation": "Oberg M et al. (2011). Worldwide burden of disease from exposure to second-hand smoke: a retrospective analysis of data from 192 countries. Lancet.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 40 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(10",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 40 with the claim",
             "citedByTip": true,
@@ -10527,7 +10753,8 @@
         "requiresStateEvidence": false,
         "sourceCandidates": [
           "https://doi.org/10.1056/NEJMsa1211128",
-          "https://doi.org/10.1016/S0140-6736(10)61388-8"
+          "https://doi.org/10.1016/S0140-6736(10)61388-8",
+          "https://doi.org/10.1016/S0140-6736(10"
         ],
         "sources": [
           {
@@ -10543,6 +10770,16 @@
           {
             "url": "https://doi.org/10.1016/S0140-6736(10)61388-8",
             "citation": "Oberg M et al. (2011). Worldwide burden of disease from exposure to second-hand smoke: a retrospective analysis of data from 192 countries. Lancet.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 3 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(10",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 3 with the claim",
             "citedByTip": true,
@@ -10693,7 +10930,12 @@
         ]
       }
     ],
-    "unassignedSources": [],
+    "unassignedSources": [
+      {
+        "citation": "uncited URL in tip bibliography",
+        "url": "https://doi.org/10.1016/S0140-6736(10"
+      }
+    ],
     "notes": []
   },
   {
@@ -12105,7 +12347,8 @@
           "https://doi.org/10.1016/S2468-2667(21)00302-9",
           "https://doi.org/10.1093/eurjpc/zwad229",
           "https://doi.org/10.1001/jamainternmed.2015.0533",
-          "https://doi.org/10.1136/bmj.l4570"
+          "https://doi.org/10.1136/bmj.l4570",
+          "https://doi.org/10.1016/S2468-2667(21"
         ],
         "sources": [
           {
@@ -12141,6 +12384,16 @@
           {
             "url": "https://doi.org/10.1136/bmj.l4570",
             "citation": "Ekelund U et al. (2019). Dose-response associations between accelerometry measured physical activity and sedentary time and all cause mortality: systematic review and harmonised meta-analysis. BMJ.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 1 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2468-2667(21",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 1 with the claim",
             "citedByTip": true,
@@ -12306,7 +12559,9 @@
         "sourceCandidates": [
           "https://doi.org/10.1016/S0140-6736(15)01225-8",
           "https://doi.org/10.1016/S0140-6736(10)61350-5",
-          "https://doi.org/10.1093/eurheartj/eht295"
+          "https://doi.org/10.1093/eurheartj/eht295",
+          "https://doi.org/10.1016/S0140-6736(15",
+          "https://doi.org/10.1016/S0140-6736(10"
         ],
         "sources": [
           {
@@ -12332,6 +12587,26 @@
           {
             "url": "https://doi.org/10.1093/eurheartj/eht295",
             "citation": "Chowdhury R et al. (2013). Adherence to cardiovascular therapy: a meta-analysis of prevalence and clinical consequences. European Heart Journal.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 10 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(15",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 10 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(10",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 10 with the claim",
             "citedByTip": true,
@@ -12380,7 +12655,9 @@
         "sourceCandidates": [
           "https://doi.org/10.1016/S0140-6736(15)01225-8",
           "https://doi.org/10.1016/S0140-6736(10)61350-5",
-          "https://doi.org/10.1093/eurheartj/eht295"
+          "https://doi.org/10.1093/eurheartj/eht295",
+          "https://doi.org/10.1016/S0140-6736(15",
+          "https://doi.org/10.1016/S0140-6736(10"
         ],
         "sources": [
           {
@@ -12406,6 +12683,26 @@
           {
             "url": "https://doi.org/10.1093/eurheartj/eht295",
             "citation": "Chowdhury R et al. (2013). Adherence to cardiovascular therapy: a meta-analysis of prevalence and clinical consequences. European Heart Journal.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 10 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(15",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 10 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(10",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 10 with the claim",
             "citedByTip": true,
@@ -13031,12 +13328,23 @@
         "risk": "low",
         "requiresStateEvidence": false,
         "sourceCandidates": [
-          "https://doi.org/10.1016/S0140-6736(16)30370-1"
+          "https://doi.org/10.1016/S0140-6736(16)30370-1",
+          "https://doi.org/10.1016/S0140-6736(16"
         ],
         "sources": [
           {
             "url": "https://doi.org/10.1016/S0140-6736(16)30370-1",
             "citation": "Ekelund U et al. (2016). Does physical activity attenuate, or even eliminate, the detrimental association of sitting time with mortality? A harmonised meta-analysis of data from more than 1 million men and women. Lancet.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 4 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(16",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 4 with the claim",
             "citedByTip": true,
@@ -13071,7 +13379,8 @@
         "requiresStateEvidence": false,
         "sourceCandidates": [
           "https://doi.org/10.7326/M17-0212",
-          "https://doi.org/10.1016/S0140-6736(16)30370-1"
+          "https://doi.org/10.1016/S0140-6736(16)30370-1",
+          "https://doi.org/10.1016/S0140-6736(16"
         ],
         "sources": [
           {
@@ -13087,6 +13396,16 @@
           {
             "url": "https://doi.org/10.1016/S0140-6736(16)30370-1",
             "citation": "Ekelund U et al. (2016). Does physical activity attenuate, or even eliminate, the detrimental association of sitting time with mortality? A harmonised meta-analysis of data from more than 1 million men and women. Lancet.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 3 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(16",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 3 with the claim",
             "citedByTip": true,
@@ -13362,7 +13681,8 @@
           "https://doi.org/10.1016/S0140-6736(18)30134-X",
           "https://doi.org/10.1016/S0140-6736(18)31310-2",
           "https://doi.org/10.1001/jamanetworkopen.2023.6185",
-          "https://doi.org/10.1001/archinte.166.22.2437"
+          "https://doi.org/10.1001/archinte.166.22.2437",
+          "https://doi.org/10.1016/S0140-6736(18"
         ],
         "sources": [
           {
@@ -13400,6 +13720,16 @@
             "citation": "Di Castelnuovo A et al. (2006). Alcohol dosing and total mortality in men and women: an updated meta-analysis of 34 prospective studies. Archives of Internal Medicine.",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 34 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(18",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 4 with the claim",
             "citedByTip": true,
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
@@ -14760,6 +15090,10 @@
       {
         "citation": "Loomis D, Guyton KZ, Grosse Y, et al. (2016). Carcinogenicity of drinking coffee, mate, and very hot beverages. Lancet Oncology, 17(7), 877-878.",
         "url": "https://doi.org/10.1016/S1470-2045(16)30239-X"
+      },
+      {
+        "citation": "uncited URL in tip bibliography",
+        "url": "https://doi.org/10.1016/S1470-2045(16"
       }
     ],
     "notes": []
@@ -14841,7 +15175,8 @@
         "risk": "low",
         "requiresStateEvidence": false,
         "sourceCandidates": [
-          "https://doi.org/10.1016/S0140-6736(16)30175-1"
+          "https://doi.org/10.1016/S0140-6736(16)30175-1",
+          "https://doi.org/10.1016/S0140-6736(16"
         ],
         "sources": [
           {
@@ -14849,6 +15184,16 @@
             "citation": "Global BMI Mortality Collaboration (2016). Body-mass index and all-cause mortality: individual-participant-data meta-analysis of 239 prospective studies in four continents. Lancet.",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 30 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(16",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 40 with the claim",
             "citedByTip": true,
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
@@ -14904,7 +15249,8 @@
         "risk": "low",
         "requiresStateEvidence": false,
         "sourceCandidates": [
-          "https://doi.org/10.1016/S0140-6736(16)30175-1"
+          "https://doi.org/10.1016/S0140-6736(16)30175-1",
+          "https://doi.org/10.1016/S0140-6736(16"
         ],
         "sources": [
           {
@@ -14912,6 +15258,16 @@
             "citation": "Global BMI Mortality Collaboration (2016). Body-mass index and all-cause mortality: individual-participant-data meta-analysis of 239 prospective studies in four continents. Lancet.",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 30 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(16",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 40 with the claim",
             "citedByTip": true,
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
@@ -14980,12 +15336,23 @@
         "risk": "low",
         "requiresStateEvidence": false,
         "sourceCandidates": [
-          "https://doi.org/10.1016/S0140-6736(16)30175-1"
+          "https://doi.org/10.1016/S0140-6736(16)30175-1",
+          "https://doi.org/10.1016/S0140-6736(16"
         ],
         "sources": [
           {
             "url": "https://doi.org/10.1016/S0140-6736(16)30175-1",
             "citation": "Global BMI Mortality Collaboration (2016). Body-mass index and all-cause mortality: individual-participant-data meta-analysis of 239 prospective studies in four continents. Lancet.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 16 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(16",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 16 with the claim",
             "citedByTip": true,
@@ -15124,6 +15491,10 @@
       {
         "citation": "Dehghan M, Mente A, Rangarajan S, et al. (2018). Association of dairy intake with cardiovascular disease and mortality in 21 countries from five continents (PURE): a prospective cohort study. Lancet, 392(10161), 2288-2297.",
         "url": "https://doi.org/10.1016/S0140-6736(18)31812-9"
+      },
+      {
+        "citation": "uncited URL in tip bibliography",
+        "url": "https://doi.org/10.1016/S0140-6736(18"
       }
     ],
     "notes": [
@@ -17746,12 +18117,23 @@
         "risk": "low",
         "requiresStateEvidence": false,
         "sourceCandidates": [
-          "https://doi.org/10.1016/S2213-8587(15)00291-0"
+          "https://doi.org/10.1016/S2213-8587(15)00291-0",
+          "https://doi.org/10.1016/S2213-8587(15"
         ],
         "sources": [
           {
             "url": "https://doi.org/10.1016/S2213-8587(15)00291-0",
             "citation": "Diabetes Prevention Program Research Group (2015). Long-term effects of lifestyle intervention or metformin on diabetes development and microvascular complications over 15-year follow-up: the Diabetes Prevention Program Outcomes Study. Lancet Diabetes & Endocrinology, 3(11), 866-875.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 15 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2213-8587(15",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 15 with the claim",
             "citedByTip": true,
@@ -17775,7 +18157,10 @@
           "https://doi.org/10.1016/S2213-8587(14)70057-9",
           "https://doi.org/10.1016/S2213-8587(19)30093-2",
           "https://doi.org/10.1016/S2213-8587(15)00291-0",
-          "https://doi.org/10.2337/dc21-1046"
+          "https://doi.org/10.2337/dc21-1046",
+          "https://doi.org/10.1016/S2213-8587(14",
+          "https://doi.org/10.1016/S2213-8587(19",
+          "https://doi.org/10.1016/S2213-8587(15"
         ],
         "sources": [
           {
@@ -17817,6 +18202,36 @@
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
             "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2213-8587(14",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 21 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2213-8587(19",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 21 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2213-8587(15",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 21 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
           }
         ]
       },
@@ -17839,7 +18254,11 @@
           "https://doi.org/10.2337/dc21-1046",
           "https://doi.org/10.1056/NEJM200105033441801",
           "https://doi.org/10.1016/S0140-6736(06)69701-8",
-          "https://doi.org/10.1371/journal.pone.0005656"
+          "https://doi.org/10.1371/journal.pone.0005656",
+          "https://doi.org/10.1016/S2213-8587(14",
+          "https://doi.org/10.1016/S2213-8587(19",
+          "https://doi.org/10.1016/S2213-8587(15",
+          "https://doi.org/10.1016/S0140-6736(06"
         ],
         "sources": [
           {
@@ -17925,6 +18344,46 @@
           {
             "url": "https://doi.org/10.1371/journal.pone.0005656",
             "citation": "Uusitupa M, Peltonen M, Lindström J, et al. (2009). Ten-year mortality and cardiovascular morbidity in the Finnish Diabetes Prevention Study—secondary analysis of the randomized trial. PLoS ONE, 4(5), e5656.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 4 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2213-8587(14",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 4 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2213-8587(19",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 7 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2213-8587(15",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 7 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(06",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 4 with the claim",
             "citedByTip": true,
@@ -18198,7 +18657,8 @@
           "https://pubmed.ncbi.nlm.nih.gov/8118382/",
           "https://doi.org/10.1016/0140-6736(92)91528-G",
           "https://doi.org/10.1158/1940-6207.CAPR-13-0168",
-          "https://doi.org/10.1289/ehp.0901388"
+          "https://doi.org/10.1289/ehp.0901388",
+          "https://doi.org/10.1016/0140-6736(92"
         ],
         "sources": [
           {
@@ -18244,6 +18704,16 @@
           {
             "url": "https://doi.org/10.1289/ehp.0901388",
             "citation": "Liu Y, Wu F (2010). Global burden of aflatoxin-induced hepatocellular carcinoma: a risk assessment. Environmental Health Perspectives, 118(6), 818-824.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 2 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/0140-6736(92",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 2 with the claim",
             "citedByTip": true,
@@ -18303,7 +18773,8 @@
           "https://doi.org/10.1371/journal.pone.0132673",
           "https://doi.org/10.1016/S2666-5247(22)00026-X",
           "https://www.cfs.gov.hk/sc_chi/multimedia/multimedia_pub/multimedia_pub_fsf_148_01.html",
-          "https://www.icmr.gov.in/"
+          "https://www.icmr.gov.in/",
+          "https://doi.org/10.1016/S2666-5247(22"
         ],
         "sources": [
           {
@@ -18365,6 +18836,16 @@
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
             "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2666-5247(22",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 1 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
           }
         ]
       },
@@ -18408,7 +18889,8 @@
           "https://publications.iarc.who.int/119",
           "https://doi.org/10.1111/j.1349-7006.2009.01458.x",
           "https://doi.org/10.1371/journal.pone.0132673",
-          "https://doi.org/10.1016/S2666-5247(22)00026-X"
+          "https://doi.org/10.1016/S2666-5247(22)00026-X",
+          "https://doi.org/10.1016/S2666-5247(22"
         ],
         "sources": [
           {
@@ -18450,6 +18932,16 @@
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
             "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2666-5247(22",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 7 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
           }
         ]
       },
@@ -18467,7 +18959,8 @@
           "https://publications.iarc.who.int/119",
           "https://doi.org/10.1111/j.1349-7006.2009.01458.x",
           "https://doi.org/10.1371/journal.pone.0132673",
-          "https://doi.org/10.1016/S2666-5247(22)00026-X"
+          "https://doi.org/10.1016/S2666-5247(22)00026-X",
+          "https://doi.org/10.1016/S2666-5247(22"
         ],
         "sources": [
           {
@@ -18509,6 +19002,16 @@
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
             "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2666-5247(22",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 26 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
           }
         ]
       },
@@ -18540,7 +19043,8 @@
           "https://doi.org/10.1111/j.1349-7006.2009.01458.x",
           "https://doi.org/10.1371/journal.pone.0132673",
           "https://doi.org/10.1016/S2666-5247(22)00026-X",
-          "https://www.cfs.gov.hk/sc_chi/multimedia/multimedia_pub/multimedia_pub_fsf_148_01.html"
+          "https://www.cfs.gov.hk/sc_chi/multimedia/multimedia_pub/multimedia_pub_fsf_148_01.html",
+          "https://doi.org/10.1016/S2666-5247(22"
         ],
         "sources": [
           {
@@ -18586,6 +19090,16 @@
           {
             "url": "https://www.cfs.gov.hk/sc_chi/multimedia/multimedia_pub/multimedia_pub_fsf_148_01.html",
             "citation": "Centre for Food Safety, Hong Kong. Food Safety of Freshwater Fish Sashimi.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 1 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2666-5247(22",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 1 with the claim",
             "citedByTip": true,
@@ -19156,6 +19670,10 @@
       {
         "citation": "Ophir, Nass & Wagner (2009). Cognitive control in media multitaskers. PNAS.",
         "url": "https://doi.org/10.1073/pnas.0903620106"
+      },
+      {
+        "citation": "uncited URL in tip bibliography",
+        "url": "https://doi.org/10.1016/S1364-6613(03"
       }
     ],
     "notes": []
@@ -21998,7 +22516,8 @@
           "https://doi.org/10.1056/NEJMoa1606599",
           "https://doi.org/10.1001/jama.2017.7967",
           "https://doi.org/10.1016/S2213-2600(19)30198-5",
-          "https://doi.org/10.1001/jama.2022.20304"
+          "https://doi.org/10.1001/jama.2022.20304",
+          "https://doi.org/10.1016/S2213-2600(19"
         ],
         "sources": [
           {
@@ -22070,6 +22589,16 @@
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
             "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2213-2600(19",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 10 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
           }
         ]
       },
@@ -22091,7 +22620,8 @@
           "https://doi.org/10.1056/NEJMoa1606599",
           "https://doi.org/10.1001/jama.2017.7967",
           "https://doi.org/10.1016/S2213-2600(19)30198-5",
-          "https://doi.org/10.1001/jama.2022.20304"
+          "https://doi.org/10.1001/jama.2022.20304",
+          "https://doi.org/10.1016/S2213-2600(19"
         ],
         "sources": [
           {
@@ -22173,6 +22703,16 @@
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
             "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2213-2600(19",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 9 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
           }
         ]
       },
@@ -22243,7 +22783,8 @@
           "https://doi.org/10.1056/NEJMoa1606599",
           "https://doi.org/10.1001/jama.2017.7967",
           "https://doi.org/10.1016/S2213-2600(19)30198-5",
-          "https://doi.org/10.1001/jama.2022.20304"
+          "https://doi.org/10.1001/jama.2022.20304",
+          "https://doi.org/10.1016/S2213-2600(19"
         ],
         "sources": [
           {
@@ -22309,6 +22850,16 @@
           {
             "url": "https://doi.org/10.1001/jama.2022.20304",
             "citation": "US Preventive Services Task Force (2022). Screening for Obstructive Sleep Apnea in Adults: US Preventive Services Task Force Recommendation Statement. JAMA, 328(19), 1945-1950.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 10 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2213-2600(19",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 10 with the claim",
             "citedByTip": true,
@@ -22427,7 +22978,8 @@
           "https://doi.org/10.1056/NEJMoa1606599",
           "https://doi.org/10.1001/jama.2017.7967",
           "https://doi.org/10.1016/S2213-2600(19)30198-5",
-          "https://doi.org/10.1001/jama.2022.20304"
+          "https://doi.org/10.1001/jama.2022.20304",
+          "https://doi.org/10.1016/S2213-2600(19"
         ],
         "sources": [
           {
@@ -22509,6 +23061,16 @@
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
             "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2213-2600(19",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 2 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
           }
         ]
       }
@@ -22579,7 +23141,12 @@
         ]
       }
     ],
-    "unassignedSources": [],
+    "unassignedSources": [
+      {
+        "citation": "uncited URL in tip bibliography",
+        "url": "https://doi.org/10.1016/S0065-2601(06"
+      }
+    ],
     "notes": []
   },
   {
@@ -22601,12 +23168,23 @@
         "risk": "low",
         "requiresStateEvidence": false,
         "sourceCandidates": [
-          "https://doi.org/10.1016/S0065-2601(06)38002-1"
+          "https://doi.org/10.1016/S0065-2601(06)38002-1",
+          "https://doi.org/10.1016/S0065-2601(06"
         ],
         "sources": [
           {
             "url": "https://doi.org/10.1016/S0065-2601(06)38002-1",
             "citation": "Gollwitzer, P. M., & Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. Advances in Experimental Social Psychology, 38, 69–119.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 5 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0065-2601(06",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 5 with the claim",
             "citedByTip": true,
@@ -22636,6 +23214,10 @@
       {
         "citation": "Roth, S., Robbert, T., & Straus, L. (2015). On the sunk-cost effect in economic decision-making: A meta-analytic review. Business Research, 8(1), 99–138.",
         "url": "https://doi.org/10.1007/s40685-014-0014-8"
+      },
+      {
+        "citation": "uncited URL in tip bibliography",
+        "url": "https://doi.org/10.1016/0749-5978(85"
       }
     ],
     "notes": []
@@ -30060,7 +30642,8 @@
           "https://doi.org/10.1001/jama.2019.11889",
           "https://doi.org/10.1001/jamainternmed.2015.7148",
           "https://doi.org/10.1001/jama.2010.594",
-          "https://www.amazon.in/Uprise-D3-60K-Strip-12-Capsules/dp/B0CTF75V5S"
+          "https://www.amazon.in/Uprise-D3-60K-Strip-12-Capsules/dp/B0CTF75V5S",
+          "https://doi.org/10.1016/S2213-8587(21"
         ],
         "sources": [
           {
@@ -30142,6 +30725,16 @@
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
             "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2213-8587(21",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 5 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
           }
         ]
       },
@@ -30215,7 +30808,8 @@
           "https://doi.org/10.1001/jama.2019.11889",
           "https://doi.org/10.1001/jamainternmed.2015.7148",
           "https://doi.org/10.1001/jama.2010.594",
-          "https://www.amazon.in/Uprise-D3-60K-Strip-12-Capsules/dp/B0CTF75V5S"
+          "https://www.amazon.in/Uprise-D3-60K-Strip-12-Capsules/dp/B0CTF75V5S",
+          "https://doi.org/10.1016/S2213-8587(21"
         ],
         "sources": [
           {
@@ -30291,6 +30885,16 @@
           {
             "url": "https://www.amazon.in/Uprise-D3-60K-Strip-12-Capsules/dp/B0CTF75V5S",
             "citation": "Prices checked 21 October 2026: Uprise-D3 60K, strip of 12 capsules, ₹346.71 (Amazon.in)",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 3 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2213-8587(21",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 3 with the claim",
             "citedByTip": true,
@@ -32197,6 +32801,10 @@
       {
         "citation": "World Health Organization.",
         "url": "https://www.who.int/"
+      },
+      {
+        "citation": "uncited URL in tip bibliography",
+        "url": "https://doi.org/10.1016/S0140-6736(17"
       }
     ],
     "notes": []
@@ -35799,6 +36407,7 @@
         "risk": "critical",
         "requiresStateEvidence": false,
         "sourceCandidates": [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:16481635%20AND%20SRC:MED&resultType=core&format=json",
           "https://doi.org/10.1302/0301-620X.99B11.BJJ-2017-0271.R1",
           "https://doi.org/10.1002/jbm4.10705",
           "https://doi.org/10.1016/j.bone.2014.04.026",
@@ -62688,7 +63297,8 @@
         "requiresStateEvidence": false,
         "sourceCandidates": [
           "https://doi.org/10.1016/S0140-6736(14)60584-5",
-          "https://aiims.edu/index.php?id=167&lang=en&option=com_content&view=article"
+          "https://aiims.edu/index.php?id=167&lang=en&option=com_content&view=article",
+          "https://doi.org/10.1016/S0140-6736(14"
         ],
         "sources": [
           {
@@ -62706,6 +63316,16 @@
             "citation": "All India Institute of Medical Sciences, National Poisons Information Centre.",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 1 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(14",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 3 with the claim",
             "citedByTip": true,
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
@@ -62737,12 +63357,23 @@
         "risk": "low",
         "requiresStateEvidence": false,
         "sourceCandidates": [
-          "https://doi.org/10.1016/S0140-6736(14)60584-5"
+          "https://doi.org/10.1016/S0140-6736(14)60584-5",
+          "https://doi.org/10.1016/S0140-6736(14"
         ],
         "sources": [
           {
             "url": "https://doi.org/10.1016/S0140-6736(14)60584-5",
             "citation": "Emberson J, Lees KR, Lyden P, et al. (2014). Effect of treatment delay, age, and stroke severity on the effects of intravenous thrombolysis with alteplase for acute ischaemic stroke: a meta-analysis of individual patient data from randomised trials. Lancet, 384(9958), 1929-1935.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 3 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(14",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 3 with the claim",
             "citedByTip": true,
@@ -63036,7 +63667,8 @@
         "requiresStateEvidence": false,
         "sourceCandidates": [
           "https://doi.org/10.1161/STR.0000000000000366",
-          "https://doi.org/10.1016/S0140-6736(07)61448-2"
+          "https://doi.org/10.1016/S0140-6736(07)61448-2",
+          "https://doi.org/10.1016/S0140-6736(07"
         ],
         "sources": [
           {
@@ -63054,6 +63686,16 @@
             "citation": "Rothwell PM, Giles MF, Chandratheva A, et al. (2007). Effect of urgent treatment of transient ischaemic attack and minor stroke on early recurrent stroke (EXPRESS study): a prospective population-based sequential comparison. Lancet, 370(9596), 1432-1442.",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 32 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(07",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 6 with the claim",
             "citedByTip": true,
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
@@ -64039,6 +64681,10 @@
       {
         "citation": "Ministry of Health and Family Welfare.",
         "url": "https://mohfw.gov.in/"
+      },
+      {
+        "citation": "uncited URL in tip bibliography",
+        "url": "https://doi.org/10.1016/S0140-6736(98"
       }
     ],
     "notes": []
@@ -65640,6 +66286,10 @@
       {
         "citation": "National Disaster Management Authority.",
         "url": "https://ndma.gov.in/"
+      },
+      {
+        "citation": "uncited URL in tip bibliography",
+        "url": "https://doi.org/10.1016/s1047-2797(01"
       }
     ],
     "notes": [
@@ -66910,7 +67560,8 @@
         "risk": "critical",
         "requiresStateEvidence": false,
         "sourceCandidates": [
-          "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid,%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+          "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid,%20Resuscitation%20and%20Education%20Guidelines%202025.pdf",
+          "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid"
         ],
         "sources": [
           {
@@ -66918,6 +67569,16 @@
             "citation": "International Federation of Red Cross and Red Crescent Societies (2025). International First Aid, Resuscitation and Education Guidelines 2025, pp. 256–257, 267–268.",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 2025 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-entity-match",
+            "relevanceReason": "shares entity international with the claim",
             "citedByTip": true,
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
@@ -67009,7 +67670,8 @@
         "risk": "medium",
         "requiresStateEvidence": false,
         "sourceCandidates": [
-          "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid,%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+          "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid,%20Resuscitation%20and%20Education%20Guidelines%202025.pdf",
+          "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid"
         ],
         "sources": [
           {
@@ -67017,6 +67679,16 @@
             "citation": "International Federation of Red Cross and Red Crescent Societies (2025). International First Aid, Resuscitation and Education Guidelines 2025, pp. 301–302.",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 2025 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 20 with the claim",
             "citedByTip": true,
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
@@ -68721,7 +69393,9 @@
         "kind": "factual",
         "risk": "low",
         "requiresStateEvidence": false,
-        "sourceCandidates": [],
+        "sourceCandidates": [
+          "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/"
+        ],
         "sources": []
       },
       {
@@ -68734,7 +69408,9 @@
         "kind": "factual",
         "risk": "low",
         "requiresStateEvidence": false,
-        "sourceCandidates": [],
+        "sourceCandidates": [
+          "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/"
+        ],
         "sources": []
       },
       {
@@ -68747,7 +69423,9 @@
         "kind": "factual",
         "risk": "low",
         "requiresStateEvidence": false,
-        "sourceCandidates": [],
+        "sourceCandidates": [
+          "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/"
+        ],
         "sources": []
       },
       {
@@ -68760,7 +69438,9 @@
         "kind": "factual",
         "risk": "low",
         "requiresStateEvidence": false,
-        "sourceCandidates": [],
+        "sourceCandidates": [
+          "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/"
+        ],
         "sources": []
       },
       {
@@ -68773,7 +69453,9 @@
         "kind": "factual",
         "risk": "low",
         "requiresStateEvidence": false,
-        "sourceCandidates": [],
+        "sourceCandidates": [
+          "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/"
+        ],
         "sources": []
       },
       {
@@ -68786,7 +69468,9 @@
         "kind": "factual",
         "risk": "low",
         "requiresStateEvidence": false,
-        "sourceCandidates": [],
+        "sourceCandidates": [
+          "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/"
+        ],
         "sources": []
       }
     ],
@@ -68820,7 +69504,9 @@
         "kind": "factual",
         "risk": "low",
         "requiresStateEvidence": false,
-        "sourceCandidates": [],
+        "sourceCandidates": [
+          "https://www.cisa.gov/secure-our-world/use-strong-passwords"
+        ],
         "sources": []
       }
     ],
@@ -72765,7 +73451,8 @@
         "requiresStateEvidence": false,
         "sourceCandidates": [
           "https://doi.org/10.1016/s0022-5347(01)66321-3",
-          "https://www.nice.org.uk/guidance/ng118/chapter/Recommendations"
+          "https://www.nice.org.uk/guidance/ng118/chapter/Recommendations",
+          "https://doi.org/10.1016/s0022-5347(01"
         ],
         "sources": [
           {
@@ -72783,6 +73470,16 @@
             "citation": "National Institute for Health and Care Excellence (2019). Renal and ureteric stones: assessment and management. NICE guideline NG118, clause 1.8.1.",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 118 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/s0022-5347(01",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 3 with the claim",
             "citedByTip": true,
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
@@ -72827,12 +73524,23 @@
         "risk": "low",
         "requiresStateEvidence": false,
         "sourceCandidates": [
-          "https://doi.org/10.1016/s0022-5347(01)66321-3"
+          "https://doi.org/10.1016/s0022-5347(01)66321-3",
+          "https://doi.org/10.1016/s0022-5347(01"
         ],
         "sources": [
           {
             "url": "https://doi.org/10.1016/s0022-5347(01)66321-3",
             "citation": "Borghi L, Meschi T, Amato F, Briganti A, Novarini A, Giannini A (1996). Urinary volume, water and recurrences in idiopathic calcium nephrolithiasis: a 5-year randomized prospective study. The Journal of Urology, 155(3), 839-843.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 6 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/s0022-5347(01",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 6 with the claim",
             "citedByTip": true,
@@ -72854,7 +73562,8 @@
         "requiresStateEvidence": false,
         "sourceCandidates": [
           "https://doi.org/10.1016/s0022-5347(01)66321-3",
-          "https://www.nice.org.uk/guidance/ng118/chapter/Recommendations"
+          "https://www.nice.org.uk/guidance/ng118/chapter/Recommendations",
+          "https://doi.org/10.1016/s0022-5347(01"
         ],
         "sources": [
           {
@@ -72870,6 +73579,16 @@
           {
             "url": "https://www.nice.org.uk/guidance/ng118/chapter/Recommendations",
             "citation": "National Institute for Health and Care Excellence (2019). Renal and ureteric stones: assessment and management. NICE guideline NG118, clause 1.8.1.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 1 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/s0022-5347(01",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 1 with the claim",
             "citedByTip": true,
@@ -72931,7 +73650,9 @@
           "https://doi.org/10.1016/S0140-6736(18)32158-5",
           "https://doi.org/10.1002/acr.24180",
           "https://doi.org/10.1056/NEJMoa1710895",
-          "https://doi.org/10.1016/S0140-6736(20)32234-0"
+          "https://doi.org/10.1016/S0140-6736(20)32234-0",
+          "https://doi.org/10.1016/S0140-6736(18",
+          "https://doi.org/10.1016/S0140-6736(20"
         ],
         "sources": [
           {
@@ -72967,6 +73688,26 @@
           {
             "url": "https://doi.org/10.1016/S0140-6736(20)32234-0",
             "citation": "FAST Study Group (2020). Long-term cardiovascular safety of febuxostat compared with allopurinol in patients with gout (FAST): a multicentre, prospective, randomized, open-label, non-inferiority trial. Lancet, 396(10264), 1745-1757.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 6 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(18",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 6 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(20",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 6 with the claim",
             "citedByTip": true,
@@ -73030,7 +73771,9 @@
           "https://doi.org/10.1093/rheumatology/kez333",
           "https://doi.org/10.1002/acr.24180",
           "https://doi.org/10.1056/NEJMoa1710895",
-          "https://doi.org/10.1016/S0140-6736(20)32234-0"
+          "https://doi.org/10.1016/S0140-6736(20)32234-0",
+          "https://doi.org/10.1016/S0140-6736(18",
+          "https://doi.org/10.1016/S0140-6736(20"
         ],
         "sources": [
           {
@@ -73078,6 +73821,26 @@
             "citation": "FAST Study Group (2020). Long-term cardiovascular safety of febuxostat compared with allopurinol in patients with gout (FAST): a multicentre, prospective, randomized, open-label, non-inferiority trial. Lancet, 396(10264), 1745-1757.",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 2020 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(18",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 6 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(20",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 2 with the claim",
             "citedByTip": true,
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
@@ -73202,7 +73965,9 @@
           "https://doi.org/10.1093/rheumatology/kez333",
           "https://doi.org/10.1002/acr.24180",
           "https://doi.org/10.1056/NEJMoa1710895",
-          "https://doi.org/10.1016/S0140-6736(20)32234-0"
+          "https://doi.org/10.1016/S0140-6736(20)32234-0",
+          "https://doi.org/10.1016/S0140-6736(18",
+          "https://doi.org/10.1016/S0140-6736(20"
         ],
         "sources": [
           {
@@ -73248,6 +74013,26 @@
           {
             "url": "https://doi.org/10.1016/S0140-6736(20)32234-0",
             "citation": "FAST Study Group (2020). Long-term cardiovascular safety of febuxostat compared with allopurinol in patients with gout (FAST): a multicentre, prospective, randomized, open-label, non-inferiority trial. Lancet, 396(10264), 1745-1757.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 3 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(18",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 3 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(20",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 3 with the claim",
             "citedByTip": true,
@@ -73342,7 +74127,9 @@
           "https://doi.org/10.1093/rheumatology/kez333",
           "https://doi.org/10.1002/acr.24180",
           "https://doi.org/10.1056/NEJMoa1710895",
-          "https://doi.org/10.1016/S0140-6736(20)32234-0"
+          "https://doi.org/10.1016/S0140-6736(20)32234-0",
+          "https://doi.org/10.1016/S0140-6736(18",
+          "https://doi.org/10.1016/S0140-6736(20"
         ],
         "sources": [
           {
@@ -73394,6 +74181,26 @@
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
             "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(18",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 3 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(20",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 3 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
           }
         ]
       },
@@ -73411,7 +74218,9 @@
           "https://doi.org/10.1016/S0140-6736(18)32158-5",
           "https://doi.org/10.1002/acr.24180",
           "https://doi.org/10.1056/NEJMoa1710895",
-          "https://doi.org/10.1016/S0140-6736(20)32234-0"
+          "https://doi.org/10.1016/S0140-6736(20)32234-0",
+          "https://doi.org/10.1016/S0140-6736(18",
+          "https://doi.org/10.1016/S0140-6736(20"
         ],
         "sources": [
           {
@@ -73447,6 +74256,26 @@
           {
             "url": "https://doi.org/10.1016/S0140-6736(20)32234-0",
             "citation": "FAST Study Group (2020). Long-term cardiovascular safety of febuxostat compared with allopurinol in patients with gout (FAST): a multicentre, prospective, randomized, open-label, non-inferiority trial. Lancet, 396(10264), 1745-1757.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 6 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(18",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 6 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(20",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 6 with the claim",
             "citedByTip": true,
@@ -73471,7 +74300,9 @@
           "https://doi.org/10.1093/rheumatology/kez333",
           "https://doi.org/10.1002/acr.24180",
           "https://doi.org/10.1056/NEJMoa1710895",
-          "https://doi.org/10.1016/S0140-6736(20)32234-0"
+          "https://doi.org/10.1016/S0140-6736(20)32234-0",
+          "https://doi.org/10.1016/S0140-6736(18",
+          "https://doi.org/10.1016/S0140-6736(20"
         ],
         "sources": [
           {
@@ -73517,6 +74348,26 @@
           {
             "url": "https://doi.org/10.1016/S0140-6736(20)32234-0",
             "citation": "FAST Study Group (2020). Long-term cardiovascular safety of febuxostat compared with allopurinol in patients with gout (FAST): a multicentre, prospective, randomized, open-label, non-inferiority trial. Lancet, 396(10264), 1745-1757.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 2 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(18",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 7 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(20",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 2 with the claim",
             "citedByTip": true,
@@ -73632,7 +74483,8 @@
           "https://doi.org/10.1016/j.amjmed.2013.12.019",
           "https://doi.org/10.1056/NEJMoa035700",
           "https://doi.org/10.1016/S0140-6736(04)16000-5",
-          "https://doi.org/10.1136/bmj.k3951"
+          "https://doi.org/10.1136/bmj.k3951",
+          "https://doi.org/10.1016/S0140-6736(04"
         ],
         "sources": [
           {
@@ -73678,6 +74530,16 @@
           {
             "url": "https://doi.org/10.1136/bmj.k3951",
             "citation": "Major TJ, Topless RK, Dalbeth N, Merriman TR (2018). Evaluation of the diet wide contribution to serum urate levels: meta-analysis of population based cohorts. BMJ, 363, k3951.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 1 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(04",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 1 with the claim",
             "citedByTip": true,
@@ -73772,7 +74634,8 @@
           "https://doi.org/10.1016/j.amjmed.2013.12.019",
           "https://doi.org/10.1056/NEJMoa035700",
           "https://doi.org/10.1016/S0140-6736(04)16000-5",
-          "https://doi.org/10.1136/bmj.k3951"
+          "https://doi.org/10.1136/bmj.k3951",
+          "https://doi.org/10.1016/S0140-6736(04"
         ],
         "sources": [
           {
@@ -73818,6 +74681,16 @@
           {
             "url": "https://doi.org/10.1136/bmj.k3951",
             "citation": "Major TJ, Topless RK, Dalbeth N, Merriman TR (2018). Evaluation of the diet wide contribution to serum urate levels: meta-analysis of population based cohorts. BMJ, 363, k3951.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 1 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(04",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 1 with the claim",
             "citedByTip": true,
@@ -85441,12 +86314,23 @@
         "risk": "low",
         "requiresStateEvidence": false,
         "sourceCandidates": [
-          "https://doi.org/10.1016/S2542-5196(19)30215-3"
+          "https://doi.org/10.1016/S2542-5196(19)30215-3",
+          "https://doi.org/10.1016/S2542-5196(19"
         ],
         "sources": [
           {
             "url": "https://doi.org/10.1016/S2542-5196(19)30215-3",
             "citation": "Rojas-Rueda D, Nieuwenhuijsen MJ, Gascon M, Perez-Leon D, Mudu P (2019). Green spaces and mortality: a systematic review and meta-analysis of cohort studies. The Lancet Planetary Health, 3(11), e469-e477.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 0.1 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2542-5196(19",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 0.1 with the claim",
             "citedByTip": true,
@@ -85467,12 +86351,23 @@
         "risk": "low",
         "requiresStateEvidence": false,
         "sourceCandidates": [
-          "https://doi.org/10.1016/S2542-5196(19)30215-3"
+          "https://doi.org/10.1016/S2542-5196(19)30215-3",
+          "https://doi.org/10.1016/S2542-5196(19"
         ],
         "sources": [
           {
             "url": "https://doi.org/10.1016/S2542-5196(19)30215-3",
             "citation": "Rojas-Rueda D, Nieuwenhuijsen MJ, Gascon M, Perez-Leon D, Mudu P (2019). Green spaces and mortality: a systematic review and meta-analysis of cohort studies. The Lancet Planetary Health, 3(11), e469-e477.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 0.1 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2542-5196(19",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 0.1 with the claim",
             "citedByTip": true,
@@ -86148,7 +87043,8 @@
         "requiresStateEvidence": false,
         "sourceCandidates": [
           "https://doi.org/10.1016/S2468-2667(23)00306-7",
-          "https://censusindia.gov.in/"
+          "https://censusindia.gov.in/",
+          "https://doi.org/10.1016/S2468-2667(23"
         ],
         "sources": [
           {
@@ -86166,6 +87062,16 @@
             "citation": "Indian mortality context: Office of the Registrar General & Census Commissioner, India, Sample Registration System.",
             "relevance": "cited-entity-match",
             "relevanceReason": "shares entity indian with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2468-2667(23",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 4 with the claim",
             "citedByTip": true,
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
@@ -95717,7 +96623,8 @@
         "requiresStateEvidence": false,
         "sourceCandidates": [
           "https://doi.org/10.1136/bmj.321.7254.142",
-          "https://doi.org/10.1016/s0140-6736(98)08220-8"
+          "https://doi.org/10.1016/s0140-6736(98)08220-8",
+          "https://doi.org/10.1016/s0140-6736(98"
         ],
         "sources": [
           {
@@ -95739,6 +96646,16 @@
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
             "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/s0140-6736(98",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 36 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
           }
         ]
       },
@@ -95754,7 +96671,8 @@
         "requiresStateEvidence": false,
         "sourceCandidates": [
           "https://doi.org/10.1136/bmj.321.7254.142",
-          "https://doi.org/10.1016/s0140-6736(98)08220-8"
+          "https://doi.org/10.1016/s0140-6736(98)08220-8",
+          "https://doi.org/10.1016/s0140-6736(98"
         ],
         "sources": [
           {
@@ -95770,6 +96688,16 @@
           {
             "url": "https://doi.org/10.1016/s0140-6736(98)08220-8",
             "citation": "Dunn D, Wallon M, Peyron F, Petersen E, Peckham C, Gilbert R (1999). Mother-to-child transmission of toxoplasmosis: risk estimates for clinical counselling. Lancet, 353(9167), 1829-1833.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 6 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/s0140-6736(98",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 6 with the claim",
             "citedByTip": true,
@@ -95830,7 +96758,8 @@
         "requiresStateEvidence": false,
         "sourceCandidates": [
           "https://doi.org/10.1136/bmj.321.7254.142",
-          "https://doi.org/10.1016/s0140-6736(98)08220-8"
+          "https://doi.org/10.1016/s0140-6736(98)08220-8",
+          "https://doi.org/10.1016/s0140-6736(98"
         ],
         "sources": [
           {
@@ -95846,6 +96775,16 @@
           {
             "url": "https://doi.org/10.1016/s0140-6736(98)08220-8",
             "citation": "Dunn D, Wallon M, Peyron F, Petersen E, Peckham C, Gilbert R (1999). Mother-to-child transmission of toxoplasmosis: risk estimates for clinical counselling. Lancet, 353(9167), 1829-1833.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 1 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/s0140-6736(98",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 1 with the claim",
             "citedByTip": true,
@@ -98899,7 +99838,8 @@
         "sourceCandidates": [
           "https://doi.org/10.1001/jamapsychiatry.2017.0226",
           "https://doi.org/10.1016/S2215-0366(14)70224-X",
-          "https://doi.org/10.1521/psyc.2012.75.1.76"
+          "https://doi.org/10.1521/psyc.2012.75.1.76",
+          "https://doi.org/10.1016/S2215-0366(14"
         ],
         "sources": [
           {
@@ -98925,6 +99865,16 @@
           {
             "url": "https://doi.org/10.1521/psyc.2012.75.1.76",
             "citation": "Kristensen P et al. (2012). Bereavement and mental health after sudden and violent losses: a review. Psychiatry.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 1 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2215-0366(14",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 1 with the claim",
             "citedByTip": true,
@@ -99600,6 +100550,10 @@
       {
         "citation": "Stroebe M et al. (2007). Health outcomes of bereavement. Lancet.",
         "url": "https://doi.org/10.1016/S0140-6736(07)61816-9"
+      },
+      {
+        "citation": "uncited URL in tip bibliography",
+        "url": "https://doi.org/10.1016/S0140-6736(07"
       }
     ],
     "notes": []
@@ -101262,7 +102216,8 @@
         "sourceCandidates": [
           "https://doi.org/10.1016/S2589-7500(21)00135-7",
           "https://doi.org/10.1001/jamapediatrics.2020.0327",
-          "https://www.who.int/"
+          "https://www.who.int/",
+          "https://doi.org/10.1016/S2589-7500(21"
         ],
         "sources": [
           {
@@ -101288,6 +102243,16 @@
           {
             "url": "https://www.who.int/",
             "citation": "World Health Organization (2019). Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 2 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S2589-7500(21",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 2 with the claim",
             "citedByTip": true,
@@ -102709,7 +103674,8 @@
           "https://doi.org/10.1016/S0140-6736(21)00582-1",
           "https://doi.org/10.1016/j.cpr.2012.11.002",
           "https://doi.org/10.1007/s10567-005-2340-z",
-          "https://www.wcd.nic.in/"
+          "https://www.wcd.nic.in/",
+          "https://doi.org/10.1016/S0140-6736(21"
         ],
         "sources": [
           {
@@ -102757,6 +103723,16 @@
             "citation": "Juvenile Justice (Care and Protection of Children) Act, 2015.",
             "relevance": "cited-entity-match",
             "relevanceReason": "shares entity protection with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(21",
+            "citation": "uncited URL in tip bibliography",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 6 with the claim",
             "citedByTip": true,
             "discoveredIndependently": false,
             "addressesClaim": "unknown",
@@ -108304,7 +109280,8 @@
         "requiresStateEvidence": false,
         "sourceCandidates": [
           "https://doi.org/10.1002/14651858.CD000197.pub4",
-          "https://doi.org/10.1016/S0140-6736(15)60690-0"
+          "https://doi.org/10.1016/S0140-6736(15)60690-0",
+          "https://doi.org/10.1016/S0140-6736(15"
         ],
         "sources": [
           {
@@ -108320,6 +109297,16 @@
           {
             "url": "https://doi.org/10.1016/S0140-6736(15)60690-0",
             "citation": "AVERT Trial Collaboration group (2015). Efficacy and safety of very early mobilisation within 24 h of stroke onset (AVERT): a randomised controlled trial. Lancet, 386(9988):46-55.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 1 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(15",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 1 with the claim",
             "citedByTip": true,
@@ -108354,7 +109341,8 @@
         "requiresStateEvidence": false,
         "sourceCandidates": [
           "https://doi.org/10.1002/14651858.CD000197.pub4",
-          "https://doi.org/10.1016/S0140-6736(15)60690-0"
+          "https://doi.org/10.1016/S0140-6736(15)60690-0",
+          "https://doi.org/10.1016/S0140-6736(15"
         ],
         "sources": [
           {
@@ -108370,6 +109358,16 @@
           {
             "url": "https://doi.org/10.1016/S0140-6736(15)60690-0",
             "citation": "AVERT Trial Collaboration group (2015). Efficacy and safety of very early mobilisation within 24 h of stroke onset (AVERT): a randomised controlled trial. Lancet, 386(9988):46-55.",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 0 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0140-6736(15",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 0 with the claim",
             "citedByTip": true,
@@ -108550,7 +109548,12 @@
         "sources": []
       }
     ],
-    "unassignedSources": [],
+    "unassignedSources": [
+      {
+        "citation": "uncited URL in tip bibliography",
+        "url": "https://doi.org/10.1016/S0140-6736(23"
+      }
+    ],
     "notes": [
       "Edition marks this tip disputed or still verifying; extraction needs review."
     ]
@@ -108942,7 +109945,8 @@
         "sourceCandidates": [
           "https://doi.org/10.1038/sc.2017.64",
           "https://doi.org/10.1016/s0022-5347(05)67800-7",
-          "https://uroweb.org/guidelines/neuro-urology/chapter/the-guideline"
+          "https://uroweb.org/guidelines/neuro-urology/chapter/the-guideline",
+          "https://doi.org/10.1016/s0022-5347(05"
         ],
         "sources": [
           {
@@ -108968,6 +109972,16 @@
           {
             "url": "https://uroweb.org/guidelines/neuro-urology/chapter/the-guideline",
             "citation": "European Association of Urology (2026). EAU Guidelines on Neuro-Urology (Sections 3.3.8, 3.4.2.e, 3.5.1, 3.7).",
+            "relevance": "cited-number-match",
+            "relevanceReason": "shares figure 1 with the claim",
+            "citedByTip": true,
+            "discoveredIndependently": false,
+            "addressesClaim": "unknown",
+            "applicableToIndia": "unknown"
+          },
+          {
+            "url": "https://doi.org/10.1016/s0022-5347(05",
+            "citation": "uncited URL in tip bibliography",
             "relevance": "cited-number-match",
             "relevanceReason": "shares figure 1 with the claim",
             "citedByTip": true,
@@ -109268,6 +110282,10 @@
       {
         "citation": "21 CFR 201.326(a)(2)(iii)(A) Stomach bleeding warning.",
         "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-201/subpart-G/section-201.326"
+      },
+      {
+        "citation": "uncited URL in tip bibliography",
+        "url": "https://doi.org/10.1016/S0140-6736(13"
       }
     ],
     "notes": []

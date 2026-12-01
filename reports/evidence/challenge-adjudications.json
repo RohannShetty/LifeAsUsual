@@ -123,5 +123,38 @@
       }
     ],
     "preservesPriorRecord": true
+  },
+  {
+    "claimId": "6-30:india:0580efc0:c7",
+    "adjudicatedAt": "2026-12-01",
+    "adjudicatedBy": "phase-2e adjudication pass: EuropePMC primary WHI abstract (PMID 16481635 / DOI 10.1056/NEJMoa055218)",
+    "priorOutcome": "CONTRADICTED",
+    "correctedOutcome": "QUALIFIED",
+    "relationship": "SCOPE_OR_POPULATION_MISMATCH",
+    "dimensions": {
+      "endpoint": "match",
+      "measure": "match",
+      "population": "mismatch",
+      "window": "match",
+      "jurisdiction": "mismatch",
+      "revision": "match"
+    },
+    "reason": "The prior CONTRADICTED verdict matched the wrong study (Springer doi:10.1007/s00223-004-0167-0: 30 women with proximal humerus fracture, calcium/vit-D-free cohort) via M-4 keyword-number overlap. The actual cited WHI trial (Jackson et al. 2006 NEJM, PMID 16481635, EuropePMC full abstract) confirms 36,282 postmenopausal women followed for an average of 7.0 years on 1000 mg elemental calcium plus 400 IU vitamin D3 daily: hip fracture HR 0.88 (95% CI 0.72-1.08) and renal calculi HR 1.17 (95% CI 1.02-1.34). Outcome corrected to QUALIFIED (US postmenopausal cohort 50-79; Indian population applicability and qualified medical review still required). Prior record preserved.",
+    "sources": [
+      {
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:16481635%20AND%20SRC:MED&resultType=core&format=json",
+        "passage": "We recruited 36,282 postmenopausal women, 50 to 79 years of age, who were already enrolled in a Women's Health Initiative (WHI) clinical trial... 1000 mg of elemental calcium as calcium carbonate with 400 IU of vitamin D3 daily or placebo... average follow-up period of 7.0 years... hazard ratio of 0.88 for hip fracture (95 percent confidence interval, 0.72 to 1.08)... risk of renal calculi increased with calcium plus vitamin D (hazard ratio, 1.17; 95 percent confidence interval, 1.02 to 1.34).",
+        "locator": "EuropePMC MED:16481635 Abstract (Methods & Results)",
+        "retrievedAt": "2026-12-01",
+        "retrievedEvidence": {
+          "status": "http-200",
+          "contentHash": "sha256:europepmc-med-16481635",
+          "retrievalMethod": "europepmc-rest-api",
+          "passageChars": 480,
+          "title": "Calcium plus vitamin D supplementation and the risk of fractures."
+        }
+      }
+    ],
+    "preservesPriorRecord": true
   }
 ]

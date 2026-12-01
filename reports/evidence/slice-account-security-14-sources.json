@@ -1,0 +1,61 @@
+{
+  "slice": "account-security-14",
+  "associations": [
+    {
+      "claimId": "14-1:india:118735b7:c1",
+      "claimShort": "Phone pop-up 2FA blocks over 90% of phishing and account theft attempts.",
+      "urls": [
+        "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/"
+      ],
+      "rationale": "Direct Google Research publication page for Doerfler et al. (WWW '19) cited in tip 14-1."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c2",
+      "claimShort": "Knowledge-based questions block only around 10% of phishing/takeover attacks.",
+      "urls": [
+        "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/"
+      ],
+      "rationale": "Direct Google Research publication page for Doerfler et al. (WWW '19) cited in tip 14-1."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c3",
+      "claimShort": "Device verification (phone prompts / security keys) prevented >94% of phishing and 100% of automated hijacking across 350,000 attempts.",
+      "urls": [
+        "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/"
+      ],
+      "rationale": "Direct Google Research publication page for Doerfler et al. (WWW '19) cited in tip 14-1."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c4",
+      "claimShort": "Personal-question verification blocked only 10% of phishing and 73% of automated attempts.",
+      "urls": [
+        "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/"
+      ],
+      "rationale": "Direct Google Research publication page for Doerfler et al. (WWW '19) cited in tip 14-1."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c5",
+      "claimShort": "52% of real users failed to log in on their first try with verification prompts.",
+      "urls": [
+        "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/"
+      ],
+      "rationale": "Direct Google Research publication page for Doerfler et al. (WWW '19) cited in tip 14-1."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c6",
+      "claimShort": "97% of real users eventually gained access.",
+      "urls": [
+        "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/"
+      ],
+      "rationale": "Direct Google Research publication page for Doerfler et al. (WWW '19) cited in tip 14-1."
+    },
+    {
+      "claimId": "14-2:india:04035c6d:c1",
+      "claimShort": "Your email password must be unique (16+ characters, stored in a password manager) and never reused.",
+      "urls": [
+        "https://www.cisa.gov/secure-our-world/use-strong-passwords"
+      ],
+      "rationale": "Direct CISA Secure Our World guidance cited in tip 14-2."
+    }
+  ]
+}

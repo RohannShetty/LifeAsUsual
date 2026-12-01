@@ -933,5 +933,149 @@
     "sourceLanguage": "en",
     "verificationMethod": "keyword-plus-number assessment",
     "uncertainty": "PDF authority, date and supersession unchecked"
+  },
+  {
+    "claimId": "1-46:india:eaa85a5c:c12",
+    "sourceId": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251121701501.pdf",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251121701501.pdf",
+    "canonicalUrl": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251121701501.pdf",
+    "publisher": "parsed from retrieved PDF (authority check is a later pass)",
+    "issuingAuthority": "unknown",
+    "jurisdiction": "unknown",
+    "docType": "pdf",
+    "retrievedAt": "2026-12-01T12:28:53.109Z",
+    "retrievalStatus": "http-200",
+    "locator": "p.3 of parsed PDF text",
+    "passage": "Formulation of 4 Labour Codes The second National Commission on Labour had recommended that the existing Labour Laws should be broadly grouped into four/ five Labour Codes on functional basis. Accordingly, the Ministry of Labour & Employment started the exercise to rationalize, simplify and amalgamate the relevant provisions of the labour laws in four codes. The four Labour Codes were enacted afte",
+    "contentHash": "sha256:132efcf731ff0f33e69d94b49a997cb2486e02d097eebdcb251add2f2ee13e72",
+    "relationship": "qualifies",
+    "retrievalMethod": "pdf-extract",
+    "freshness": "unknown",
+    "verificationStatus": "unverified",
+    "retrievalState": "QUALIFIES",
+    "attempts": [
+      {
+        "url": "https://labour.gov.in/",
+        "canonicalUrl": "https://www.labour.gov.in/",
+        "status": "browser-http-403",
+        "adapter": "browser",
+        "contentType": "text/html",
+        "bytes": 0,
+        "error": "http-403",
+        "notedAt": "2026-12-01T12:28:43.448Z"
+      },
+      {
+        "url": "https://socialjustice.gov.in/schemes/37",
+        "canonicalUrl": "https://socialjustice.gov.in/schemes/37",
+        "status": "http-503",
+        "adapter": "http",
+        "contentType": "text/html; charset=iso-8859-1",
+        "bytes": 0,
+        "notedAt": "2026-12-01T12:28:47.643Z"
+      },
+      {
+        "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251121701501.pdf",
+        "canonicalUrl": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251121701501.pdf",
+        "status": "http-200",
+        "adapter": "pdf",
+        "contentType": "application/pdf",
+        "bytes": 0,
+        "notedAt": "2026-12-01T12:28:53.109Z"
+      }
+    ],
+    "candidatesExamined": 3,
+    "sourceLanguage": "en",
+    "verificationMethod": "keyword-plus-number assessment",
+    "uncertainty": "PDF authority, date and supersession unchecked"
+  },
+  {
+    "claimId": "1-46:india:eaa85a5c:c15",
+    "sourceId": "https://web.archive.org/web/20230611112004/https://www.cdc.gov/niosh/docs/86-110/default.html",
+    "sourceUrl": "https://web.archive.org/web/20230611112004/https://www.cdc.gov/niosh/docs/86-110/default.html",
+    "canonicalUrl": "https://web.archive.org/web/20230611112004/https://www.cdc.gov/niosh/docs/86-110/default.html",
+    "publisher": "rendered from retrieved page (authority check is a later pass)",
+    "issuingAuthority": "unknown",
+    "jurisdiction": "unknown",
+    "docType": "web-page",
+    "retrievedAt": "2026-12-01T12:28:59.035Z",
+    "retrievalStatus": "http-200",
+    "locator": "fetched page text near offset 12400 (6/12 keyword hits)",
+    "passage": "ns are not taken before entry is made. 2. Testing, Evaluation, and Monitoring All confined spaces should be TESTED by a qualified person before entry to determine whether the confined space atmosphere is safe for entry. Tests should be made for oxygen level, flammability, and known or suspected toxic substances. Evaluation of the confined space should consider the following: methods for isolating ",
+    "contentHash": "sha256:5fd9c5b285412d7361664274a4ea959a18a7668bfef1736437387e779691f8a7",
+    "relationship": "contradicts",
+    "retrievalMethod": "http-fetch",
+    "freshness": "unknown",
+    "verificationStatus": "unverified",
+    "retrievalState": "CONTRADICTS",
+    "attempts": [
+      {
+        "url": "https://mohfw.gov.in/",
+        "canonicalUrl": "https://www.mohfw.gov.in/",
+        "status": "browser-http-403",
+        "adapter": "browser",
+        "contentType": "text/html",
+        "bytes": 0,
+        "error": "http-403",
+        "notedAt": "2026-12-01T12:28:54.963Z"
+      },
+      {
+        "url": "https://www.who.int/",
+        "canonicalUrl": "https://www.who.int/",
+        "status": "http-200",
+        "adapter": "http",
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 4346,
+        "error": "no passage candidate in extracted text",
+        "notedAt": "2026-12-01T12:28:55.900Z"
+      },
+      {
+        "url": "https://web.archive.org/web/20230611112004/https://www.cdc.gov/niosh/docs/86-110/default.html",
+        "canonicalUrl": "https://web.archive.org/web/20230611112004/https://www.cdc.gov/niosh/docs/86-110/default.html",
+        "status": "http-200",
+        "adapter": "http",
+        "contentType": "text/html",
+        "bytes": 19536,
+        "notedAt": "2026-12-01T12:28:59.035Z"
+      }
+    ],
+    "candidatesExamined": 3,
+    "sourceLanguage": "en",
+    "verificationMethod": "keyword-plus-number assessment",
+    "uncertainty": "Source authority, date and supersession unchecked; machine assessment only"
+  },
+  {
+    "claimId": "5-1:india:425f6db4:c1",
+    "sourceId": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13374",
+    "sourceUrl": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13374",
+    "canonicalUrl": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13374",
+    "publisher": "rendered from retrieved page (authority check is a later pass)",
+    "issuingAuthority": "unknown",
+    "jurisdiction": "unknown",
+    "docType": "web-page",
+    "retrievedAt": "2026-12-01T12:29:08.269Z",
+    "retrievalStatus": "http-200",
+    "locator": "fetched page text near offset 4400 (9/12 keyword hits)",
+    "passage": "m the issuer. (e) Any modification in, or withdrawal of, an existing e-mandate shall require AFA validation by the issuer. 5. Processing of first transaction and subsequent recurring transactions (a) The first transaction under an e-mandate shall require AFA validation. If the first transaction is processed along with registration of the e-mandate, then AFA validation may be combined. (b) Payments",
+    "contentHash": "sha256:5ec68023a972b4787e00106bc5cdb890cf8e05fd8b251b3fd13959082adeb079",
+    "relationship": "qualifies",
+    "retrievalMethod": "http-fetch",
+    "freshness": "unknown",
+    "verificationStatus": "unverified",
+    "retrievalState": "QUALIFIES",
+    "attempts": [
+      {
+        "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13374",
+        "canonicalUrl": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13374",
+        "status": "http-200",
+        "adapter": "http",
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 12823,
+        "notedAt": "2026-12-01T12:29:08.269Z"
+      }
+    ],
+    "candidatesExamined": 1,
+    "sourceLanguage": "en",
+    "verificationMethod": "keyword-plus-number assessment",
+    "uncertainty": "Source authority, date and supersession unchecked; machine assessment only"
   }
 ]
