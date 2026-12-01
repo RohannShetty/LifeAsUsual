@@ -45,9 +45,9 @@ const manifestUrl = resolvePath('offline-packs-manifest.json');
               Last checked <time datetime={pack.verifiedDate}>{pack.verifiedDate}</time> · {pack.urls.length} pages
               <span data-pack-size></span>
             </p>
-            {pack.ownerSelfReviewOnly && pack.eligibility === 'eligible' && (
+            {pack.ownerSelfReviewOnly && (
               <p class="pack-meta" data-self-review-note>
-                Review disclosure: owner self-review only (not independent professional review).
+                Review disclosure: owner self-review only (not independent professional review). High-risk content remains unavailable offline until the required independent qualified review is recorded.
               </p>
             )}
             <div class="pack-warnings">

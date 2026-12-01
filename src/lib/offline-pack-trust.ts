@@ -24,6 +24,7 @@ interface RawChecklistPolicy {
 export function loadPackTrustSummary(): TrustSummary {
   const eligibleHelpRoutes = new Set<string>();
   const ownerSelfReviewHelpRoutes = new Set<string>();
+  const specialistReviewRequiredHelpRoutes = new Set<string>();
 
   for (const record of publications as RawPublicationRecord[]) {
     if (!record?.route || !record?.lesson) continue;
@@ -35,6 +36,23 @@ export function loadPackTrustSummary(): TrustSummary {
     if (record.lesson.humanApproval?.independent !== true) {
       ownerSelfReviewHelpRoutes.add(route);
     }
+
+    const highRiskClaimIds = record.lesson.claims
+      .filter((claim) => claim.risk === 'high' || claim.risk === 'critical')
+      .map((claim) => claim.id);
+    const hasQualifiedReview = highRiskClaimIds.length === 0 ||
+      (record.lesson.humanApproval?.independent === true &&
+        Boolean(record.lesson.humanApproval.qualification.trim()) &&
+        record.lesson.verification?.some((event) =>
+          event.method === 'qualified-human' &&
+          event.verdict === 'pass' &&
+          event.lessonRevision === record.lesson!.revision &&
+          event.reviewer.trim() &&
+          event.reportPath.trim() &&
+          highRiskClaimIds.every((claimId) => event.claimIds.includes(claimId))
+        ));
+
+    if (!hasQualifiedReview) specialistReviewRequiredHelpRoutes.add(route);
   }
 
   const reviewedGuideRoutes = new Set<string>();
@@ -50,6 +68,7 @@ export function loadPackTrustSummary(): TrustSummary {
   return {
     eligibleHelpRoutes,
     ownerSelfReviewHelpRoutes,
+    specialistReviewRequiredHelpRoutes,
     reviewedGuideRoutes,
     approvedChecklistCount
   };

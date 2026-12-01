@@ -27,6 +27,7 @@ const pack = (overrides: Record<string, unknown> = {}) => ({
 const trust: TrustSummary = {
   eligibleHelpRoutes: new Set(['/help/report-financial-cyber-fraud/']),
   ownerSelfReviewHelpRoutes: new Set(['/help/report-financial-cyber-fraud/']),
+  specialistReviewRequiredHelpRoutes: new Set(['/help/report-financial-cyber-fraud/']),
   reviewedGuideRoutes: new Set(['/guides/reviewed-guide/']),
   approvedChecklistCount: 0
 };
@@ -92,7 +93,7 @@ test.describe('offline pack manifest (pure)', () => {
     const now = new Date('2026-12-01T00:00:00.000Z');
     const views = offlinePackViews(shipped(), now, trust);
     expect(views.map((v) => [v.id, v.eligibility])).toEqual([
-      ['cyber-fraud-help', 'eligible'],
+      ['cyber-fraud-help', 'awaiting-review'],
       ['travel-preparation', 'awaiting-review'],
       ['checklists-shell', 'unavailable']
     ]);
@@ -104,6 +105,18 @@ test.describe('offline pack manifest (pure)', () => {
       packs: [pack({ state: 'human-reviewed', urls: ['guides/unreviewed/', 'offline/'] })]
     }).packs[0];
     expect(evaluatePackEligibility(unbacked, trust).eligibility).toBe('awaiting-review');
+
+    const lowRiskTrust: TrustSummary = {
+      eligibleHelpRoutes: new Set(['/help/low-risk-guide/']),
+      ownerSelfReviewHelpRoutes: new Set(['/help/low-risk-guide/']),
+      specialistReviewRequiredHelpRoutes: new Set(),
+      reviewedGuideRoutes: new Set(),
+      approvedChecklistCount: 0
+    };
+    const lowRiskPack = readOfflinePacks({
+      packs: [pack({ state: 'human-reviewed', urls: ['help/low-risk-guide/', 'offline/'] })]
+    }).packs[0];
+    expect(evaluatePackEligibility(lowRiskPack, lowRiskTrust).eligibility).toBe('eligible');
 
     const withdrawn = readOfflinePacks({
       packs: [pack({ state: 'withdrawn', urls: ['help/report-financial-cyber-fraud/'] })]
