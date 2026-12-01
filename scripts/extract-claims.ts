@@ -3,6 +3,7 @@ import path from 'node:path';
 import {
   enrichmentForClaim,
   mergeEnrichedCandidates,
+  mergeEnrichedRecords,
   type SourceEnrichmentRegister,
 } from '../src/lib/source-enrichment';
 import {
@@ -81,6 +82,7 @@ for (const indiaChapter of indiaLive) {
     for (const claim of extracted.claims) {
       const enriched = enrichmentForClaim(enrichmentRegister, claim.claimId, tip.id);
       if (enriched.length > 0) {
+        claim.sourceEnrichments = mergeEnrichedRecords(claim.sourceEnrichments ?? [], enriched);
         claim.sourceCandidates = mergeEnrichedCandidates(claim.sourceCandidates, enriched);
       }
     }
@@ -117,6 +119,16 @@ const countWithSources = (register: EditionTipExtraction[]): number =>
   register.reduce((sum, entry) => sum + entry.claims.filter((claim) => claim.sources.length > 0).length, 0);
 const countUnassigned = (register: EditionTipExtraction[]): number =>
   register.reduce((sum, entry) => sum + entry.unassignedSources.length, 0);
+const countEnrichmentRecords = (register: EditionTipExtraction[]): number =>
+  register.reduce((sum, entry) => sum + entry.claims.reduce(
+    (claimTotal, claim) => claimTotal + (claim.sourceEnrichments?.length ?? 0), 0
+  ), 0);
+const countContextualEnrichments = (register: EditionTipExtraction[]): number =>
+  register.reduce((sum, entry) => sum + entry.claims.reduce(
+    (claimTotal, claim) => claimTotal + (claim.sourceEnrichments ?? []).filter(
+      (source) => source.relationship === 'contextual-only'
+    ).length, 0
+  ), 0);
 const carriedTotal = crossEdition.reduce((sum, entry) => sum + entry.carriedForward.length, 0);
 const absentTotal = crossEdition.reduce((sum, entry) => sum + entry.absentInIndia.length, 0);
 const newTotal = crossEdition.reduce((sum, entry) => sum + entry.newInIndia.length, 0);
@@ -149,6 +161,8 @@ const report = [
     ', high ' + countRisk(indiaEdition, 'high') + ', medium ' + countRisk(indiaEdition, 'medium') +
     ', low ' + countRisk(indiaEdition, 'low') + ')',
   '- Claims with claim-specific source candidates: ' + countWithSources(indiaEdition),
+  '- Full source-register enrichment records retained on claims: ' + countEnrichmentRecords(indiaEdition),
+  '- Contextual-only enrichment records retained as provenance but excluded from support candidates: ' + countContextualEnrichments(indiaEdition),
   '- Unassigned bibliography entries (kept at tip level): ' + countUnassigned(indiaEdition),
   '',
   '## Cross-edition mapping (structural text match; defect labels come from adjudication)',

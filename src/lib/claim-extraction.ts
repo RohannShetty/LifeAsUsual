@@ -7,6 +7,8 @@
  * IDs, routes and anchors pass through untouched.
  */
 
+import type { SourceEnrichmentEntry } from './source-enrichment';
+
 export type ExtractedKind = 'factual' | 'opinion' | 'recommendation' | 'framing';
 export type ExtractedRisk = 'critical' | 'high' | 'medium' | 'low';
 export type ExtractionStatus =
@@ -245,6 +247,8 @@ export interface EditionExtractedClaim {
   requiresStateEvidence: boolean;
   sourceCandidates: string[];
   sources: AssociatedSource[];
+  /** Full enriched source metadata; this remains provenance, not verification. */
+  sourceEnrichments?: SourceEnrichmentEntry[];
 }
 
 export interface EditionTipExtraction {
@@ -383,6 +387,7 @@ export function extractTipEdition(tip: TipText, slug: string, edition: ClaimEdit
       requiresStateEvidence: STATE_MARKERS.test(text),
       sourceCandidates: sources.map((source) => source.url),
       sources,
+      sourceEnrichments: [],
     });
   }
   const prose = [tip.title, tip.inPlainWords, tip.benefit, tip.cost, tip.caveats].filter(Boolean).join(' ');

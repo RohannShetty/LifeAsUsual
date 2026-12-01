@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import {
   enrichmentForClaim,
   mergeEnrichedCandidates,
+  mergeEnrichedRecords,
+  type SourceEnrichmentEntry,
   type SourceEnrichmentRegister,
 } from '../src/lib/source-enrichment';
 
@@ -19,6 +21,65 @@ test.describe('source register enrichment (pure)', () => {
       expect(entry.notificationId.trim().length).toBeGreaterThan(2);
       expect(['IN', 'INTL'].includes(entry.jurisdiction) || entry.jurisdiction.startsWith('IN-')).toBe(true);
     }
+  });
+
+  test('full locator, jurisdiction, notes and relationship metadata survive merging onto a claim', () => {
+    const contextual: SourceEnrichmentEntry = {
+      claimId: '14-1:india:rev:c1',
+      legacyId: '14-1',
+      url: 'https://example.gov.in/context',
+      section: 'For Individuals',
+      pdfPage: 3,
+      notificationId: 'ADVISORY-1',
+      jurisdiction: 'IN',
+      relationship: 'contextual-only',
+      notes: 'Supports the general action, not the comparative efficacy claim.'
+    };
+    const directCandidate: SourceEnrichmentEntry = {
+      ...contextual,
+      url: 'https://example.gov.in/direct',
+      section: 'Section 4, Table 2',
+      relationship: 'direct-support-candidate',
+      notes: 'Candidate locator; passage still needs verification.'
+    };
+    const merged = mergeEnrichedRecords([], [contextual, directCandidate]);
+    expect(merged).toEqual([
+      { ...contextual },
+      { ...directCandidate }
+    ]);
+    expect(mergeEnrichedRecords(merged, [directCandidate])).toHaveLength(2);
+  });
+
+  test('contextual-only sources remain in provenance but are excluded from supporting retrieval candidates', () => {
+    const contextual: SourceEnrichmentEntry = {
+      claimId: '14-1:india:rev:c1',
+      legacyId: '14-1',
+      url: 'https://cert-in.org.in/general-mfa',
+      section: 'For Individuals',
+      pdfPage: null,
+      notificationId: 'CIAD-2026-0020',
+      jurisdiction: 'IN',
+      relationship: 'contextual-only',
+      notes: 'General MFA guidance; does not compare prompts with SMS.'
+    };
+    const direct: SourceEnrichmentEntry = {
+      ...contextual,
+      url: 'https://research.example/paper.pdf',
+      section: 'Table 3',
+      notificationId: 'DOI:10.1234/example',
+      jurisdiction: 'INTL',
+      relationship: 'unassessed'
+    };
+    const provenance = mergeEnrichedRecords([], [contextual, direct]);
+    expect(provenance).toHaveLength(2);
+    const candidates = mergeEnrichedCandidates(
+      ['https://cert-in.org.in/general-mfa', 'https://legacy.example/citation'],
+      provenance
+    );
+    expect(candidates).toEqual([
+      'https://research.example/paper.pdf',
+      'https://legacy.example/citation'
+    ]);
   });
 
   test('enrichment matches exact claimId and wildcard tip entries and prepends direct URLs without duplicates', () => {
