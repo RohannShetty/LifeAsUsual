@@ -6,11 +6,6 @@ import test from 'node:test';
 const SCOPE = 'https://example.test/LifeAsUsual/';
 const workerSource = fs.readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
 
-// Runs the real service worker in a VM with mocked Cache Storage, fetch and
-// lifecycle methods, so the offline contracts are checked rather than assumed.
-// Each cache name gets its own store so pack caches and the shell cache stay
-// isolated; addAll on a pack cache can be forced to fail partway to prove a
-// partial download is dropped instead of reported as saved.
 function createWorker({ stores, cacheKeys = ['lasu-v0'], network, failPackAddAll } = {}) {
   const listeners = new Map();
   const calls = { deleted: [], claimed: false, skippedWaiting: false, precached: [], puts: [], fetches: 0 };
@@ -42,7 +37,7 @@ function createWorker({ stores, cacheKeys = ['lasu-v0'], network, failPackAddAll
       },
       async addAll(urls) {
         calls.precached.push(...urls);
-        const fail = failPackAddAll && name.startsWith('lasu-pack-') ? failPackAddAll : null;
+        const fail = failPackAddAll && name.startsWith('lasu-pack-staging-') ? failPackAddAll : null;
         const keep = fail ? urls.slice(0, fail.after) : urls;
         for (const url of keep) entries.set(url, new Response('precached', { status: 200 }));
         if (fail) throw fail.error;
@@ -60,11 +55,10 @@ function createWorker({ stores, cacheKeys = ['lasu-v0'], network, failPackAddAll
     Response,
     caches: {
       open: async (name) => makeCache(name || 'lasu-v1'),
+      has: async (name) => named.has(name),
       keys: async () => [...named.keys()],
-      delete: async (key) => { calls.deleted.push(key); named.delete(key); return true; },
+      delete: async (key) => { calls.deleted.push(key); return named.delete(key); },
     },
-    // Real fetch rejects; the mock must not throw synchronously or the worker
-    // would see an exception where production sees a rejected promise.
     fetch: (input) => {
       calls.fetches += 1;
       return Promise.resolve().then(() => (network || (() => Promise.reject(new Error('offline'))))(input));
@@ -93,8 +87,6 @@ async function dispatchMessage(worker, data) {
   const waits = [];
   worker.listeners.get('message')({
     data,
-    // Structured-clone the reply like a real postMessage channel, so the
-    // assertions compare values rather than VM-realm object identities.
     source: { postMessage: (message) => replies.push(JSON.parse(JSON.stringify(message))) },
     waitUntil: (promise) => waits.push(Promise.resolve(promise)),
   });
@@ -161,28 +153,83 @@ test('same-origin scope protection leaves cross-origin, out-of-scope and non-GET
 test('install precaches the scope-relative shell and activates immediately', async () => {
   const worker = createWorker();
   await dispatchLifecycle(worker, 'install');
-  assert.deepEqual(worker.calls.precached, ['', 'chapters/', 'guides/', 'offline/', 'manifest.webmanifest', 'favicon.svg'].map((path) => new URL(path, SCOPE).href));
+  assert.deepEqual(
+    worker.calls.precached,
+    ['', 'chapters/', 'guides/', 'offline/', 'manifest.webmanifest', 'favicon.svg', 'offline-packs-manifest.json'].map(
+      (path) => new URL(path, SCOPE).href
+    )
+  );
   assert.equal(worker.calls.skippedWaiting, true);
 });
 
 test('activate deletes stale caches only and claims open clients', async () => {
-  const worker = createWorker({ cacheKeys: ['lasu-v0', 'lasu-v1', 'unrelated'] });
+  const worker = createWorker({ cacheKeys: ['lasu-v0', 'lasu-v1', 'unrelated', 'lasu-pack-staging-old-1'] });
   await dispatchLifecycle(worker, 'activate');
-  assert.deepEqual(worker.calls.deleted.sort(), ['lasu-v0', 'unrelated']);
+  assert.deepEqual(worker.calls.deleted.sort(), ['lasu-pack-staging-old-1', 'lasu-v0', 'unrelated']);
   assert.equal(worker.calls.claimed, true);
 });
 
-test('a CACHE_PACK message saves only the requested pages inside the scope', async () => {
+test('an eligible CACHE_PACK message saves routes and assets into a versioned cache', async () => {
   const worker = createWorker();
   const replies = await dispatchMessage(worker, {
     type: 'CACHE_PACK',
-    id: 'travel',
-    urls: ['chapters/21-travel-and-abroad-safety/', 'offline/'],
+    id: 'cyber-fraud-help',
+    contentRevision: '2026-11-17',
+    state: 'human-reviewed',
+    eligible: true,
+    urls: ['help/report-financial-cyber-fraud/', 'offline/'],
+    assets: ['_astro/app.css', '_astro/app.js'],
   });
-  assert.deepEqual(replies, [{ type: 'PACK_CACHED', id: 'travel', pages: 2 }]);
-  const stored = worker.stores.get('lasu-pack-travel');
+  assert.deepEqual(replies, [{
+    type: 'PACK_CACHED',
+    id: 'cyber-fraud-help',
+    contentRevision: '2026-11-17',
+    pages: 2,
+    assets: 2,
+    cacheName: 'lasu-pack-cyber-fraud-help-v2026-11-17',
+  }]);
+  const stored = worker.stores.get('lasu-pack-cyber-fraud-help-v2026-11-17');
   assert.ok(stored);
-  assert.deepEqual([...stored.keys()].sort(), [SCOPE + 'chapters/21-travel-and-abroad-safety/', SCOPE + 'offline/'].sort());
+  assert.deepEqual(
+    [...stored.keys()].sort(),
+    [
+      SCOPE + '_astro/app.css',
+      SCOPE + '_astro/app.js',
+      SCOPE + 'help/report-financial-cyber-fraud/',
+      SCOPE + 'offline/',
+    ].sort()
+  );
+});
+
+test('ineligible and withdrawn packs are refused and any existing cache for that id is revoked', async () => {
+  const worker = createWorker({
+    stores: new Map([
+      ['lasu-v1', new Map()],
+      ['lasu-pack-travel-v1', new Map([[SCOPE + 'chapters/21-travel-and-abroad-safety/', new Response('old')]])],
+    ]),
+  });
+  const ineligibleReply = await dispatchMessage(worker, {
+    type: 'CACHE_PACK',
+    id: 'travel',
+    contentRevision: '2026-11-28',
+    state: 'ai-reviewed-draft',
+    eligible: false,
+    urls: ['chapters/21-travel-and-abroad-safety/'],
+    assets: [],
+  });
+  assert.deepEqual(ineligibleReply, [{ type: 'PACK_FAILED', id: 'travel', reason: 'ineligible' }]);
+  assert.equal(worker.stores.has('lasu-pack-travel-v1'), false);
+
+  const withdrawnReply = await dispatchMessage(worker, {
+    type: 'CACHE_PACK',
+    id: 'old-guide',
+    contentRevision: '2026-11-28',
+    state: 'withdrawn',
+    eligible: true,
+    urls: ['guides/x/'],
+    assets: [],
+  });
+  assert.deepEqual(withdrawnReply, [{ type: 'PACK_FAILED', id: 'old-guide', reason: 'withdrawn' }]);
 });
 
 test('a pack request with an out-of-scope route is refused instead of half-saved', async () => {
@@ -190,47 +237,105 @@ test('a pack request with an out-of-scope route is refused instead of half-saved
   const replies = await dispatchMessage(worker, {
     type: 'CACHE_PACK',
     id: 'evil',
+    contentRevision: '2026-11-17',
+    state: 'human-reviewed',
+    eligible: true,
     urls: ['chapters/ok/', 'https://cdn.example.test/x.js'],
+    assets: [],
   });
   assert.deepEqual(replies, [{ type: 'PACK_FAILED', id: 'evil', reason: 'invalid' }]);
-  assert.equal(worker.stores.has('lasu-pack-evil'), false);
+  assert.equal(worker.stores.has('lasu-pack-evil-v2026-11-17'), false);
 });
 
-test('a storage quota failure drops the partial pack and reports it honestly', async () => {
+test('a quota failure during an update cleans staging and preserves the previously saved version', async () => {
   const quota = new Error('quota exceeded');
   quota.name = 'QuotaExceededError';
-  const worker = createWorker({ failPackAddAll: { after: 1, error: quota } });
+  const oldPage = new Response('<h1>Old v1</h1>', { status: 200 });
+  const worker = createWorker({
+    stores: new Map([
+      ['lasu-v1', new Map()],
+      ['lasu-pack-fraud-v1', new Map([[SCOPE + 'help/report-financial-cyber-fraud/', oldPage]])],
+    ]),
+    failPackAddAll: { after: 1, error: quota },
+  });
   const replies = await dispatchMessage(worker, {
     type: 'CACHE_PACK',
-    id: 'travel',
-    urls: ['chapters/a/', 'offline/'],
+    id: 'fraud',
+    contentRevision: 'v2',
+    state: 'human-reviewed',
+    eligible: true,
+    urls: ['help/report-financial-cyber-fraud/', 'offline/'],
+    assets: ['_astro/app.css'],
   });
-  assert.deepEqual(replies, [{ type: 'PACK_FAILED', id: 'travel', reason: 'quota' }]);
-  assert.equal(worker.stores.has('lasu-pack-travel'), false);
-  assert.ok(worker.calls.deleted.includes('lasu-pack-travel'));
+  assert.deepEqual(replies, [{ type: 'PACK_FAILED', id: 'fraud', reason: 'quota' }]);
+  // Old v1 cache is preserved; v2 and staging are absent
+  assert.equal(worker.stores.has('lasu-pack-fraud-v1'), true);
+  assert.equal(worker.stores.get('lasu-pack-fraud-v1').get(SCOPE + 'help/report-financial-cyber-fraud/'), oldPage);
+  assert.equal(worker.stores.has('lasu-pack-fraud-vv2'), false);
+  assert.equal([...worker.stores.keys()].some((k) => k.startsWith('lasu-pack-staging-')), false);
+});
+
+test('a successful update removes the old versioned cache and REMOVE_PACK / RECONCILE_PACKS delete caches', async () => {
+  const worker = createWorker({
+    stores: new Map([
+      ['lasu-v1', new Map()],
+      ['lasu-pack-fraud-v1', new Map([[SCOPE + 'help/report-financial-cyber-fraud/', new Response('v1')]])],
+      ['lasu-pack-retired-v1', new Map([[SCOPE + 'guides/old/', new Response('retired')]])],
+    ]),
+  });
+
+  const updateReplies = await dispatchMessage(worker, {
+    type: 'CACHE_PACK',
+    id: 'fraud',
+    contentRevision: '2',
+    state: 'human-reviewed',
+    eligible: true,
+    urls: ['help/report-financial-cyber-fraud/'],
+    assets: [],
+  });
+  assert.equal(updateReplies[0].type, 'PACK_CACHED');
+  assert.equal(worker.stores.has('lasu-pack-fraud-v1'), false);
+  assert.equal(worker.stores.has('lasu-pack-fraud-v2'), true);
+
+  const reconcileReplies = await dispatchMessage(worker, {
+    type: 'RECONCILE_PACKS',
+    packs: [{ id: 'fraud', contentRevision: '2', state: 'human-reviewed', eligible: true }],
+  });
+  assert.deepEqual(reconcileReplies, [{ type: 'PACK_REVOKED', id: 'retired', reason: 'ineligible' }]);
+  assert.equal(worker.stores.has('lasu-pack-retired-v1'), false);
+
+  const removeReplies = await dispatchMessage(worker, { type: 'REMOVE_PACK', id: 'fraud' });
+  assert.deepEqual(removeReplies, [{ type: 'PACK_REMOVED', id: 'fraud' }]);
+  assert.equal(worker.stores.has('lasu-pack-fraud-v2'), false);
 });
 
 test('downloaded packs survive a shell version bump', async () => {
-  const worker = createWorker({ cacheKeys: ['lasu-v1', 'lasu-pack-travel', 'lasu-v0'] });
+  const worker = createWorker({ cacheKeys: ['lasu-v1', 'lasu-pack-fraud-v2026-11-17', 'lasu-v0'] });
   await dispatchLifecycle(worker, 'activate');
-  assert.ok(!worker.calls.deleted.includes('lasu-pack-travel'));
+  assert.ok(!worker.calls.deleted.includes('lasu-pack-fraud-v2026-11-17'));
   assert.deepEqual(worker.calls.deleted.sort(), ['lasu-v0']);
 });
 
-test('an offline navigation falls back to a downloaded pack before the offline page', async () => {
-  const packed = new Response('<h1>Travel</h1>', { status: 200 });
+test('an offline navigation and asset request fall back to a downloaded pack', async () => {
+  const packedPage = new Response('<h1>Fraud</h1>', { status: 200 });
+  const packedCss = new Response('body{}', { status: 200 });
   const offlinePage = new Response('<h1>You are offline</h1>', { status: 200 });
   const worker = createWorker({
     stores: new Map([
       ['lasu-v1', new Map([[SCOPE + 'offline/', offlinePage]])],
-      ['lasu-pack-travel', new Map([[SCOPE + 'chapters/21-travel-and-abroad-safety/', packed]])],
+      ['lasu-pack-fraud-v1', new Map([
+        [SCOPE + 'help/report-financial-cyber-fraud/', packedPage],
+        [SCOPE + '_astro/app.css', packedCss],
+      ])],
     ]),
   });
-  const response = await dispatchFetch(worker, { url: SCOPE + 'chapters/21-travel-and-abroad-safety/', mode: 'navigate' });
-  assert.equal(response, packed);
+  const pageRes = await dispatchFetch(worker, { url: SCOPE + 'help/report-financial-cyber-fraud/', mode: 'navigate' });
+  assert.equal(pageRes, packedPage);
+  const cssRes = await dispatchFetch(worker, { url: SCOPE + '_astro/app.css' });
+  assert.equal(cssRes, packedCss);
 });
 
-test('messages that are not pack downloads are ignored', async () => {
+test('messages that are not recognized pack actions are ignored', async () => {
   const worker = createWorker();
   const replies = await dispatchMessage(worker, { type: 'PING' });
   assert.deepEqual(replies, []);
