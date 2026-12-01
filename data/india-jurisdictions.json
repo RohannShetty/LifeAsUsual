@@ -150,8 +150,8 @@
       "code": "IN-MH",
       "name": "Maharashtra",
       "kind": "state",
-      "coverageStatus": "unsupported",
-      "coverageNote": "No state/UT-specific procedures have been verified for this jurisdiction in this product."
+      "coverageStatus": "draft",
+      "coverageNote": "Maharashtra pilot draft: state emergency (112) and citizen-portal (aaplesarkar.mahaonline.gov.in) references are in draft; no state-specific procedure is independently human-reviewed yet."
     },
     {
       "code": "IN-MN",

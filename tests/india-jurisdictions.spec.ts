@@ -15,7 +15,11 @@ test.describe('India State and UT coverage inventory', () => {
     expect(registry.jurisdictions.filter((item) => item.kind === 'state')).toHaveLength(28);
     expect(registry.jurisdictions.filter((item) => item.kind === 'union-territory')).toHaveLength(8);
     expect(registry.jurisdictions.map((item) => item.code).sort()).toEqual([...EXPECTED_INDIA_JURISDICTION_CODES].sort());
-    expect(registry.jurisdictions.every((item) => item.coverageStatus === 'unsupported')).toBe(true);
+    expect(registry.jurisdictions.filter((item) => item.coverageStatus === 'reviewed')).toHaveLength(0);
+    expect(registry.jurisdictions.find((item) => item.code === 'IN-MH')?.coverageStatus).toBe('draft');
+    expect(
+      registry.jurisdictions.filter((item) => item.code !== 'IN-MH').every((item) => item.coverageStatus === 'unsupported')
+    ).toBe(true);
   });
 
   test('missing or duplicate jurisdiction codes fail validation', () => {
