@@ -1,6 +1,6 @@
 # LifeAsUsual — Durable Execution Ledger
 
-> Poteto Mode autonomous delivery ledger — 1 December 2026; see latest Phase 2E completion checkpoint below.
+> Poteto Mode autonomous delivery ledger — 1 December 2026; see the latest Phase 2F start checkpoint below.
 > Canonical epic: <https://github.com/RohannShetty/LifeAsUsual/issues/4>
 > Mission: `LIFEASUSUAL_AUTONOMOUS_DELIVERY_MISSION.md` (local, not committed).
 
@@ -9,6 +9,18 @@ current master, what merged, exact-head evidence, unmerged work, and the next
 safe action. It is not a release declaration.
 
 
+## Phase 2F start — 1 December 2026 (locator-aware evidence, chapter 5 triage, plan reconciliation)
+
+- **Starting master:** `a382dc0`; **current master:** `b54f1da5128e4ff32327c65efd6e91b8220fb420`.
+- **Merged this run:**
+  - #117 `27fb6ff`: page-specific Google Research PDF locators (Table 3 on page 6, Table 7 on page 10 of <https://storage.googleapis.com/gweb-research2023-media/pubtools/5021.pdf>) and CERT-In CIAD-2021-0004 §VI, recorded as relationship-labelled candidates. Exact-head India verification 46675021240 passed; post-merge verification 46703238516 and Pages 46703239103 succeeded. No claim status changed; all seven account-security claims remain HELD.
+  - #120 `b54f1da`: locator-aware retrieval. `findPassageAtSection` requires the registered heading path (≥70% keyword match per segment, sequential cursor) and fails closed; `findPdfPassage` searches only the registered PDF page; mixed-role sources are kept; the artifact records `registered page/section locator` as its verification method. Exact-head India verification 46703125746 passed in 8m47s; merged 2026-12-01T17:35:31Z.
+  - #120 also carries the passage-sanitisation fix: `findPassage()` now strips `visibleText()` heading sentinels (`\u001eH<level>\u001f…\u001f`) before storing any excerpt, so evidence artifacts cannot carry control characters. Regression test: `tests/evidence-retrieval.spec.ts` — "stored passages never carry visibleText heading sentinels".
+  - #118 `a382dc0` was already on master at the start of this run (exact-head 46674873544, Pages 46674873562, both succeeded).
+- **Post-merge verification:** Pages 46704943949 succeeded on `b54f1da`; India verification 46704943976 was in the Playwright step at this checkpoint.
+- **Plan/ledger reconciliation:** this entry ships with the PLAN.md §0.2i refresh in PR #119, rebased from `f38ae60` onto `b54f1da`.
+- **Phase 2F opened, not complete:** 765-tip inventory (703 unassessed at the start of the run), chapter-5 disposition batch 06, locator-constrained claim/source verification on the risk-first queue, practical India journeys, qualified human-review sourcing, Hindi/Marathi coverage, and offline/Android acceptance evidence.
+- **Release status:** no P0–P9 gate closed. Owner/external dependencies unchanged: qualified financial/legal review (and medical review for rabies guidance), real Android device observations, brand/domain selection, payment authorization, reviewed full Hindi/Marathi content and the remaining evidence batches.
 ## Integration run — 1 December 2026 (offline trust, locale UI, source provenance)
 
 - **Starting master:** `193b734`; **current master:** `f38ae60dab0785dd5cea659c55dce28d7164ee4a`.
