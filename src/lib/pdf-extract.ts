@@ -82,13 +82,20 @@ export function findPdfPassage(
   extraction: PdfExtraction,
   match: (text: string) => boolean,
   windowChars = 600,
+  preferredPage?: number,
 ): { passage: string; locator: string } {
-  for (const page of extraction.pages) {
+  // A source-register page locator is a constraint, not a ranking hint.
+  // When supplied, never silently fall back to a different PDF page.
+  const pages = preferredPage === undefined
+    ? extraction.pages
+    : extraction.pages.filter((page) => page.page === preferredPage);
+  for (const page of pages) {
     if (page.text.length < 20) continue;
     if (!match(page.text)) continue;
     return {
       passage: page.text.slice(0, windowChars),
-      locator: 'p.' + page.page + ' of parsed PDF text',
+      locator: 'p.' + page.page + ' of parsed PDF text' +
+        (preferredPage === undefined ? '' : ' (registered page locator)'),
     };
   }
   return { passage: '', locator: '' };

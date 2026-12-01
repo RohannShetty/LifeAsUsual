@@ -82,6 +82,26 @@ test.describe('source register enrichment (pure)', () => {
     ]);
   });
 
+  test('a URL with both contextual and direct associations remains a retrieval candidate', () => {
+    const contextual: SourceEnrichmentEntry = {
+      claimId: '14-1:india:rev:c1',
+      legacyId: '14-1',
+      url: 'https://example.gov.in/shared',
+      section: 'General MFA advice',
+      pdfPage: null,
+      notificationId: 'ADVISORY-1',
+      jurisdiction: 'IN',
+      relationship: 'contextual-only'
+    };
+    const direct: SourceEnrichmentEntry = {
+      ...contextual,
+      section: 'Device prompt results, Table 3',
+      relationship: 'direct-support-candidate'
+    };
+    expect(mergeEnrichedCandidates([], [contextual, direct])).toEqual([contextual.url]);
+    expect(mergeEnrichedCandidates([], [contextual])).toEqual([]);
+  });
+
   test('enrichment matches exact claimId and wildcard tip entries and prepends direct URLs without duplicates', () => {
     const raw = JSON.parse(
       fs.readFileSync('data/source-register-enrichment.json', 'utf8')
