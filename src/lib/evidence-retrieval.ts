@@ -122,7 +122,7 @@ export function findPassageAtSection(
   const end = nextSection?.start ?? Math.min(text.length, selected.end + 6000);
   const sectionText = text
     .slice(selected.end, end)
-    .replace(/\u001eH[1-6]\u001f/g, '')
+    .replace(/\u001eH[1-6]\u001f[\s\S]*?\u001f/g, ' ')
     .trim();
   const matched = findPassage(sectionText, claim);
   if (!matched.passage) return { passage: '', locator: '' };
