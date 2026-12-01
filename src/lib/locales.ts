@@ -2,11 +2,25 @@ export type SupportedLocale = 'en-IN' | 'hi-IN' | 'mr-IN';
 export type LocaleCoverageStatus = 'pilot-active' | 'pilot-foundation';
 
 export interface LocaleStrings {
+  navHome: string;
+  navStart: string;
   navChapters: string;
   navGuides: string;
+  navExplore: string;
+  navProgress: string;
+  navPicks: string;
   navIndia: string;
+  navAbout: string;
+  navSettings: string;
   navOffline: string;
   navChecklists: string;
+  settingsTitle: string;
+  settingsClose: string;
+  settingsLanguage: string;
+  settingsLanguageNote: string;
+  languageEnglish: string;
+  languageHindi: string;
+  languageMarathi: string;
   emergencyBanner: string;
   draftNotice: string;
   offlineUnavailable: string;

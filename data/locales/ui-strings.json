@@ -20,7 +20,21 @@
         "offlineUnavailable": "Not available offline yet: it is not saved on this device.",
         "checklistsEmpty": "No checklists are published yet. Action steps appear only after independent human review.",
         "jurisdictionUnsupported": "No state/UT-specific procedures verified yet.",
-        "jurisdictionDraft": "Pilot draft in progress; not independently human-reviewed."
+        "jurisdictionDraft": "Pilot draft in progress; not independently human-reviewed.",
+        "navHome": "Home",
+        "navExplore": "Explore",
+        "navProgress": "Progress",
+        "navPicks": "My Picks",
+        "navAbout": "About",
+        "navSettings": "Settings",
+        "settingsTitle": "Reading settings",
+        "settingsClose": "Close settings",
+        "settingsLanguage": "Language",
+        "settingsLanguageNote": "Navigation and selected settings labels are translated in this pilot. Article content remains in English unless a reviewed translation is published.",
+        "languageEnglish": "English (India)",
+        "languageHindi": "हिन्दी (भारत)",
+        "languageMarathi": "मराठी (भारत)",
+        "navStart": "Start here"
       }
     },
     "hi-IN": {
@@ -42,7 +56,21 @@
         "offlineUnavailable": "अभी ऑफ़लाइन उपलब्ध नहीं है: यह इस डिवाइस पर सहेजा नहीं गया है।",
         "checklistsEmpty": "अभी कोई जाँच-सूची प्रकाशित नहीं है। स्वतंत्र मानव समीक्षा के बाद ही चरण दिखेंगे।",
         "jurisdictionUnsupported": "इस राज्य/केंद्र शासित प्रदेश की प्रक्रियाएँ अभी सत्यापित नहीं हैं।",
-        "jurisdictionDraft": "पायलट मसौदा तैयार किया जा रहा है; अभी स्वतंत्र मानव समीक्षा बाकी है।"
+        "jurisdictionDraft": "पायलट मसौदा तैयार किया जा रहा है; अभी स्वतंत्र मानव समीक्षा बाकी है।",
+        "navHome": "मुखपृष्ठ",
+        "navExplore": "खोजें",
+        "navProgress": "प्रगति",
+        "navPicks": "मेरी पसंद",
+        "navAbout": "परिचय",
+        "navSettings": "सेटिंग",
+        "settingsTitle": "पठन सेटिंग",
+        "settingsClose": "सेटिंग बंद करें",
+        "settingsLanguage": "भाषा",
+        "settingsLanguageNote": "इस पायलट में नेविगेशन और चुनिंदा सेटिंग लेबल अनुवादित हैं। समीक्षा किया गया अनुवाद प्रकाशित होने तक लेख की सामग्री अंग्रेज़ी में रहेगी।",
+        "languageEnglish": "अंग्रेज़ी (भारत)",
+        "languageHindi": "हिन्दी (भारत)",
+        "languageMarathi": "मराठी (भारत)",
+        "navStart": "यहाँ से शुरू करें"
       }
     },
     "mr-IN": {
@@ -64,7 +92,21 @@
         "offlineUnavailable": "सध्या ऑफलाइन उपलब्ध नाही: हे या डिव्हाइसवर जतन केलेले नाही.",
         "checklistsEmpty": "अद्याप कोणतीही तपासणी यादी प्रकाशित झालेली नाही. स्वतंत्र मानवी पुनरावलोकनानंतरच पायऱ्या दिसतील.",
         "jurisdictionUnsupported": "या राज्य/केंद्रशासित प्रदेशातील प्रक्रिया अद्याप पडताळलेल्या नाहीत.",
-        "jurisdictionDraft": "पायलट मसुदा प्रगतीपथावर आहे; स्वतंत्र मानवी पुनरावलोकन बाकी आहे."
+        "jurisdictionDraft": "पायलट मसुदा प्रगतीपथावर आहे; स्वतंत्र मानवी पुनरावलोकन बाकी आहे.",
+        "navHome": "मुख्यपृष्ठ",
+        "navExplore": "शोधा",
+        "navProgress": "प्रगती",
+        "navPicks": "माझ्या निवडी",
+        "navAbout": "माहिती",
+        "navSettings": "सेटिंग्ज",
+        "settingsTitle": "वाचन सेटिंग्ज",
+        "settingsClose": "सेटिंग्ज बंद करा",
+        "settingsLanguage": "भाषा",
+        "settingsLanguageNote": "या पायलटमध्ये नेव्हिगेशन आणि निवडक सेटिंग्जची लेबले अनुवादित आहेत. पुनरावलोकन केलेला अनुवाद प्रकाशित होईपर्यंत लेखांचा मजकूर इंग्रजीत राहील.",
+        "languageEnglish": "इंग्रजी (भारत)",
+        "languageHindi": "हिन्दी (भारत)",
+        "languageMarathi": "मराठी (भारत)",
+        "navStart": "इथून सुरुवात करा"
       }
     }
   }

@@ -36,7 +36,7 @@ const canonicalUrl = new URL(currentPath, Astro.site ?? Astro.url.origin).href;
 ---
 
 <!doctype html>
-<html lang="en" data-page-type={pageType} data-theme="dark" data-palette="midnight" data-comic-effects="on" data-show-inr="true">
+<html lang="en-IN" data-page-type={pageType} data-theme="dark" data-palette="midnight" data-comic-effects="on" data-show-inr="true">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -78,6 +78,12 @@ const canonicalUrl = new URL(currentPath, Astro.site ?? Astro.url.origin).href;
           if ((mode === 'light') !== isLightPalette) {
             palette = mode === 'light' ? 'pearl' : 'midnight';
           }
+          var localeCodes = ['en-IN', 'hi-IN', 'mr-IN'];
+          var locale = localeCodes.indexOf(saved.locale) >= 0 ? saved.locale : 'en-IN';
+          var localeMap = { 'en-IN': 'en_IN', 'hi-IN': 'hi_IN', 'mr-IN': 'mr_IN' };
+          document.documentElement.setAttribute('lang', locale);
+          var localeMeta = document.querySelector('meta[property="og:locale"]');
+          if (localeMeta) localeMeta.setAttribute('content', localeMap[locale]);
           document.documentElement.setAttribute('data-theme', mode);
           document.documentElement.setAttribute('data-palette', palette);
           document.documentElement.setAttribute('data-show-inr', saved.inrReference === false ? 'false' : 'true');
