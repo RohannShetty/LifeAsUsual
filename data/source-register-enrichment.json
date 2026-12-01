@@ -80,7 +80,8 @@
       "pdfPage": null,
       "notificationId": "CISA-SOW-PASSWORDS",
       "jurisdiction": "INTL",
-      "notes": "Direct CISA Secure Our World guidance on unique 16+ character passwords."
+      "notes": "Direct CISA Secure Our World guidance on unique 16+ character passwords.",
+      "relationship": "direct-support-candidate"
     },
     {
       "claimId": "1-12:india:*",
@@ -170,7 +171,8 @@
       "pdfPage": null,
       "notificationId": "CERT-In Cyber Security Best Practices for Senior Citizens (October 2025)",
       "jurisdiction": "IN",
-      "notes": "India-specific passage: use strong, unique passwords for each account. Supports uniqueness, but not minimum length, password managers, or email as a special account."
+      "notes": "India-specific passage: use strong, unique passwords for each account. Supports uniqueness, but not minimum length, password managers, or email as a special account.",
+      "relationship": "direct-support-candidate"
     },
     {
       "claimId": "14-2:india:04035c6d:c1",
@@ -180,7 +182,8 @@
       "pdfPage": 1,
       "notificationId": "CISA Secure Our World password guidance — audio-description PDF",
       "jurisdiction": "INTL",
-      "notes": "Official CISA one-page PDF provides explicit long/random/unique guidance and password-manager advice. International corroboration, not Indian regulation."
+      "notes": "Official CISA one-page PDF provides explicit long/random/unique guidance and password-manager advice. International corroboration, not Indian regulation.",
+      "relationship": "direct-support-candidate"
     },
     {
       "claimId": "14-2:india:04035c6d:c1",
@@ -190,7 +193,85 @@
       "pdfPage": null,
       "notificationId": "CERT-In Advisory CIAD-2026-0020",
       "jurisdiction": "IN",
-      "notes": "Direct, current CERT-In HTML advisory. This supports unique passwords for all online accounts, including email. The same paragraph also recommends MFA wherever available, but this advisory does not compare push prompts against SMS."
+      "notes": "Direct, current CERT-In HTML advisory. This supports unique passwords for all online accounts, including email. The same paragraph also recommends MFA wherever available, but this advisory does not compare push prompts against SMS.",
+      "relationship": "direct-support-candidate"
+    },
+    {
+      "claimId": "14-1:india:118735b7:c1",
+      "legacyId": "14-1",
+      "url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/5021.pdf",
+      "section": "Abstract; §2.1; §4.1 Table 3 (PDF page 6)",
+      "pdfPage": 6,
+      "notificationId": "DOI:10.1145/3308558.3313481; Google Research official PDF",
+      "jurisdiction": "INTL",
+      "relationship": "qualification-candidate",
+      "notes": "Direct Google Research PDF download for the 2019 WWW paper. The paper distinguishes device prompts from the aggregate device-based category. Device Prompt rows are method- and attack-specific: 99% phishing, 90% targeted, 100% bots. Google dataset; not India-specific."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c2",
+      "legacyId": "14-1",
+      "url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/5021.pdf",
+      "section": "§2.1; §4.1 Table 3; §4.2 (PDF pages 3, 6–7)",
+      "pdfPage": 6,
+      "notificationId": "DOI:10.1145/3308558.3313481; Google Research official PDF",
+      "jurisdiction": "INTL",
+      "relationship": "contradiction-candidate",
+      "notes": "Exact method distinction: 'last login location' is a knowledge-based challenge with 10% phishing prevention; known pre-registered email is 68%; security question 93%; account creation date 91%. Do not generalize the 10% lowest result to every personal question or backup email."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c3",
+      "legacyId": "14-1",
+      "url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/5021.pdf",
+      "section": "§2.1; §4.1 Table 3 (PDF pages 3, 6)",
+      "pdfPage": 6,
+      "notificationId": "DOI:10.1145/3308558.3313481; Google Research official PDF",
+      "jurisdiction": "INTL",
+      "relationship": "direct-support-candidate",
+      "notes": "Direct table for Device Prompt vs Device SMS OTP. Device Prompt: 99% phishing, 90% targeted; Device SMS OTP: 96% phishing, 76% targeted. Bot rates 100% for both. The paper's aggregate device-based claim (>94% phishing, 100% bots) is a category result, not a phone-prompt-only result."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c4",
+      "legacyId": "14-1",
+      "url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/5021.pdf",
+      "section": "§2.1; §4.1 Table 3 (PDF pages 3, 6)",
+      "pdfPage": 6,
+      "notificationId": "DOI:10.1145/3308558.3313481; Google Research official PDF",
+      "jurisdiction": "INTL",
+      "relationship": "qualification-candidate",
+      "notes": "The source distinguishes last-login location (10% phishing) from account creation date (91%), known pre-registered email (68%) and security question (93%). The India text's single 10% claim across 'where did you log in' and 'backup email' is not supported."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c5",
+      "legacyId": "14-1",
+      "url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/5021.pdf",
+      "section": "Abstract; §5.1; §5.3 Table 7 (PDF pages 1–2, 10)",
+      "pdfPage": 10,
+      "notificationId": "DOI:10.1145/3308558.3313481; Google Research official PDF",
+      "jurisdiction": "INTL",
+      "relationship": "qualification-candidate",
+      "notes": "Do not state '52% failed on the first try' without defining the challenge cohort and pass metric. Table 7 reports recovery within one week: login challenge 97.3%, device-based login challenge 97.9%, and 2FA 98.4%. Abstract describes 52% failing to sign in, but the 97% is not a blanket rate for the subset that failed on the first attempt."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c6",
+      "legacyId": "14-1",
+      "url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/5021.pdf",
+      "section": "§5.3 Table 7 (PDF page 10)",
+      "pdfPage": 10,
+      "notificationId": "DOI:10.1145/3308558.3313481; Google Research official PDF",
+      "jurisdiction": "INTL",
+      "relationship": "qualification-candidate",
+      "notes": "Overall success measure is access within one week after initial failure, with distinct cohorts: login challenge 97.3%, device-based login challenge 97.9%, 2FA 98.4%. The evidence is Google login data from 2018 and not an India population estimate."
+    },
+    {
+      "claimId": "14-2:india:04035c6d:c1",
+      "legacyId": "14-2",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2021-0004&pageid=PUBVLNOTES02",
+      "section": "VI. Best practices for individual users; items i–ii (HTML lines 202–204)",
+      "pdfPage": null,
+      "notificationId": "CERT-In Advisory CIAD-2021-0004 (updated 23 November 2022)",
+      "jurisdiction": "IN",
+      "relationship": "direct-support-candidate",
+      "notes": "Official CERT-In guidance: use strong and unique passwords for all online accounts, use a password manager, and enable two-factor authentication wherever available. Direct India-specific support for a unique email password and general MFA. Does not compare device prompts with SMS."
     }
   ]
 }
