@@ -1,0 +1,80 @@
+export interface EvidenceBatchItem {
+  claim: {
+    claimId: string;
+    risk: string;
+    sourceCandidates: string[];
+  };
+}
+
+export interface EvidenceBatchSelectionOptions {
+  /** Exact INDIA_PUBLICATION claim IDs. When supplied, risk/offset defaults do not filter the selection. */
+  claimIds?: string[];
+  /** Risk levels used by the legacy risk-first queue when claimIds is omitted. */
+  riskLevels?: string[];
+  offset?: number;
+  limit?: number;
+}
+
+const RISK_ORDER: Record<string, number> = {
+  critical: 0,
+  high: 1,
+  medium: 2,
+  low: 3,
+};
+
+/**
+ * Select a deterministic evidence batch.
+ *
+ * Explicit claim IDs are an exact allow-list: preserve their requested order,
+ * include low-risk claims and claims without candidates (so they are reported
+ * as pending), and fail on missing or ambiguous IDs rather than silently
+ * substituting a different batch. Without claimIds, retain the existing
+ * risk-first, source-candidate-only offset/limit behavior.
+ */
+export function selectEvidenceBatch<T extends EvidenceBatchItem>(
+  items: T[],
+  options: EvidenceBatchSelectionOptions = {},
+): T[] {
+  if (options.claimIds !== undefined) {
+    const ids = options.claimIds.map((id) => id.trim());
+    if (ids.length === 0 || ids.some((id) => id.length === 0)) {
+      throw new Error('Explicit claim selection must contain at least one non-empty claim ID');
+    }
+    if (new Set(ids).size !== ids.length) {
+      throw new Error('Explicit claim selection contains duplicate claim IDs');
+    }
+
+    const byId = new Map<string, T[]>();
+    for (const item of items) {
+      const matches = byId.get(item.claim.claimId) ?? [];
+      matches.push(item);
+      byId.set(item.claim.claimId, matches);
+    }
+
+    const ambiguous = ids.filter((id) => (byId.get(id)?.length ?? 0) > 1);
+    if (ambiguous.length > 0) {
+      throw new Error('Explicit claim selection is ambiguous: ' + ambiguous.join(', '));
+    }
+    const missing = ids.filter((id) => !byId.has(id));
+    if (missing.length > 0) {
+      throw new Error('Unknown claim ID(s): ' + missing.join(', '));
+    }
+    return ids.map((id) => byId.get(id)![0]);
+  }
+
+  const riskLevels = options.riskLevels ?? ['critical', 'high'];
+  const offset = Number.isFinite(options.offset) ? Math.max(0, Math.floor(options.offset!)) : 0;
+  const limit = Number.isFinite(options.limit) && options.limit! > 0
+    ? Math.floor(options.limit!)
+    : 25;
+  const eligible = items
+    .filter((item) => riskLevels.includes(item.claim.risk) && item.claim.sourceCandidates.length > 0)
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) =>
+      (RISK_ORDER[a.item.claim.risk] ?? 99) - (RISK_ORDER[b.item.claim.risk] ?? 99) ||
+      a.index - b.index
+    )
+    .map(({ item }) => item);
+
+  return eligible.slice(offset, offset + limit);
+}
