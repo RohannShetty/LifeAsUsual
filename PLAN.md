@@ -109,6 +109,18 @@ Where earlier wording in this file conflicts with these, this block wins: P0's p
 - **Release status:** unchanged — no P0–P9 gate closed, epic open, public promotion not authorized.
 
 
+### 0.2h Delivery snapshot 1 December 2026 — Phase 2E completed
+
+- **Master/production:** `bb16f80` (`bb16f80aa98f56c4cf3fb6461dcd0c0df7e74c52`) = `origin/master`. Post-merge Pages deployment [46649159213](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46649159213) and Dependency security audit [46649159307](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46649159307) succeeded (`India edition verification` running on `bb16f80` after passing exact-head on #110). Production smoke: 8/8 routes returned HTTP 200, including `/offline/`, `/offline-packs-manifest.json`, `/india/`, `/checklists/`, and `/help/report-financial-cyber-fraud/`.
+- **Merged this cycle:**
+  - **#106** (`ec68f34`): Phase 2D baseline reconciliation.
+  - **#107** (`c446090`): Workstream A — offline pack asset manifests (`dist/offline-packs-manifest.json`), trust-connected eligibility (`cyber-fraud-help` eligible with `owner-self-review` disclosure; `travel-preparation` and `checklists-shell` blocked from download), versioned + staging caches, removal, revocation, and fresh-context offline verification.
+  - **#108** (`4723c35`): Workstream B1 — inherited evidence-grade label semantics (`Source Grade A/B/C` + `Inherited Grade` tooltip/guard) in `TipCard.astro`, `start.astro`, `about.astro`, and `verify-review-integrity.mjs`.
+  - **#109** (`33c0fa6`): Workstream B2 — `data/source-register-enrichment.json`, `6-30:india:0580efc0:c7` adjudicated from machine `CONTRADICTED` to `QUALIFIED` via EuropePMC PMID `16481635`, batch 04 (`25` claims: `0/1/0/2/22`, `25/25` held), and low-risk `14-1`/`14-2` account-security slice (`1/7` CONTEXTUAL abstract, `7/7` held, not manufactured into publication).
+  - **#110** (`bb16f80`): Workstream C — `hi-IN`/`mr-IN` Devanagari UI foundations (`data/locales/ui-strings.json`, `src/lib/locales.ts`), Maharashtra (`IN-MH`) pilot `draft` status, SHA-256 audio manifest gate (`verify:audio`, `0` tracks), `/india/` status & Axe fixes, and updated Android acceptance checklist.
+- **Open dependencies (unchanged):** PR #74 (draft, qualified financial/legal review), PR #75 (draft/CONFLICTING, qualified medical review), fraud-guide qualified financial/legal review, physical Android device testing, domain/brand & payments decisions, and unsubmitted Chapter 5 branch `content/ch5-triage-batch-05-20261129` (left untouched).
+- **Release status:** all P0–P9 gates remain open until actual acceptance evidence exists; no public promotion authorized.
+
 ### 0.2g Delivery snapshot 1 December 2026 — Phase 2D completed
 
 - **Master/production:** `e5b1e3e` (`e5b1e3e638154991ebd19af19f7539be8477f259`) = `origin/master`. Post-merge India verification [46637142414](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46637142414) and Pages deployment [46637142476](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46637142476) both succeeded. Production smoke: 6/6 routes returned HTTP 200, including `/offline/`.
