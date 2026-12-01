@@ -2,20 +2,23 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   extractTip,
+  extractTipEdition,
   findDuplicateClusters,
-  summarizeRegister,
+  mapCrossEdition,
+  type EditionTipExtraction,
   type TipExtraction,
   type TipText,
 } from '../src/lib/claim-extraction';
 
 /**
- * Claim extraction for the full 765-tip inherited inventory.
+ * Edition-aware claim extraction.
  *
- * Reads legacy originals (data/en/all-chapters.json) plus current India
- * texts (data/en-in/chapters), extracts factual claims per tip with risk
- * triage, and writes an auditable register. Every legacy ID ends in exactly
- * one of CLAIMS_EXTRACTED, NO_FACTUAL_CLAIM, EXTRACTION_REQUIRES_REVIEW or
- * EXTRACTION_FAILED — none are silently skipped.
+ * A. LEGACY_SOURCE register from data/en/all-chapters.json (provenance).
+ * B. INDIA_PUBLICATION register from data/en-in/all-chapters.json (the exact
+ *    merged content the live chapter route serves).
+ * Plus a structural cross-edition map. Claim IDs are edition- and
+ * revision-scoped; sources are associated per claim, never blasted from the
+ * tip bibliography. Every legacy ID is accounted for in both registers.
  */
 
 const root = path.resolve('.');
@@ -36,7 +39,7 @@ interface LegacyChapter {
   tips: TipText[];
 }
 
-interface IndiaChapterFile {
+interface IndiaChapter {
   chapter: number;
   slug: string;
   title: string;
@@ -44,71 +47,109 @@ interface IndiaChapterFile {
 }
 
 const legacy = readJson<LegacyChapter[]>(path.join(root, 'data/en/all-chapters.json'));
-const indiaDir = path.join(root, 'data/en-in/chapters');
-const indiaFiles = fs.readdirSync(indiaDir).filter((file) => file.endsWith('.json')).sort();
-const indiaByChapter = new Map<number, IndiaChapterFile>();
-for (const file of indiaFiles) {
-  const chapter = readJson<IndiaChapterFile>(path.join(indiaDir, file));
-  indiaByChapter.set(chapter.chapter, chapter);
+const indiaLive = readJson<IndiaChapter[]>(path.join(root, 'data/en-in/all-chapters.json'));
+const indiaByChapter = new Map<number, string>();
+for (const chapter of indiaLive) indiaByChapter.set(chapter.chapter, chapter.slug);
+
+function slugFor(chapter: number): string {
+  return indiaByChapter.get(chapter) || 'chapter-' + chapter;
 }
 
-const register: TipExtraction[] = [];
+const legacyRegister: TipExtraction[] = [];
+const legacyEdition: EditionTipExtraction[] = [];
 for (const legacyChapter of legacy) {
-  const slug = indiaByChapter.get(legacyChapter.chapter)?.slug || 'chapter-' + legacyChapter.chapter;
   for (const tip of legacyChapter.tips) {
-    register.push(extractTip(tip, slug));
+    legacyRegister.push(extractTip(tip, slugFor(legacyChapter.chapter)));
+    legacyEdition.push(extractTipEdition(tip, slugFor(legacyChapter.chapter), 'LEGACY_SOURCE'));
   }
 }
 
-// Fail closed on ID accounting: the register must cover every legacy tip exactly once.
-const legacyIds = legacy.flatMap((chapter) => chapter.tips.map((tip) => tip.id));
-const seen = new Set(register.map((entry) => entry.legacyId));
-const missing = legacyIds.filter((id) => !seen.has(id));
-const duplicated = legacyIds.filter((id, index) => legacyIds.indexOf(id) !== index);
-if (missing.length > 0) throw new Error('Extraction skipped legacy IDs: ' + missing.join(', '));
-if (duplicated.length > 0) throw new Error('Duplicate legacy IDs in source: ' + duplicated.join(', '));
-if (register.length !== legacyIds.length) {
-  throw new Error('Register size ' + register.length + ' does not match legacy count ' + legacyIds.length);
+const indiaEdition: EditionTipExtraction[] = [];
+for (const indiaChapter of indiaLive) {
+  for (const tip of indiaChapter.tips) {
+    indiaEdition.push(extractTipEdition(tip, indiaChapter.slug, 'INDIA_PUBLICATION'));
+  }
 }
 
-const duplicates = findDuplicateClusters(register);
-const summary = summarizeRegister(register, duplicates);
+function assertAccounting(label: string, source: LegacyChapter[] | IndiaChapter[], register: { legacyId: string }[]): string[] {
+  const ids = source.flatMap((chapter) => chapter.tips.map((tip) => tip.id));
+  const seen = new Set(register.map((entry) => entry.legacyId));
+  const missing = ids.filter((id) => !seen.has(id));
+  const duplicated = ids.filter((id, index) => ids.indexOf(id) !== index);
+  if (missing.length > 0) throw new Error(label + ' skipped IDs: ' + missing.join(', '));
+  if (duplicated.length > 0) throw new Error(label + ' has duplicate IDs: ' + duplicated.join(', '));
+  if (register.length !== ids.length) {
+    throw new Error(label + ' size ' + register.length + ' does not match source count ' + ids.length);
+  }
+  return ids;
+}
+
+const legacyIds = assertAccounting('LEGACY_SOURCE', legacy, legacyEdition);
+const indiaIds = assertAccounting('INDIA_PUBLICATION', indiaLive, indiaEdition);
+const legacyMissingInIndia = legacyIds.filter((id) => !indiaIds.includes(id));
+const indiaOnlyIds = indiaIds.filter((id) => !legacyIds.includes(id));
+
+const crossEdition = mapCrossEdition(legacyEdition, indiaEdition);
+const duplicates = findDuplicateClusters(legacyRegister);
+
+const countClaims = (register: EditionTipExtraction[]): number =>
+  register.reduce((sum, entry) => sum + entry.claims.length, 0);
+const countRisk = (register: EditionTipExtraction[], risk: string): number =>
+  register.reduce((sum, entry) => sum + entry.claims.filter((claim) => claim.risk === risk).length, 0);
+const countWithSources = (register: EditionTipExtraction[]): number =>
+  register.reduce((sum, entry) => sum + entry.claims.filter((claim) => claim.sources.length > 0).length, 0);
+const countUnassigned = (register: EditionTipExtraction[]): number =>
+  register.reduce((sum, entry) => sum + entry.unassignedSources.length, 0);
+const carriedTotal = crossEdition.reduce((sum, entry) => sum + entry.carriedForward.length, 0);
+const absentTotal = crossEdition.reduce((sum, entry) => sum + entry.absentInIndia.length, 0);
+const newTotal = crossEdition.reduce((sum, entry) => sum + entry.newInIndia.length, 0);
 
 fs.mkdirSync(outDir, { recursive: true });
-fs.writeFileSync(path.join(outDir, 'claim-register.json'), JSON.stringify(register, null, 2) + '\n');
-const csvHeader = 'legacy_id,chapter,route,status,claims,risk_mix,state_evidence,source_candidates';
-const csvRows = register.map((entry) => {
-  const risks = entry.claims.map((claim) => claim.risk).join('|');
-  const state = entry.claims.some((claim) => claim.requiresStateEvidence) ? 'yes' : 'no';
-  const sources = entry.claims[0]?.sourceCandidates.length || 0;
-  return [entry.legacyId, entry.chapter, entry.route, entry.status, entry.claims.length, risks, state, sources].join(',');
-});
-fs.writeFileSync(path.join(outDir, 'claim-register.csv'), csvHeader + '\n' + csvRows.join('\n') + '\n');
+fs.writeFileSync(path.join(outDir, 'claim-register.json'), JSON.stringify(legacyRegister, null, 2) + '\n');
+fs.writeFileSync(path.join(outDir, 'claim-register-legacy.json'), JSON.stringify(legacyEdition, null, 2) + '\n');
+fs.writeFileSync(path.join(outDir, 'claim-register-india.json'), JSON.stringify(indiaEdition, null, 2) + '\n');
+fs.writeFileSync(path.join(outDir, 'cross-edition-map.json'), JSON.stringify(crossEdition, null, 2) + '\n');
 
 const report = [
   '# Claim extraction report — ' + new Date().toISOString().slice(0, 10),
   '',
-  '> Heuristic extraction (visible keyword rules). EXTRACTION_REQUIRES_REVIEW entries need a human or specialist pass. Nothing here is verified evidence.',
+  '> Two registers: LEGACY_SOURCE (inherited provenance) and INDIA_PUBLICATION (live served content). ' +
+  'Heuristic extraction; EXTRACTION_REQUIRES_REVIEW entries need a human or specialist pass. Nothing here is verified evidence.',
   '',
-  '- Tips processed: **' + summary.tipsProcessed + '** / ' + legacyIds.length + ' legacy IDs',
-  '- CLAIMS_EXTRACTED: ' + summary.byStatus.CLAIMS_EXTRACTED,
-  '- NO_FACTUAL_CLAIM: ' + summary.byStatus.NO_FACTUAL_CLAIM,
-  '- EXTRACTION_REQUIRES_REVIEW: ' + summary.byStatus.EXTRACTION_REQUIRES_REVIEW,
-  '- EXTRACTION_FAILED: ' + summary.byStatus.EXTRACTION_FAILED,
-  '- Claims extracted: **' + summary.claimsExtracted + '**',
-  '- By risk: critical ' + summary.byRisk.critical + ', high ' + summary.byRisk.high +
-    ', medium ' + summary.byRisk.medium + ', low ' + summary.byRisk.low,
-  '- Claims with source candidates: ' + summary.withSourceCandidates,
-  '- Claims without source candidates: ' + summary.withoutSourceCandidates,
-  '- Claims requiring state-specific evidence: ' + summary.stateEvidenceRequired,
-  '- Duplicate clusters: ' + summary.duplicateClusters,
+  '## LEGACY_SOURCE (data/en/all-chapters.json)',
   '',
-  'Outputs: `claim-register.json` (full records), `claim-register.csv` (tip summary).',
+  '- Tips processed: **' + legacyEdition.length + '** / ' + legacyIds.length + ' legacy IDs',
+  '- Claims extracted: **' + countClaims(legacyEdition) + '** (critical ' + countRisk(legacyEdition, 'critical') +
+    ', high ' + countRisk(legacyEdition, 'high') + ', medium ' + countRisk(legacyEdition, 'medium') +
+    ', low ' + countRisk(legacyEdition, 'low') + ')',
+  '- Claims with claim-specific source candidates: ' + countWithSources(legacyEdition),
+  '- Unassigned bibliography entries (kept at tip level): ' + countUnassigned(legacyEdition),
+  '',
+  '## INDIA_PUBLICATION (data/en-in/all-chapters.json, live served content)',
+  '',
+  '- Tips processed: **' + indiaEdition.length + '** / ' + indiaIds.length + ' India IDs',
+  '- Claims extracted: **' + countClaims(indiaEdition) + '** (critical ' + countRisk(indiaEdition, 'critical') +
+    ', high ' + countRisk(indiaEdition, 'high') + ', medium ' + countRisk(indiaEdition, 'medium') +
+    ', low ' + countRisk(indiaEdition, 'low') + ')',
+  '- Claims with claim-specific source candidates: ' + countWithSources(indiaEdition),
+  '- Unassigned bibliography entries (kept at tip level): ' + countUnassigned(indiaEdition),
+  '',
+  '## Cross-edition mapping (structural text match; defect labels come from adjudication)',
+  '',
+  '- Legacy IDs missing from India edition: ' + legacyMissingInIndia.length,
+  '- India-only IDs: ' + indiaOnlyIds.length,
+  '- Legacy claims carried forward verbatim: ' + carriedTotal,
+  '- Legacy claims absent from India text: ' + absentTotal,
+  '- New India-edition claims: ' + newTotal,
+  '- Duplicate clusters (legacy): ' + duplicates.length,
+  '',
+  'Outputs: `claim-register-legacy.json`, `claim-register-india.json`, `cross-edition-map.json` ' +
+  '(plus legacy-compatible `claim-register.json`).',
   '',
 ].join('\n');
 fs.writeFileSync(path.join(outDir, 'extraction-report.md'), report);
 
-console.log('extract-claims: ' + summary.tipsProcessed + ' tips, ' + summary.claimsExtracted + ' claims ' +
-  '(critical ' + summary.byRisk.critical + ', high ' + summary.byRisk.high +
-  ', medium ' + summary.byRisk.medium + ', low ' + summary.byRisk.low + ')');
-console.log('statuses: ' + JSON.stringify(summary.byStatus) + '; duplicates: ' + duplicates.length);
+console.log('extract-claims: legacy ' + legacyEdition.length + ' tips / ' + countClaims(legacyEdition) +
+  ' claims; india ' + indiaEdition.length + ' tips / ' + countClaims(indiaEdition) + ' claims');
+console.log('cross-edition: carried ' + carriedTotal + ', absent ' + absentTotal + ', new ' + newTotal +
+  '; missing tips ' + legacyMissingInIndia.length + '; india-only ' + indiaOnlyIds.length);

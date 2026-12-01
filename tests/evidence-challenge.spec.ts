@@ -1,5 +1,15 @@
 import { expect, test } from '@playwright/test';
-import { challengeClaim, researchFor, type ChallengeResearch } from '../src/lib/evidence-challenge';
+import {
+  adjudicateFinding,
+  adjudicationFor,
+  adjudicationForClaim,
+  challengeClaim,
+  researchFor,
+  researchForClaim,
+  type AdjudicationDimensions,
+  type ChallengeAdjudication,
+  type ChallengeResearch,
+} from '../src/lib/evidence-challenge';
 import type { ExtractedClaim } from '../src/lib/claim-extraction';
 import type { EvidenceArtifact } from '../src/lib/confidence-scoring';
 
@@ -94,5 +104,91 @@ test.describe('adversarial challenge (synthetic fixtures)', () => {
 
   test('research lookup misses return undefined', () => {
     expect(researchFor('missing', [])).toBe(undefined);
+  });
+
+  test('legacy research carries to the same India sentence (segmentation-proof)', () => {
+    const normalize = (text: string): string =>
+      text.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+    const research: ChallengeResearch[] = [{
+      claimId: '9-99-c1', researcher: 'test', searchedAt: '2026-12-01', queries: ['q'],
+      sources: [], findings: 'f', amendmentsChecked: true, contradictsClaim: true, qualifiesClaim: false,
+    }];
+    const legacyTexts = new Map([['9-99-c1', 'Title words. The helpline number is 14416 in every state.']]);
+    const indiaClaim = { claimId: '9-99:india:rev:c2', legacyId: '9-99', text: 'The helpline number is 14416 in every state.' };
+    expect(researchForClaim(indiaClaim, research, legacyTexts, normalize)?.claimId).toBe('9-99-c1');
+    expect(researchForClaim({ ...indiaClaim, text: 'Unrelated sentence here.' }, research, legacyTexts, normalize)).toBe(undefined);
+    const list: ChallengeAdjudication[] = [{
+      claimId: '9-99-c1', adjudicatedAt: '2026-12-01', adjudicatedBy: 'test',
+      priorOutcome: 'CONTRADICTED', correctedOutcome: 'QUALIFIED',
+      relationship: 'SCOPE_OR_POPULATION_MISMATCH', dimensions: {
+        endpoint: 'match', measure: 'match', population: 'mismatch',
+        window: 'match', jurisdiction: 'unknown', revision: 'match',
+      },
+      reason: 'r', sources: [], preservesPriorRecord: true,
+    }];
+    expect(adjudicationForClaim(indiaClaim, list, legacyTexts, normalize)?.correctedOutcome).toBe('QUALIFIED');
+  });
+
+  test('IAMI endpoint mismatch: composite numbers do not refute mortality figures', () => {
+    const dimensions: AdjudicationDimensions = {
+      endpoint: 'mismatch', measure: 'match', population: 'match',
+      window: 'match', jurisdiction: 'unknown', revision: 'match',
+    };
+    expect(adjudicateFinding('supports', dimensions)).toBe('PARTIAL_SUPPORT');
+  });
+
+  test('correct mortality figures with overbroad recommendation qualify on scope', () => {
+    const dimensions: AdjudicationDimensions = {
+      endpoint: 'match', measure: 'match', population: 'mismatch',
+      window: 'match', jurisdiction: 'unknown', revision: 'match',
+    };
+    expect(adjudicateFinding('supports', dimensions)).toBe('SCOPE_OR_POPULATION_MISMATCH');
+  });
+
+  test('historical defect corrected in current edition is still a legacy contradiction', () => {
+    const dimensions: AdjudicationDimensions = {
+      endpoint: 'match', measure: 'match', population: 'match',
+      window: 'match', jurisdiction: 'match', revision: 'mismatch',
+    };
+    expect(adjudicateFinding('contradicts', dimensions)).toBe('DIRECT_CONTRADICTION');
+  });
+
+  test('carried-forward historical defect contradicts the current text too', () => {
+    const dimensions: AdjudicationDimensions = {
+      endpoint: 'match', measure: 'match', population: 'match',
+      window: 'match', jurisdiction: 'match', revision: 'match',
+    };
+    expect(adjudicateFinding('contradicts', dimensions)).toBe('DIRECT_CONTRADICTION');
+  });
+
+  test('contradiction on a different endpoint is insufficient evidence', () => {
+    const dimensions: AdjudicationDimensions = {
+      endpoint: 'mismatch', measure: 'unknown', population: 'match',
+      window: 'match', jurisdiction: 'unknown', revision: 'match',
+    };
+    expect(adjudicateFinding('contradicts', dimensions)).toBe('INSUFFICIENT_EVIDENCE');
+  });
+
+  test('unrelated passages and unknown dimensions never verify', () => {
+    const dimensions: AdjudicationDimensions = {
+      endpoint: 'unknown', measure: 'unknown', population: 'unknown',
+      window: 'unknown', jurisdiction: 'unknown', revision: 'unknown',
+    };
+    expect(adjudicateFinding('unrelated', dimensions)).toBe('INSUFFICIENT_EVIDENCE');
+    expect(adjudicateFinding('supports', dimensions)).toBe('CONTEXT_ONLY');
+  });
+
+  test('adjudication corrections are looked up per claim', () => {
+    const list: ChallengeAdjudication[] = [{
+      claimId: '9-99-c1', adjudicatedAt: '2026-12-01', adjudicatedBy: 'test',
+      priorOutcome: 'CONTRADICTED', correctedOutcome: 'QUALIFIED',
+      relationship: 'SCOPE_OR_POPULATION_MISMATCH', dimensions: {
+        endpoint: 'match', measure: 'match', population: 'mismatch',
+        window: 'match', jurisdiction: 'unknown', revision: 'match',
+      },
+      reason: 'numbers right, population wrong', sources: [], preservesPriorRecord: true,
+    }];
+    expect(adjudicationFor('9-99-c1', list)?.correctedOutcome).toBe('QUALIFIED');
+    expect(adjudicationFor('other', list)).toBe(undefined);
   });
 });

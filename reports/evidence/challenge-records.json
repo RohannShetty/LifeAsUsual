@@ -1,197 +1,90 @@
 [
   {
-    "claimId": "1-20-c1",
+    "claimId": "1-32:india:f060c67b:c1",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
-    "outcome": "CONTRADICTED",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "outcome": "NOT_RUN",
     "issues": [
-      "independent research contradicts the claim: The claim states the yearly death rate dropped from 4.9% to 2.9%. The IAMI trial reported a composite endpoint (all-cause death, MI, stent thrombosis) of 5.3% vs 7.2%, not a death rate of 4.9% vs 2.9%. Direction is consistent with vaccination benefit, but the stated numbers do not match the trial; the trial also stopped early with crossover. Numbers as worded are unsupported."
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "1-37:india:e462e2c6:c4",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "1-43:india:6a44a2f4:c3",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "1-44:india:8b6ad9b3:c16",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "1-46:india:eaa85a5c:c1",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "outcome": "INCONCLUSIVE",
+    "issues": [
+      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
+      "source freshness unchecked; amendments or superseding rules not yet reviewed",
+      "retrieved content not yet independently spot-checked"
     ],
     "sources": [
-      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8432443/",
-      "https://www.acc.org/latest-in-cardiology/clinical-trials/2021/08/26/01/23/iami"
+      "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251121701501.pdf"
     ]
   },
   {
-    "claimId": "1-25-c1",
+    "claimId": "1-46:india:eaa85a5c:c14",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
-    "outcome": "CONTRADICTED",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "outcome": "INCONCLUSIVE",
     "issues": [
-      "independent research contradicts the claim: The claim advises calling 12356 for suicidal thoughts. 12356 is a Chinese helpline number; India's national mental-health helpline is teleMANAS 14416 / 1800-891-4416 (MoHFW). Presenting 12356 as the number to call is wrong for Indian readers and safety-critical."
+      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
+      "source freshness unchecked; amendments or superseding rules not yet reviewed",
+      "retrieved content not yet independently spot-checked"
     ],
     "sources": [
-      "https://iitk.ac.in/counsel/TeleManas.php",
-      "https://paper.people.com.cn/rmrb/pc/content/202511/28/content_30117256.html"
+      "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251121701501.pdf"
     ]
   },
   {
-    "claimId": "1-25-c3",
+    "claimId": "1-46:india:eaa85a5c:c16",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
-    "outcome": "NOT_RUN",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "outcome": "INCONCLUSIVE",
     "issues": [
-      "no retrieval artifact on record; claim never fetched"
-    ],
-    "sources": []
-  },
-  {
-    "claimId": "1-25-c4",
-    "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
-    "outcome": "NOT_RUN",
-    "issues": [
-      "no retrieval artifact on record; claim never fetched"
-    ],
-    "sources": []
-  },
-  {
-    "claimId": "1-25-c5",
-    "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
-    "outcome": "NOT_RUN",
-    "issues": [
-      "no retrieval artifact on record; claim never fetched"
-    ],
-    "sources": []
-  },
-  {
-    "claimId": "1-25-c7",
-    "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
-    "outcome": "NOT_RUN",
-    "issues": [
-      "no retrieval artifact on record; claim never fetched"
-    ],
-    "sources": []
-  },
-  {
-    "claimId": "1-31-c3",
-    "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
-    "outcome": "NOT_RUN",
-    "issues": [
-      "no retrieval artifact on record; claim never fetched"
-    ],
-    "sources": []
-  },
-  {
-    "claimId": "1-32-c1",
-    "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
-    "outcome": "NOT_RUN",
-    "issues": [
-      "no retrieval artifact on record; claim never fetched"
-    ],
-    "sources": []
-  },
-  {
-    "claimId": "1-32-c3",
-    "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
-    "outcome": "NOT_RUN",
-    "issues": [
-      "no retrieval artifact on record; claim never fetched"
-    ],
-    "sources": []
-  },
-  {
-    "claimId": "1-32-c6",
-    "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
-    "outcome": "NOT_RUN",
-    "issues": [
-      "no retrieval artifact on record; claim never fetched"
-    ],
-    "sources": []
-  },
-  {
-    "claimId": "1-32-c7",
-    "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
-    "outcome": "NOT_RUN",
-    "issues": [
-      "no retrieval artifact on record; claim never fetched"
-    ],
-    "sources": []
-  },
-  {
-    "claimId": "1-33-c1",
-    "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
-    "outcome": "NOT_RUN",
-    "issues": [
-      "no retrieval artifact on record; claim never fetched"
-    ],
-    "sources": []
-  },
-  {
-    "claimId": "1-37-c5",
-    "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
-    "outcome": "NOT_RUN",
-    "issues": [
-      "no retrieval artifact on record; claim never fetched"
-    ],
-    "sources": []
-  },
-  {
-    "claimId": "1-43-c3",
-    "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
-    "outcome": "NOT_RUN",
-    "issues": [
-      "no retrieval artifact on record; claim never fetched"
-    ],
-    "sources": []
-  },
-  {
-    "claimId": "1-44-c16",
-    "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
-    "outcome": "NOT_RUN",
-    "issues": [
-      "no retrieval artifact on record; claim never fetched"
-    ],
-    "sources": []
-  },
-  {
-    "claimId": "1-45-c19",
-    "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
-    "outcome": "NOT_RUN",
-    "issues": [
-      "no retrieval artifact on record; claim never fetched"
-    ],
-    "sources": []
-  },
-  {
-    "claimId": "1-46-c11",
-    "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
-    "outcome": "NOT_RUN",
-    "issues": [
-      "no retrieval artifact on record; claim never fetched"
-    ],
-    "sources": []
-  },
-  {
-    "claimId": "1-48-c9",
-    "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
-    "outcome": "CONTRADICTED",
-    "issues": [
-      "independent research contradicts the claim: The claim advises inducing vomiting immediately after eating something suspicious. Current poison first-aid guidance says the opposite: do NOT make a person throw up unless a poison center or clinician says so. The advice as worded is dangerous."
+      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
+      "source freshness unchecked; amendments or superseding rules not yet reviewed",
+      "retrieved content not yet independently spot-checked"
     ],
     "sources": [
-      "https://medlineplus.gov/ency/article/002772.htm",
-      "https://ndpoison.org/poison-first-aid/"
+      "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251121701501.pdf"
     ]
   },
   {
-    "claimId": "2-21-c5",
+    "claimId": "2-3:india:c5e88937:c7",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -199,9 +92,9 @@
     "sources": []
   },
   {
-    "claimId": "2-40-c2",
+    "claimId": "2-21:india:583fbb81:c5",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -209,9 +102,9 @@
     "sources": []
   },
   {
-    "claimId": "2-40-c5",
+    "claimId": "2-44:india:4edf839f:c13",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -219,9 +112,9 @@
     "sources": []
   },
   {
-    "claimId": "2-44-c1",
+    "claimId": "2-47:india:cae22a93:c6",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -229,9 +122,54 @@
     "sources": []
   },
   {
-    "claimId": "2-44-c12",
+    "claimId": "3-4:india:a0a1d529:c1",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "outcome": "INCONCLUSIVE",
+    "issues": [
+      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
+      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
+      "source freshness unchecked; amendments or superseding rules not yet reviewed",
+      "retrieved content not yet independently spot-checked"
+    ],
+    "sources": [
+      "https://doi.org/10.5664/jcsm.3170"
+    ]
+  },
+  {
+    "claimId": "3-4:india:a0a1d529:c2",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "outcome": "INCONCLUSIVE",
+    "issues": [
+      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
+      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
+      "source freshness unchecked; amendments or superseding rules not yet reviewed",
+      "retrieved content not yet independently spot-checked"
+    ],
+    "sources": [
+      "https://doi.org/10.5664/jcsm.3170"
+    ]
+  },
+  {
+    "claimId": "3-4:india:a0a1d529:c3",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "outcome": "INCONCLUSIVE",
+    "issues": [
+      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
+      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
+      "source freshness unchecked; amendments or superseding rules not yet reviewed",
+      "retrieved content not yet independently spot-checked"
+    ],
+    "sources": [
+      "https://doi.org/10.5664/jcsm.3170"
+    ]
+  },
+  {
+    "claimId": "3-4:india:a0a1d529:c5",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -239,9 +177,9 @@
     "sources": []
   },
   {
-    "claimId": "2-46-c6",
+    "claimId": "3-25:india:1242b080:c11",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -249,9 +187,94 @@
     "sources": []
   },
   {
-    "claimId": "2-47-c9",
+    "claimId": "6-4:india:14e2e99d:c3",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "6-4:india:14e2e99d:c5",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "outcome": "INCONCLUSIVE",
+    "issues": [
+      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
+      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
+      "source freshness unchecked; amendments or superseding rules not yet reviewed",
+      "retrieved content not yet independently spot-checked"
+    ],
+    "sources": [
+      "https://pharmeasy.in/health-care/products/evion-400mg-strip-of-10-capsules-46324"
+    ]
+  },
+  {
+    "claimId": "6-16:india:f3ede136:c6",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "6-17:india:2b6e4092:c3",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "6-17:india:2b6e4092:c5",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "6-17:india:2b6e4092:c11",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "6-19:india:a00fc33a:c1",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "6-19:india:a00fc33a:c3",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "6-19:india:a00fc33a:c5",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T08:07:55.847Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"

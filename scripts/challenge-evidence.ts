@@ -6,11 +6,14 @@ import {
   type ClaimConfidence,
   type EvidenceArtifact,
 } from '../src/lib/confidence-scoring';
-import type { TipExtraction } from '../src/lib/claim-extraction';
+import type { EditionTipExtraction, TipExtraction } from '../src/lib/claim-extraction';
+import { normalizeClaim } from '../src/lib/claim-extraction';
 import {
+  adjudicationForClaim,
   authorityHeuristic,
   challengeClaim,
-  researchFor,
+  researchForClaim,
+  type ChallengeAdjudication,
   type ChallengeOutcome,
   type ChallengeRecord,
   type ChallengeResearch,
@@ -47,7 +50,20 @@ const limit = limitArg ? Number.parseInt(limitArg.split('=')[1], 10) : 25;
 const riskArg = args.find((arg) => arg.startsWith('--risk='));
 const onlyRisk = riskArg ? riskArg.split('=')[1].split(',') : ['critical', 'high'];
 
-const register = readJson<TipExtraction[]>(path.join(outDir, 'claim-register.json'));
+const register = readJson<EditionTipExtraction[]>(path.join(outDir, 'claim-register-india.json'));
+const legacyRegister = readJson<EditionTipExtraction[]>(path.join(outDir, 'claim-register-legacy.json'));
+const legacyTexts = new Map<string, string>();
+for (const entry of legacyRegister) {
+  for (const legacyClaim of entry.claims) legacyTexts.set(legacyClaim.claimId, legacyClaim.text);
+}
+try {
+  const compat = readJson<TipExtraction[]>(path.join(outDir, 'claim-register.json'));
+  for (const entry of compat) {
+    for (const compatClaim of entry.claims) legacyTexts.set(compatClaim.claimId, compatClaim.text);
+  }
+} catch {
+  // Compat register absent; edition registers suffice.
+}
 let artifacts: EvidenceArtifact[] = [];
 try {
   const raw = readJson<EvidenceArtifact[]>(path.join(outDir, 'retrieval-artifacts.json'));
@@ -62,19 +78,42 @@ try {
 } catch {
   research = [];
 }
+let adjudications: ChallengeAdjudication[] = [];
+try {
+  const rawAdjudications = readJson<ChallengeAdjudication[]>(path.join(outDir, 'challenge-adjudications.json'));
+  if (Array.isArray(rawAdjudications)) adjudications = rawAdjudications;
+} catch {
+  adjudications = [];
+}
+
+const offsetArg = args.find((arg) => arg.startsWith('--offset='));
+const offset = offsetArg ? Number.parseInt(offsetArg.split('=')[1], 10) : 0;
+const labelArg = args.find((arg) => arg.startsWith('--label='));
+const label = labelArg ? labelArg.split('=')[1] : 'batch-01';
 
 const ranked = register
   .flatMap((entry) => entry.claims.map((claim) => ({ entry, claim })))
   .filter(({ claim }) => onlyRisk.includes(claim.risk) && claim.sourceCandidates.length > 0);
 const riskOrder = { critical: 0, high: 1, medium: 2, low: 3 } as const;
 ranked.sort((a, b) => riskOrder[a.claim.risk] - riskOrder[b.claim.risk]);
-const batch = ranked.slice(0, Number.isFinite(limit) ? limit : 25);
+const size = Number.isFinite(limit) ? limit : 25;
+const start = Number.isFinite(offset) && offset > 0 ? offset : 0;
+const batch = ranked.slice(start, start + size);
 
 const reviewedAt = new Date().toISOString();
 const challenges: ChallengeRecord[] = [];
 const scores: ClaimConfidence[] = [];
 for (const { claim } of batch) {
-  const record = challengeClaim(claim, artifacts, reviewedAt, researchFor(claim.claimId, research));
+  const record = challengeClaim(claim, artifacts, reviewedAt, researchForClaim(claim, research, legacyTexts, normalizeClaim));
+  // Adjudication corrections supersede the outcome but preserve the prior record.
+  const correction = adjudicationForClaim(claim, adjudications, legacyTexts, normalizeClaim);
+  if (correction && correction.preservesPriorRecord) {
+    record.outcome = correction.correctedOutcome;
+    record.issues.push('adjudication ' + correction.relationship + ': ' + correction.reason);
+    for (const source of correction.sources) {
+      if (!record.sources.includes(source.url)) record.sources.push(source.url);
+    }
+  }
   challenges.push(record);
   const matched = passageVerifiedArtifacts(claim.claimId, artifacts).length > 0;
   const authority = claim.sourceCandidates.length > 0
@@ -101,16 +140,18 @@ for (const { claim } of batch) {
 }
 
 fs.mkdirSync(outDir, { recursive: true });
-fs.writeFileSync(path.join(outDir, 'challenge-records.json'), JSON.stringify(challenges, null, 2) + '\n');
+const recordFile = label === 'batch-01' ? 'challenge-records.json' : 'challenge-records-' + label + '.json';
+const reportFile = label === 'batch-01' ? 'batch-01-risk-first.md' : label + '-risk-first.md';
+fs.writeFileSync(path.join(outDir, recordFile), JSON.stringify(challenges, null, 2) + '\n');
 
 const byOutcome: Record<ChallengeOutcome, number> = { PASSED: 0, CONTRADICTED: 0, QUALIFIED: 0, INCONCLUSIVE: 0, NOT_RUN: 0 };
 for (const record of challenges) byOutcome[record.outcome] += 1;
 const held = scores.filter((score) => score.recommendation === 'hold').length;
 
 const lines = [
-  '# Batch 01 — risk-first challenge (' + onlyRisk.join('/') + ') — ' + reviewedAt.slice(0, 10),
+  '# ' + label + ' — risk-first challenge, India edition (' + onlyRisk.join('/') + ') — ' + reviewedAt.slice(0, 10),
   '',
-  '> First adversarial slice over the retrieval prototype batch. Scores are heuristic and metadata-led; ' +
+  '> Adversarial pass over the INDIA_PUBLICATION register: multi-candidate retrieval, independent research and adjudication corrections. Scores are heuristic and metadata-led; ' +
   'no claim is publishable from this report. High/critical claims additionally require qualified review.',
   '',
   '- Batch claims: **' + batch.length + '**',
@@ -132,10 +173,10 @@ const lines = [
       ' | ' + score.total + '/' + score.band + '-' + score.evidenceLevel + ' | ' + score.holds.join('; ') + ' |';
   }),
   '',
-  'Challenge records: `challenge-records.json`. Retrieval artifacts: `retrieval-artifacts.json`.',
+  'Challenge records: `' + recordFile + '`. Retrieval artifacts: `retrieval-artifacts.json`.',
   '',
 ];
-fs.writeFileSync(path.join(outDir, 'batch-01-risk-first.md'), lines.join('\n'));
+fs.writeFileSync(path.join(outDir, reportFile), lines.join('\n'));
 
 console.log('challenge-evidence: ' + batch.length + ' challenged (' + JSON.stringify(byOutcome) + '), held ' + held + '/' + scores.length);
 console.log('wrote reports/evidence/challenge-records.json, reports/evidence/batch-01-risk-first.md');

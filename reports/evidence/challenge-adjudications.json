@@ -1,0 +1,92 @@
+[
+  {
+    "claimId": "1-25-c1",
+    "adjudicatedAt": "2026-12-01",
+    "adjudicatedBy": "phase-2c correction pass: legacy-vs-India file comparison plus MoHFW/Tele-MANAS sources",
+    "priorOutcome": "CONTRADICTED",
+    "correctedOutcome": "CONTRADICTED",
+    "relationship": "DIRECT_CONTRADICTION",
+    "dimensions": {
+      "endpoint": "match",
+      "measure": "match",
+      "population": "match",
+      "window": "match",
+      "jurisdiction": "mismatch",
+      "revision": "mismatch"
+    },
+    "reason": "Scope correction, not outcome change: the 12356 number is a LEGACY_DEFECT confined to the inherited source text. The live India edition (title and helpline wording) already carries Tele-MANAS 14416, verified against MoHFW/DGHS programme records and the counselling-page passage on record. No live publication defect remains for this claim; the legacy text must still be retired or corrected at source.",
+    "sources": [
+      {
+        "url": "https://iitk.ac.in/counsel/TeleManas.php",
+        "passage": "Anyone can call the toll-free numbers 14416 or 1800-891-4416.",
+        "locator": "External 24x7 Counselling by Tele MANAS section",
+        "retrievedAt": "2026-12-01"
+      },
+      {
+        "url": "https://paper.people.com.cn/rmrb/pc/content/202511/28/content_30117256.html",
+        "passage": "Article titled 'I answer calls at 12356' profiling a hotline operator (People's Daily, China).",
+        "locator": "article title and byline context (Chinese-language page)",
+        "retrievedAt": "2026-12-01"
+      }
+    ],
+    "preservesPriorRecord": true
+  },
+  {
+    "claimId": "1-48-c9",
+    "adjudicatedAt": "2026-12-01",
+    "adjudicatedBy": "phase-2c correction pass: legacy-vs-India file comparison plus poison-control guidance",
+    "priorOutcome": "CONTRADICTED",
+    "correctedOutcome": "CONTRADICTED",
+    "relationship": "DIRECT_CONTRADICTION",
+    "dimensions": {
+      "endpoint": "match",
+      "measure": "match",
+      "population": "match",
+      "window": "match",
+      "jurisdiction": "match",
+      "revision": "mismatch"
+    },
+    "reason": "Scope correction: inducing vomiting is a LEGACY_DEFECT — the inherited source advises it and current first-aid guidance contradicts it for general poisoning. The live India edition no longer contains the instruction (rewritten around bongkrekic-acid food safety with FSSAI context), so no live publication defect remains for this exact wording. The correction is recorded against the legacy revision only; any future vomiting-related wording needs exposure-specific (chemical vs foodborne) Indian guidance and stays held for qualified review.",
+    "sources": [
+      {
+        "url": "https://medlineplus.gov/ency/article/002772.htm",
+        "passage": "Do not make a person throw up unless told to do so by the poison control center or a health care provider.",
+        "locator": "MedlinePlus poisoning first-aid section",
+        "retrievedAt": "2026-12-01"
+      }
+    ],
+    "preservesPriorRecord": true
+  },
+  {
+    "claimId": "1-20-c1",
+    "adjudicatedAt": "2026-12-01",
+    "adjudicatedBy": "phase-2c correction pass: primary-source recheck via PMC full text (browser-rendered)",
+    "priorOutcome": "CONTRADICTED",
+    "correctedOutcome": "QUALIFIED",
+    "relationship": "SCOPE_OR_POPULATION_MISMATCH",
+    "dimensions": {
+      "endpoint": "match",
+      "measure": "match",
+      "population": "mismatch",
+      "window": "match",
+      "jurisdiction": "unknown",
+      "revision": "match"
+    },
+    "reason": "The prior CONTRADICTED verdict compared the wrong endpoint. The PMC full text of the IAMI report states 12-month all-cause mortality of 2.9% vaccine versus 4.9% placebo (HR 0.59) — the claim's figures are numerically supported (DIRECT_SUPPORT on the mortality endpoint; composite 5.3% vs 7.2% is a different endpoint and must not be substituted). The claim is QUALIFIED, not contradicted, because its recommendation extends beyond the trial population (post-MI patients, halted early with crossover, 12-month window) to all cardiovascular patients and older adults, and the India edition carries the same wording flagged disputed. Prior record preserved; this correction supersedes its outcome.",
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8432443/",
+        "passage": "Influenza vaccination also reduced by 41% both all-cause mortality (2.9% versus 4.9%; HR 0.59, 95% CI 0.39-0.89, P = 0.010) and cardiovascular mortality (2.7% versus 4.5%).",
+        "locator": "IAMI results section, 12-month outcomes paragraph",
+        "retrievedAt": "2026-12-01"
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8432443/",
+        "passage": "At 12 months, influenza vaccination was associated with a 28% reduction in the risk of a composite of all-cause death, MI or stent thrombosis (the primary outcome) compared with placebo (5.3% versus 7.2%).",
+        "locator": "IAMI results section, primary outcome paragraph",
+        "retrievedAt": "2026-12-01"
+      }
+    ],
+    "preservesPriorRecord": true
+  }
+]

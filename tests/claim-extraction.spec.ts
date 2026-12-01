@@ -2,10 +2,15 @@ import { expect, test } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  associateSources,
   classifyKind,
   classifyRisk,
+  contentRevision,
   extractTip,
+  extractTipEdition,
   findDuplicateClusters,
+  mapCrossEdition,
+  parseSourceEntries,
   splitSentences,
   summarizeRegister,
   type TipExtraction,
@@ -115,5 +120,63 @@ test.describe('claim extraction (synthetic fixtures plus corpus accounting)', ()
         expect(item.id).toBe(chapter.chapter + '-' + item.tip);
       }
     }
+  });
+
+  test('edition extraction uses stable per-edition revision-scoped IDs', () => {
+    const legacy = extractTipEdition(tip(), 'test-slug', 'LEGACY_SOURCE');
+    const india = extractTipEdition(tip(), 'test-slug', 'INDIA_PUBLICATION');
+    expect(legacy.edition).toBe('LEGACY_SOURCE');
+    expect(india.edition).toBe('INDIA_PUBLICATION');
+    expect(legacy.revision).toBe(india.revision);
+    expect(legacy.claims[0].claimId).toContain(':legacy:');
+    expect(india.claims[0].claimId).toContain(':india:');
+    expect(legacy.claims[0].claimId).not.toBe(india.claims[0].claimId);
+    const changed = extractTipEdition(tip({ benefit: 'A spare key saves Rs 600.' }), 'test-slug', 'LEGACY_SOURCE');
+    expect(changed.revision).not.toBe(legacy.revision);
+    expect(contentRevision(['a'])).toBe(contentRevision(['a']));
+    expect(contentRevision(['a'])).not.toBe(contentRevision(['b']));
+  });
+
+  test('sources parse from citations and associate per claim, never blasted', () => {
+    const entries = parseSourceEntries(
+      'NHTSA (2024). Occupant Protection: 45% reduction. <https://example.org/nhtsa>; WHO fact sheet. <https://example.org/who>',
+    );
+    expect(entries).toHaveLength(2);
+    expect(entries[0].citation).toContain('NHTSA');
+    const bare = parseSourceEntries('See https://example.org/bare-guide for details.');
+    expect(bare).toHaveLength(1);
+    expect(bare[0].citation).toContain('uncited');
+    const matched = associateSources('Seat belts cut fatal injury risk by 45% in cars.', entries);
+    expect(matched.map((source) => source.url)).toEqual(['https://example.org/nhtsa']);
+    expect(matched[0].relevance).toBe('cited-number-match');
+    expect(matched[0].citedByTip).toBe(true);
+    expect(matched[0].discoveredIndependently).toBe(false);
+    const edition = extractTipEdition(
+      tip({ sources: 'NHTSA (2024). 45% reduction. <https://example.org/nhtsa>; Unrelated page. <https://example.org/other>' }),
+      's',
+      'LEGACY_SOURCE',
+    );
+    const withSources = edition.claims.filter((claim) => claim.sources.length > 0);
+    expect(withSources.length).toBeGreaterThan(0);
+    for (const claim of edition.claims) {
+      for (const source of claim.sources) expect(source.relevanceReason.length).toBeGreaterThan(0);
+    }
+    expect(edition.unassignedSources.map((entry) => entry.url)).toContain('https://example.org/other');
+  });
+
+  test('cross-edition mapping separates carried, absent and new claims', () => {
+    const legacyEntry = extractTipEdition(tip(), 's', 'LEGACY_SOURCE');
+    const sameIndia = extractTipEdition(tip(), 's', 'INDIA_PUBLICATION');
+    const changedIndia = extractTipEdition(
+      tip({ inPlainWords: 'Completely rewritten guidance with no factual claims, just a calm framing sentence.' }),
+      's',
+      'INDIA_PUBLICATION',
+    );
+    const mapped = mapCrossEdition([legacyEntry], [sameIndia, changedIndia]);
+    expect(mapped).toHaveLength(1);
+    expect(mapped[0].presence).toBe('both');
+    expect(mapped[0].carriedForward.length).toBe(legacyEntry.claims.length);
+    const mappedChanged = mapCrossEdition([legacyEntry], [changedIndia]);
+    expect(mappedChanged[0].absentInIndia.length).toBe(legacyEntry.claims.length);
   });
 });
