@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import fs from 'node:fs';
+import { loadPackTrustSummary } from '../src/lib/offline-pack-trust';
 import {
   DEFAULT_STALE_AFTER_DAYS,
   evaluatePackEligibility,
@@ -27,11 +28,29 @@ const pack = (overrides: Record<string, unknown> = {}) => ({
 const trust: TrustSummary = {
   eligibleHelpRoutes: new Set(['/help/report-financial-cyber-fraud/']),
   ownerSelfReviewHelpRoutes: new Set(['/help/report-financial-cyber-fraud/']),
+  specialistReviewRequiredHelpRoutes: new Set(['/help/report-financial-cyber-fraud/']),
   reviewedGuideRoutes: new Set(['/guides/reviewed-guide/']),
   approvedChecklistCount: 0
 };
 
 test.describe('offline pack manifest (pure)', () => {
+  test('the live high-risk fraud guide is held until independent qualified review covers its claims', () => {
+    const liveTrust = loadPackTrustSummary();
+    expect(liveTrust.specialistReviewRequiredHelpRoutes.has('/help/report-financial-cyber-fraud/')).toBe(true);
+    const fraudPack = readOfflinePacks({
+      packs: [{
+        id: 'cyber-fraud-help',
+        title: 'Cyber fraud help',
+        locale: 'en-IN',
+        state: 'human-reviewed',
+        contentRevision: '2026-11-17',
+        verifiedDate: '2026-11-17',
+        urls: ['help/report-financial-cyber-fraud/', 'offline/']
+      }]
+    }).packs[0];
+    expect(evaluatePackEligibility(fraudPack, liveTrust).eligibility).toBe('awaiting-review');
+  });
+
   test('the shipped manifest lists three valid packs with base-relative routes', () => {
     const manifest = readOfflinePacks(shipped());
     expect(manifest.packs.map((entry) => entry.id)).toEqual([
@@ -92,7 +111,7 @@ test.describe('offline pack manifest (pure)', () => {
     const now = new Date('2026-12-01T00:00:00.000Z');
     const views = offlinePackViews(shipped(), now, trust);
     expect(views.map((v) => [v.id, v.eligibility])).toEqual([
-      ['cyber-fraud-help', 'eligible'],
+      ['cyber-fraud-help', 'awaiting-review'],
       ['travel-preparation', 'awaiting-review'],
       ['checklists-shell', 'unavailable']
     ]);
@@ -104,6 +123,18 @@ test.describe('offline pack manifest (pure)', () => {
       packs: [pack({ state: 'human-reviewed', urls: ['guides/unreviewed/', 'offline/'] })]
     }).packs[0];
     expect(evaluatePackEligibility(unbacked, trust).eligibility).toBe('awaiting-review');
+
+    const lowRiskTrust: TrustSummary = {
+      eligibleHelpRoutes: new Set(['/help/low-risk-guide/']),
+      ownerSelfReviewHelpRoutes: new Set(['/help/low-risk-guide/']),
+      specialistReviewRequiredHelpRoutes: new Set(),
+      reviewedGuideRoutes: new Set(),
+      approvedChecklistCount: 0
+    };
+    const lowRiskPack = readOfflinePacks({
+      packs: [pack({ state: 'human-reviewed', urls: ['help/low-risk-guide/', 'offline/'] })]
+    }).packs[0];
+    expect(evaluatePackEligibility(lowRiskPack, lowRiskTrust).eligibility).toBe('eligible');
 
     const withdrawn = readOfflinePacks({
       packs: [pack({ state: 'withdrawn', urls: ['help/report-financial-cyber-fraud/'] })]
