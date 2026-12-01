@@ -1,6 +1,6 @@
 # LifeAsUsual — Durable Execution Ledger
 
-> Poteto Mode autonomous delivery run — 28 November 2026.
+> Poteto Mode autonomous delivery ledger — 1 December 2026; see latest Phase 2D completion checkpoint below.
 > Canonical epic: <https://github.com/RohannShetty/LifeAsUsual/issues/4>
 > Mission: `LIFEASUSUAL_AUTONOMOUS_DELIVERY_MISSION.md` (local, not committed).
 
@@ -8,7 +8,22 @@ This ledger is the recovery checkpoint for an interrupted run. It records the
 current master, what merged, exact-head evidence, unmerged work, and the next
 safe action. It is not a release declaration.
 
-## Phase 2D run — 1 December 2026 (matcher, batches 02/03, travel slice, offline packs)
+
+## Phase 2D completed — 1 December 2026
+
+- **Starting master:** `e998031`; **final master/production:** `e5b1e3e` (`e5b1e3e638154991ebd19af19f7539be8477f259`).
+- **Merged:** #104 `af21b32` (matcher validation, evidence batches and travel vertical slice); #105 `e5b1e3e` (selective offline packs and performance baseline). Exact-head CI green before both merges.
+- **Post-merge:** India verification [46637142414](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46637142414) and Pages deployment [46637142476](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46637142476) successful. Production smoke 6/6 routes HTTP 200, including `/offline/`.
+- **Claim registers:** LEGACY_SOURCE 4,756; INDIA_PUBLICATION 4,168; each accounts for 765 tip IDs. Cross-edition map: 1,748 carried, 3,008 absent, 2,420 new. Mapping counts are not evidence verification.
+- **Batch 02:** 25/25 challenged, 0 passed; one suspected wrong-source machine contradiction on `6-30:c7` requires adjudication. All unresolved claims remain held.
+- **Travel-21 vertical slice:** 30 attempts, 0 verified passages, 8/8 held, not publication-eligible.
+- **Product:** selective offline packs, stale warnings and honest offline states shipped; performance baseline recorded. 756 Playwright tests passed/0 failed; evidence suite 232/232; Astro check 0 errors. Actual device checklist rows remain pending. Audio is not implemented.
+- **External/high-risk:** #74 remains draft pending qualified finance/legal review and is behind current master; #75 remains untouched/conflicting pending a safe manual rebase and qualified medical review. No specialist approval is claimed.
+- **Branch:** unsubmitted Chapter 5 batch-05 branch remains untouched pending owner confirmation.
+- **Release:** P0–P9 all remain open; public promotion not authorized.
+- **Next:** enrich official-source deep links/locators before batch 04+; adjudicate wrong-source match and label semantics in separate PR; complete one genuinely evidence-supported low/medium-risk India-publication vertical slice; harden offline packs for asset completeness, withdrawal and cache refresh/removal; continue locales and product acceptance independently.
+
+## Phase 2D pre-merge working snapshot — 1 December 2026 (matcher, batches 02/03, travel slice, offline packs)
 
 - **Start of run:** local `e998031` already at origin/master; production smoke 7/7 routes 200.
 - **Unmerged evidence:** matcher fixture suite + M-2/M-5 fixes + carryover provenance (`src/lib/evidence-challenge.ts`, `scripts/challenge-evidence.ts`, `tests/evidence-cross-edition.spec.ts`, `reports/evidence/cross-edition-validation.md`); batch 02 + batch 03 retrieve/challenge with human-review annotations; travel slice 14-step pack (`scripts/retrieve-slice.ts`, `reports/evidence/slice-travel-21*.md/json`); M-1/M-4 inspected (fail-closed/conservative, no change).
