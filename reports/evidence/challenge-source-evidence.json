@@ -1,0 +1,40 @@
+{
+  "1-25-c1": [
+    {
+      "url": "https://iitk.ac.in/counsel/TeleManas.php",
+      "status": "browser-rendered",
+      "hash": "sha256:7e3a6daf1038943f8bb2fa6b4ec1e572c2819922cddd54c7e00ddb4bb95aafba",
+      "passageChars": 400,
+      "locator": "rendered DOM text; fetched page text near offset 0 (8/8 keyword hits)",
+      "title": "Centre for Mental Health and Wellbeing, IIT Kanpur"
+    },
+    {
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202511/28/content_30117256.html",
+      "status": "browser-rendered",
+      "hash": "sha256:714bf17cafaf23c6d5b169ea8d66f827b2114b60cd494baccce906362d1adfb9",
+      "passageChars": 0,
+      "locator": "rendered DOM text",
+      "title": "“12356”，“没事儿”热线如何解“心事”（人民眼·心理健康）"
+    }
+  ],
+  "1-48-c9": [
+    {
+      "url": "https://medlineplus.gov/ency/article/002772.htm",
+      "status": "browser-rendered",
+      "hash": "sha256:01a980d8826a444faf2a66c4ec6a77ec3f90bfb74ba01659b4897a14dd70570b",
+      "passageChars": 400,
+      "locator": "rendered DOM text; fetched page text near offset 2000 (8/8 keyword hits)",
+      "title": "Chlorine poisoning: MedlinePlus Medical Encyclopedia"
+    }
+  ],
+  "1-20-c1": [
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8432443/",
+      "status": "browser-rendered",
+      "hash": "sha256:d4417db295d4782af6ce5eb06942a6e28a955978dd36a61bbbb45d7f7a5ea230",
+      "passageChars": 400,
+      "locator": "rendered DOM text; fetched page text near offset 2800 (7/8 keyword hits)",
+      "title": "Flu vaccination shortly after MI reduces the risk of complications - PMC"
+    }
+  ]
+}

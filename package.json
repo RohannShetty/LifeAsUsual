@@ -32,6 +32,7 @@
     "evidence:extract": "tsx scripts/extract-claims.ts",
     "evidence:retrieve": "tsx scripts/retrieve-evidence.ts",
     "evidence:challenge": "tsx scripts/challenge-evidence.ts",
+    "evidence:fetch-adjudication-sources": "tsx scripts/fetch-adjudication-sources.ts",
     "verify:actions": "node scripts/verify-actions-pinned.mjs",
     "verify:checklists": "tsx scripts/verify-checklists.ts"
   },

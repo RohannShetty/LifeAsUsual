@@ -83,6 +83,13 @@ export function challengeClaim(
   if (mine.every((artifact) => artifact.verificationStatus === 'unverified')) {
     issues.push('retrieved content not yet independently spot-checked');
   }
+  const qualifyingResearch = research && research.qualifiesClaim && !research.contradictsClaim ? research : undefined;
+  if (qualifyingResearch) {
+    issues.push('independent research qualifies the claim: ' + qualifyingResearch.findings);
+    for (const source of qualifyingResearch.sources) {
+      if (!sources.includes(source.url)) sources.push(source.url);
+    }
+  }
   if (verified.length > 0 && issues.length === 0) {
     return { claimId: claim.claimId, reviewer: CHALLENGE_REVIEWER, reviewedAt, outcome: 'PASSED', issues, sources };
   }
@@ -101,6 +108,14 @@ export interface ChallengeSource {
   passage: string;
   locator: string;
   retrievedAt: string;
+  /** Retrieval evidence from the repo pipeline; absent means excerpt-only. */
+  retrievedEvidence?: {
+    status: string;
+    contentHash: string;
+    retrievalMethod: string;
+    passageChars: number;
+    title: string;
+  };
 }
 
 /** Independent research produced by a separate adversarial pass (agent + web),
@@ -219,7 +234,11 @@ export function adjudicateFinding(
 ): AdjudicationRelationship {
   if (assessment === 'unrelated') return 'INSUFFICIENT_EVIDENCE';
   if (assessment === 'contradicts') {
-    return dimensions.endpoint === 'match' ? 'DIRECT_CONTRADICTION' : 'INSUFFICIENT_EVIDENCE';
+    if (dimensions.endpoint !== 'match') return 'INSUFFICIENT_EVIDENCE';
+    if (dimensions.population === 'mismatch' || dimensions.jurisdiction === 'mismatch') {
+      return 'SCOPE_OR_POPULATION_MISMATCH';
+    }
+    return 'DIRECT_CONTRADICTION';
   }
   if (assessment === 'partial') return 'PARTIAL_SUPPORT';
   const values = [dimensions.endpoint, dimensions.measure, dimensions.population, dimensions.window, dimensions.jurisdiction, dimensions.revision];

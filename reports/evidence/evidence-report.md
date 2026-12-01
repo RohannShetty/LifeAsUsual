@@ -23,6 +23,8 @@
 
 - Challenged: 25. PASSED 0, CONTRADICTED 0, QUALIFIED 0, INCONCLUSIVE 7, NOT_RUN 18. Held 25/25.
 - Legacy adjudications preserved in `challenge-adjudications.json`: 12356 → legacy defect fixed in India; vomiting → legacy defect fixed in India; IAMI numbers → corrected to QUALIFIED (SCOPE_OR_POPULATION_MISMATCH) with primary-source passages, auto-applies to the carried India wording via sentence-level matching when it enters a batch.
+- Adjudication sources carry pipeline retrieval evidence (`challenge-source-evidence.json`, browser-rendered with content hashes); no excerpt-only sources.
+- Adjudication rule (post-review fix): a contradiction on a mismatched population/jurisdiction scopes to SCOPE_OR_POPULATION_MISMATCH instead of DIRECT_CONTRADICTION; qualifying-only research forces QUALIFIED and is never ignored.
 - No claim received adversarial-pass status. Nothing published or reworded.
 
 ## Publication lessons

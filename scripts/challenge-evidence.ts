@@ -179,4 +179,4 @@ const lines = [
 fs.writeFileSync(path.join(outDir, reportFile), lines.join('\n'));
 
 console.log('challenge-evidence: ' + batch.length + ' challenged (' + JSON.stringify(byOutcome) + '), held ' + held + '/' + scores.length);
-console.log('wrote reports/evidence/challenge-records.json, reports/evidence/batch-01-risk-first.md');
+console.log('wrote ' + outDir + '/' + recordFile + ', ' + outDir + '/' + reportFile);

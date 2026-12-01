@@ -8,6 +8,18 @@ This ledger is the recovery checkpoint for an interrupted run. It records the
 current master, what merged, exact-head evidence, unmerged work, and the next
 safe action. It is not a release declaration.
 
+## Fix pass — 1 December 2026 (final-review findings, one pass, TDD)
+
+- **Final: fixed I-1** — `adjudicateFinding` contradiction branch ignored population/jurisdiction scope; now scopes to SCOPE_OR_POPULATION_MISMATCH on mismatch — test `I-1` RED→GREEN, suite 232/232.
+- **Final: fixed I-2** — `qualifiesClaim` was a dead flag; qualifying-only research now forces QUALIFIED with recorded issue and sources — test `I-2` RED→GREEN, suite 232/232.
+- **Final: fixed I-3** — the 4 adjudication source URLs retrieved through the repo browser pipeline with content hashes (`challenge-source-evidence.json`); `retrievedEvidence` attached to every adjudication source; new `evidence:fetch-adjudication-sources` script for reproducibility.
+- **Final: fixed M-3** — challenge script log now uses the actual record/report filenames under `--label`.
+- **Final: minor (deferred): M-1** — `preservesPriorRecord` doubles as applicability gate; documented, all shipped records use `true`.
+- **Final: minor (deferred): M-2** — `partial` bypasses the mismatch taxonomy (label-only; both outcomes hold content).
+- **Final: minor (deferred): M-4** — substring number/entity matching over-associates (conservative direction; every match records its reason; retrieval pass determines addressesClaim).
+- **Final: minor (deferred): M-5** — research/adjudication cross-edition matching shares ~15 lines; containment needs 40+ chars within the same tip/ID stem.
+- **Rulings this cycle:** R1 Playwright (deterministic CI adapter) vs Orca (interactive research) split — cost if wrong: pipeline unrunnable in CI or research unauditable. R2 PR75 rebase aborted on editorial conflicts — cost: stale base until manual rebase; avoids corrupting a medical draft. R3 India batch-01 rerun overwrites batch-01 files (legacy run preserved in git history) — cost: legacy counts only in history; both runs documented in the evidence report. R4 cross-edition matching by sentence containment — cost: a correction could attach to a merely-similar sentence; mitigated by 40-char floor, same tip, same ID stem. R5 contradicts + population/jurisdiction mismatch scopes to QUALIFIED rather than INSUFFICIENT — cost: a genuine cross-population contradiction softens to QUALIFIED; still held, fail-safe.
+
 ## Autonomous run — 1 December 2026, phase 2C (edition-aware evidence + product)
 
 - **Start of run:** local `05e0697` → origin `4dd52d7`; synced clean.
