@@ -76,6 +76,15 @@ Where earlier wording in this file conflicts with these, this block wins: P0's p
 
 - **Snapshot semantics:** this records the master at the start of this integration cycle. Refresh the baseline after post-merge checks finish and before the next integration cycle; do not change acceptance checkboxes based on this documentation update.
 
+### 0.2b Delivery snapshot 1 December 2026 (evidence engine; refresh before changing checkboxes)
+
+- **Master:** `65b27d3282e7f4a257162ce2b4b3a23813de8130`. Merged #91 then #92, each after exact-head green; post-merge master shows India edition verification success, Pages deployment success and dependency audit success.
+- **#91** (merged as `c31146b`): blocks unregistered chapter and guide route files with a protected route-source inventory and negative tests. Trust enforcement only; no content published.
+- **#92** (merged as `65b27d3`): autonomous claim-confidence engine. New `src/lib/confidence-scoring.ts` implements the approved 7-factor model (20/25/15/15/10/10/5, bands 90/80/65) with hard specialist-review holds and a chapter roll-up that reports the weakest critical claim beside the mean. New `scripts/assess-evidence.ts` (`npm run evidence:assess`) writes `reports/evidence/claim-confidence.csv`, `reports/evidence/chapter-confidence.md` and the portable `reports/owner-exception-queue.csv`. First run: fraud guide 83/100 HOLD (7/7 passages retrieved, 6 specialist holds; recorded review is owner self-review, not professional review). Validated on low/medium/high samples (`reports/evidence/sample-validation.md`). No publication statuses changed; no approval or review asserted.
+- **Reconciliation:** PR #74 stays draft (MERGEABLE, needs current-base revalidation + qualified financial/legal review). PR #75 stays draft (CONFLICTING after base moved, needs rebase + qualified medical review). Stray branch `content/ch5-triage-batch-05-20261129` has no PR and duplicates merged #88 work; left untouched pending owner confirmation before deletion. No live Notion/Project board found; the CSV in the repo is the canonical queue.
+- **Production:** `65b27d3` deployed; fraud-guide route returns 200 with the honest owner self-review disclosure. Editorial inventory workflow is path-filtered and did not trigger; last green was on `e9eea26`.
+- **Release status:** unchanged — no P0–P9 gate closed, epic open, public promotion not authorized.
+
 ### 0.3 How this file was integrated
 
 - **Master:** `3bca72018298fc7bac88851f6ea048ba5c381ea4`. Post-merge India verification/Playwright [45688747404](https://github.com/RohannShetty/LifeAsUsual/actions/runs/45688747404) and Pages deployment [45688743949](https://github.com/RohannShetty/LifeAsUsual/actions/runs/45688743949) both passed on this exact master.
