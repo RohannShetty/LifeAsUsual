@@ -1,0 +1,24 @@
+{
+  "measuredAt": "2026-12-01T06:24:06.275Z",
+  "conditions": "local astro preview build, headless chromium, no throttling; localhost numbers are a baseline, not production budgets",
+  "routes": [
+    {
+      "route": "/",
+      "transferBytes": 160811,
+      "requests": 16,
+      "lcpMs": 1064
+    },
+    {
+      "route": "/help/report-financial-cyber-fraud/",
+      "transferBytes": 207308,
+      "requests": 12,
+      "lcpMs": 464
+    },
+    {
+      "route": "/chapters/01-do-not-die-early/",
+      "transferBytes": 159452,
+      "requests": 15,
+      "lcpMs": 420
+    }
+  ]
+}
