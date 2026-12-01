@@ -8,6 +8,22 @@ This ledger is the recovery checkpoint for an interrupted run. It records the
 current master, what merged, exact-head evidence, unmerged work, and the next
 safe action. It is not a release declaration.
 
+## Autonomous run — 1 December 2026, phase 2 first cycle (evidence pipeline)
+
+- **Start of run:** local `bda99a8` already at origin; no fetch drift.
+- **Merged:** #94 as `95697fe` (extraction + retrieval prototype + challenge) after
+  exact-head green (trust, advisories, India verification SUCCESS).
+- **Post-merge master `95697fe`:** India verification success, Pages deploy success,
+  dependency audit success. Production fraud-guide route HTTP 200.
+- **Delivered:** passage-artifact semantics fix; 765/765 tips extracted (4691 claims);
+  retrieval batch 01 (20 fetched, 0 verified — honest); challenge (0/20/5, 25/25 held);
+  `reports/evidence/evidence-report.md` with separate counts; 108 tests green.
+- **Still open:** PR #74 draft (MERGEABLE, revalidation + qualified finance/legal review);
+  PR #75 draft (CONFLICTING, rebase + qualified medical review); stray triage branch
+  untouched pending owner confirmation; owner queue holds 1 row (fraud-guide review).
+- **Next safe action:** browser-rendered retrieval (blocked/JS pages) + PDF extraction,
+  re-challenge batch 01, then batch 02; keep high-risk items held.
+
 ## Autonomous run — 1 December 2026 (evidence engine + PR91)
 
 - **Start of run:** local `5536a70` (stale) → reset to origin `e9eea26`; PR91 branch
