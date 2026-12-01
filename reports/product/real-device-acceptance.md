@@ -30,6 +30,14 @@
 - [ ] Withdrawn/retired content does not appear as actionable offline.
 - [ ] Corrections route reachable and submittable offline/online.
 
+## Offline packs (selective download; automated UI specs green, device pending)
+
+- [ ] `/offline/` lists the travel-preparation and checklists packs with revision and check date.
+- [ ] Checklists pack shows the stale-content warning (check date older than 90 days).
+- [ ] Download travel pack on Wi-Fi → airplane mode → pack pages open; unfetched pages show the honest not-available state.
+- [ ] Partial/quota failure shows the honest failure copy and never claims a partial pack is saved.
+- [ ] Reconnect → pack is NOT silently refreshed; re-download is an explicit tap.
+
 ## Sign-off record
 
 | Date | Device | Android/Chrome | Network | Tester | Result | Notes |
