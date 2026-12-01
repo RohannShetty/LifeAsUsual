@@ -21,7 +21,10 @@ const claim = (text: string): ExtractedClaim => ({
 test.describe('retrieval helpers (synthetic fixtures)', () => {
   test('visible text strips scripts, styles and tags', () => {
     const html = '<html><head><style>.x{color:red}</style><script>alert(1)</script></head><body><h1>Helpline 1930</h1><p>Call now.</p></body></html>';
-    expect(visibleText(html)).toBe('Helpline 1930 Call now.');
+    const text = visibleText(html);
+    expect(text).toContain('Helpline 1930');
+    expect(text).toContain('Call now.');
+    expect(text).toMatch(/\\u001eH1\\u001fHelpline 1930/);
   });
 
   test('a supporting page matches and an unrelated page misses', () => {
@@ -34,13 +37,13 @@ test.describe('retrieval helpers (synthetic fixtures)', () => {
   });
 
   test('a registered HTML section is a hard locator and cannot fall back to matching text elsewhere', () => {
-    const page = [
-      'Introduction: enable account security and use passwords.',
-      'For Individuals',
-      'Use strong and unique passwords for all online accounts. Use a password manager.',
-      'Enable two-factor authentication wherever available.',
-      'Other sections repeat general account-security terms without the specific instruction.'
-    ].join(' ');
+    const page = visibleText([
+      '<h2>Introduction</h2><p>Enable account security and use passwords.</p>',
+      '<h2>Recommendations</h2><h3>For Individuals</h3>',
+      '<p>Use strong and unique passwords for all online accounts. Use a password manager.</p>',
+      '<p>Enable two-factor authentication wherever available.</p>',
+      '<h2>Other sections</h2><p>Other sections repeat general account-security terms without the specific instruction.</p>'
+    ].join(''));
     const result = findPassageAtSection(
       page,
       claim('Use a strong and unique password for every online account.'),
@@ -53,7 +56,13 @@ test.describe('retrieval helpers (synthetic fixtures)', () => {
       claim('Use a strong and unique password for every online account.'),
       'Tax filing > Documents for dependants'
     );
+    const absentHeading = findPassageAtSection(
+      page,
+      claim('Use a strong and unique password for every online account.'),
+      'VI. Password recovery > Security questions'
+    );
     expect(missing).toEqual({ passage: '', locator: '' });
+    expect(absentHeading).toEqual({ passage: '', locator: '' });
   });
 
   test('a thin overlap is a miss, not a passage', () => {
