@@ -18,9 +18,9 @@ import currency from '../../data/currency.json';
     <div class="sheet-title-row">
       <div>
         <p class="sheet-kicker">Make it yours</p>
-        <h2 id="settings-title" class="sheet-title">Reading Settings</h2>
+        <h2 id="settings-title" class="sheet-title" data-locale-key="settingsTitle">Reading settings</h2>
       </div>
-      <button type="button" id="close-settings-btn" class="close-btn" aria-label="Close settings">
+      <button type="button" id="close-settings-btn" class="close-btn" aria-label="Close settings" data-locale-aria="settingsClose">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="18" y1="6" x2="6" y2="18"/>
           <line x1="6" y1="6" x2="18" y2="18"/>
@@ -30,6 +30,16 @@ import currency from '../../data/currency.json';
   </header>
 
   <div class="sheet-body">
+    <div class="setting-group">
+      <label class="setting-label" id="locale-label" for="locale-select" data-locale-key="settingsLanguage">Language</label>
+      <select id="locale-select" class="locale-select" aria-labelledby="locale-label" data-locale-select>
+        <option value="en-IN" data-locale-key="languageEnglish">English (India)</option>
+        <option value="hi-IN" data-locale-key="languageHindi">हिन्दी (भारत)</option>
+        <option value="mr-IN" data-locale-key="languageMarathi">मराठी (भारत)</option>
+      </select>
+      <p class="setting-desc" data-locale-key="settingsLanguageNote">Navigation and selected settings labels are translated in this pilot. Article content remains in English unless a reviewed translation is published.</p>
+    </div>
+
     <div class="setting-group">
       <span class="setting-label" id="theme-label">Appearance</span>
       <div class="toggle-group" id="theme-toggles" role="group" aria-labelledby="theme-label">
@@ -199,6 +209,17 @@ import currency from '../../data/currency.json';
     display: flex;
     flex-direction: column;
     gap: 1.05rem;
+  }
+
+  .locale-select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--theme-hairline);
+    border-radius: 10px;
+    background: var(--theme-card);
+    color: var(--theme-text);
+    font: inherit;
   }
 
   .setting-group {
@@ -423,6 +444,9 @@ import currency from '../../data/currency.json';
 </style>
 
 <script>
+  import { applyLocaleUi } from '../lib/locale-ui';
+  import { SUPPORTED_LOCALES, type SupportedLocale } from '../lib/locales';
+
   interface Settings {
     theme: string;
     palette: string;
@@ -431,6 +455,7 @@ import currency from '../../data/currency.json';
     comicEffects: boolean;
     reduceTransparency: boolean;
     inrReference: boolean;
+    locale: SupportedLocale;
   }
 
   const STORAGE_KEY = 'htlb_settings_v1';
@@ -468,6 +493,7 @@ import currency from '../../data/currency.json';
           comicEffects: parsed.comicEffects !== false,
           reduceTransparency: parsed.reduceTransparency === true,
           inrReference: parsed.inrReference !== false,
+          locale: (SUPPORTED_LOCALES as readonly string[]).includes(parsed.locale) ? parsed.locale as SupportedLocale : 'en-IN',
         };
       }
     } catch (e) {}
@@ -479,6 +505,7 @@ import currency from '../../data/currency.json';
       comicEffects: true,
       reduceTransparency: false,
       inrReference: true,
+      locale: 'en-IN',
     };
   }
 
@@ -501,6 +528,7 @@ import currency from '../../data/currency.json';
     root.setAttribute('data-comic-effects', s.comicEffects ? 'on' : 'off');
     root.setAttribute('data-reduce-transparency', s.reduceTransparency ? 'true' : 'false');
     root.setAttribute('data-show-inr', s.inrReference ? 'true' : 'false');
+    s.locale = applyLocaleUi(document, s.locale);
 
     const meta = document.getElementById('theme-color-meta');
     if (meta) {
@@ -549,6 +577,9 @@ import currency from '../../data/currency.json';
 
     const inrToggle = document.getElementById('inr-toggle') as HTMLInputElement | null;
     if (inrToggle) inrToggle.checked = s.inrReference;
+
+    const localeSelect = document.getElementById('locale-select') as HTMLSelectElement | null;
+    if (localeSelect) localeSelect.value = s.locale;
   }
 
   function openSheet() {
@@ -575,6 +606,16 @@ import currency from '../../data/currency.json';
   openBtns.forEach(btn => btn?.addEventListener('click', openSheet));
   closeBtn?.addEventListener('click', closeSheet);
   backdrop?.addEventListener('click', closeSheet);
+
+  const localeSelect = document.getElementById('locale-select') as HTMLSelectElement | null;
+  localeSelect?.addEventListener('change', () => {
+    const selected = localeSelect.value;
+    currentSettings.locale = (SUPPORTED_LOCALES as readonly string[]).includes(selected)
+      ? selected as SupportedLocale
+      : 'en-IN';
+    applySettings(currentSettings);
+    syncUi(currentSettings);
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && sheet?.classList.contains('is-open')) closeSheet();
   });
