@@ -173,14 +173,23 @@ let passageVerified = 0;
 for (const { claim } of batch) {
   const attempts: RetrievalAttemptRecord[] = [];
   const enrichments = claim.sourceEnrichments ?? [];
+  const relationshipsByUrl = new Map<string, Set<string>>();
+  for (const entry of enrichments) {
+    const key = normalizeUrl(entry.url);
+    const relationships = relationshipsByUrl.get(key) ?? new Set<string>();
+    relationships.add(entry.relationship ?? 'unassessed');
+    relationshipsByUrl.set(key, relationships);
+  }
   const contextualOnlyUrls = new Set(
-    enrichments.filter((entry) => entry.relationship === 'contextual-only').map((entry) => normalizeUrl(entry.url))
+    [...relationshipsByUrl.entries()]
+      .filter(([, relationships]) => [...relationships].every((value) => value === 'contextual-only'))
+      .map(([url]) => url)
   );
   let candidates = rankCandidates(claim.sourceCandidates.filter(
     (url) => !contextualOnlyUrls.has(normalizeUrl(url))
   ));
   // DOI metadata can surface open-access full-text alternatives.
-  for (const url of claim.sourceCandidates) {
+  for (const url of [...candidates]) {
     const doi = doiFromUrl(url);
     if (doi) {
       const meta = await resolveDoi(doi);
@@ -267,16 +276,26 @@ for (const { claim } of batch) {
       // A registered PDF page is a constraint. If it misses, do not silently
       // find the same keywords on another page and misassociate the source.
       let match = { passage: '', locator: '' };
+      const hasUnmappedPdfSection = sourceEnrichments.some((entry) => entry.section.trim()) &&
+        sourceEnrichments.every((entry) => entry.pdfPage === null);
       if (expectedPages.length > 0) {
         for (const expectedPage of expectedPages) {
           match = findPdfPassage(extraction, passageMatcher, 600, expectedPage);
           if (match.passage) break;
         }
-      } else {
+      } else if (!hasUnmappedPdfSection) {
         match = findPdfPassage(extraction, passageMatcher);
       }
       if (!match.passage) {
-        attempt(attempts, { url, canonicalUrl: result.finalUrl, status: result.status, adapter: 'pdf', contentType: result.contentType, bytes: download.bytes.length, error: 'no passage candidate in parsed text' });
+        attempt(attempts, {
+          url, canonicalUrl: result.finalUrl, status: result.status, adapter: 'pdf',
+          contentType: result.contentType, bytes: download.bytes.length,
+          error: hasUnmappedPdfSection
+            ? 'registered PDF section has no page number; refusing unscoped document search'
+            : expectedPages.length > 0
+              ? 'no passage candidate on the registered PDF page(s)'
+              : 'no passage candidate in parsed text'
+        });
         continue;
       }
       const assessment = assessPassage(claim.text, match.passage);
@@ -303,7 +322,10 @@ for (const { claim } of batch) {
         retrievalState: mapped.state,
         attempts,
         candidatesExamined: examined,
-        sourceEnrichments: sourceEnrichments.map(({ claimId: _claimId, legacyId: _legacyId, url: _url, ...metadata }) => metadata),
+        sourceEnrichments: sourceEnrichments.map(({ claimId: _claimId, legacyId: _legacyId, url: _url, ...metadata }) => ({
+          ...metadata,
+          relationship: metadata.relationship ?? 'unassessed'
+        })),
         sourceLanguage: 'en',
         verificationMethod: sourceEnrichments.length ? 'registered-page locator plus keyword assessment' : 'keyword-plus-number assessment',
         uncertainty: 'PDF authority, date and supersession unchecked; source-register locators are candidates, not verification',
@@ -379,7 +401,10 @@ for (const { claim } of batch) {
       retrievalState: mapped.state,
       attempts,
       candidatesExamined: examined,
-      sourceEnrichments: sourceEnrichments.map(({ claimId: _claimId, legacyId: _legacyId, url: _url, ...metadata }) => metadata),
+      sourceEnrichments: sourceEnrichments.map(({ claimId: _claimId, legacyId: _legacyId, url: _url, ...metadata }) => ({
+          ...metadata,
+          relationship: metadata.relationship ?? 'unassessed'
+        })),
       sourceLanguage: language,
       verificationMethod: sourceEnrichments.length ? 'registered-section locator plus keyword assessment' : 'keyword-plus-number assessment',
       uncertainty: 'Source authority, date and supersession unchecked; source-register locators are candidates, not verification',
