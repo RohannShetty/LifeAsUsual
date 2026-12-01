@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-01",
+  "entries": [
+    {
+      "claimId": "6-30:india:0580efc0:c7",
+      "legacyId": "6-30",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:16481635%20AND%20SRC:MED&resultType=core&format=json",
+      "section": "Abstract — Methods & Results (Women's Health Initiative Calcium + Vitamin D Trial)",
+      "pdfPage": null,
+      "notificationId": "DOI:10.1056/NEJMoa055218 / PMID:16481635",
+      "jurisdiction": "INTL",
+      "notes": "Direct EuropePMC primary-trial abstract for Jackson et al. (2006) NEJM, replacing the wrong-source Springer M-4 match."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c1",
+      "legacyId": "14-1",
+      "url": "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/",
+      "section": "Abstract & Evaluation Results (WWW '19)",
+      "pdfPage": null,
+      "notificationId": "DOI:10.1145/3308558.3313481",
+      "jurisdiction": "INTL",
+      "notes": "Direct Google Research publication page for Doerfler et al. (2019), replacing bare DOI redirect."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c2",
+      "legacyId": "14-1",
+      "url": "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/",
+      "section": "Abstract & Evaluation Results (WWW '19)",
+      "pdfPage": null,
+      "notificationId": "DOI:10.1145/3308558.3313481",
+      "jurisdiction": "INTL",
+      "notes": "Direct Google Research publication page for Doerfler et al. (2019)."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c3",
+      "legacyId": "14-1",
+      "url": "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/",
+      "section": "Abstract & Evaluation Results (WWW '19)",
+      "pdfPage": null,
+      "notificationId": "DOI:10.1145/3308558.3313481",
+      "jurisdiction": "INTL",
+      "notes": "Direct Google Research publication page for Doerfler et al. (2019)."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c4",
+      "legacyId": "14-1",
+      "url": "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/",
+      "section": "Abstract & Evaluation Results (WWW '19)",
+      "pdfPage": null,
+      "notificationId": "DOI:10.1145/3308558.3313481",
+      "jurisdiction": "INTL",
+      "notes": "Direct Google Research publication page for Doerfler et al. (2019)."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c5",
+      "legacyId": "14-1",
+      "url": "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/",
+      "section": "Abstract & Evaluation Results (WWW '19)",
+      "pdfPage": null,
+      "notificationId": "DOI:10.1145/3308558.3313481",
+      "jurisdiction": "INTL",
+      "notes": "Direct Google Research publication page for Doerfler et al. (2019)."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c6",
+      "legacyId": "14-1",
+      "url": "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/",
+      "section": "Abstract & Evaluation Results (WWW '19)",
+      "pdfPage": null,
+      "notificationId": "DOI:10.1145/3308558.3313481",
+      "jurisdiction": "INTL",
+      "notes": "Direct Google Research publication page for Doerfler et al. (2019)."
+    },
+    {
+      "claimId": "14-2:india:04035c6d:c1",
+      "legacyId": "14-2",
+      "url": "https://www.cisa.gov/secure-our-world/use-strong-passwords",
+      "section": "Use Strong Passwords — Unique Passwords & Password Managers",
+      "pdfPage": null,
+      "notificationId": "CISA-SOW-PASSWORDS",
+      "jurisdiction": "INTL",
+      "notes": "Direct CISA Secure Our World guidance on unique 16+ character passwords."
+    },
+    {
+      "claimId": "1-12:india:*",
+      "legacyId": "1-12",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/drowning",
+      "section": "Key facts & Prevention",
+      "pdfPage": null,
+      "notificationId": "WHO-FS-DROWNING-2026",
+      "jurisdiction": "INTL",
+      "notes": "Direct WHO Drowning fact sheet."
+    },
+    {
+      "claimId": "1-1:india:*",
+      "legacyId": "1-1",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries",
+      "section": "Key facts — Seat-belts & child restraints",
+      "pdfPage": null,
+      "notificationId": "WHO-FS-RTI-2025",
+      "jurisdiction": "INTL",
+      "notes": "Direct WHO Road Traffic Injuries fact sheet, replacing bare who.int homepage."
+    }
+  ]
+}

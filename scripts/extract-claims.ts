@@ -1,6 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  enrichmentForClaim,
+  mergeEnrichedCandidates,
+  type SourceEnrichmentRegister,
+} from '../src/lib/source-enrichment';
+import {
   extractTip,
   extractTipEdition,
   findDuplicateClusters,
@@ -65,9 +70,21 @@ for (const legacyChapter of legacy) {
 }
 
 const indiaEdition: EditionTipExtraction[] = [];
+const enrichmentPath = path.join(root, 'data/source-register-enrichment.json');
+const enrichmentRegister: SourceEnrichmentRegister = fs.existsSync(enrichmentPath)
+  ? readJson<SourceEnrichmentRegister>(enrichmentPath)
+  : { schemaVersion: 1, updatedAt: '', entries: [] };
+
 for (const indiaChapter of indiaLive) {
   for (const tip of indiaChapter.tips) {
-    indiaEdition.push(extractTipEdition(tip, indiaChapter.slug, 'INDIA_PUBLICATION'));
+    const extracted = extractTipEdition(tip, indiaChapter.slug, 'INDIA_PUBLICATION');
+    for (const claim of extracted.claims) {
+      const enriched = enrichmentForClaim(enrichmentRegister, claim.claimId, tip.id);
+      if (enriched.length > 0) {
+        claim.sourceCandidates = mergeEnrichedCandidates(claim.sourceCandidates, enriched);
+      }
+    }
+    indiaEdition.push(extracted);
   }
 }
 

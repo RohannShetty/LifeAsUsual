@@ -7,14 +7,14 @@
 - Tips processed: **765** / 765 legacy IDs
 - Claims extracted: **4756** (critical 162, high 807, medium 194, low 3593)
 - Claims with claim-specific source candidates: 2198
-- Unassigned bibliography entries (kept at tip level): 350
+- Unassigned bibliography entries (kept at tip level): 366
 
 ## INDIA_PUBLICATION (data/en-in/all-chapters.json, live served content)
 
 - Tips processed: **765** / 765 India IDs
 - Claims extracted: **4168** (critical 177, high 773, medium 263, low 2955)
 - Claims with claim-specific source candidates: 1877
-- Unassigned bibliography entries (kept at tip level): 916
+- Unassigned bibliography entries (kept at tip level): 931
 
 ## Cross-edition mapping (structural text match; defect labels come from adjudication)
 

@@ -1,0 +1,105 @@
+{
+  "artifacts": [
+    {
+      "claimId": "14-1:india:118735b7:c6",
+      "sourceId": "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/",
+      "sourceUrl": "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/",
+      "canonicalUrl": "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/",
+      "publisher": "targeted slice fetch (authority check is a later pass)",
+      "issuingAuthority": "unknown",
+      "jurisdiction": "unknown",
+      "docType": "web-page",
+      "retrievedAt": "2026-12-01T12:27:38.618Z",
+      "retrievalStatus": "http-200",
+      "locator": "fetched page text near offset 4000 (2/4 keyword hits)",
+      "passage": "ffectiveness of fourteen device-based, delegation-based, knowledge-based, and resource-based challenges at preventing over 350,000 real-world hijacking attempts stemming from automated bots, phishers, and targeted attackers. We show that knowledge-based challenges prevent as few as 10% of hijacking attempts rooted in phishing and 73% of automated hijacking attempts. Device-based challenges provide",
+      "contentHash": "sha256:4e25596e32b8c416c20e20b34d0ecfd33b724e414457294e8c1fb14d381bceea",
+      "relationship": "context",
+      "retrievalMethod": "http-fetch",
+      "freshness": "unknown",
+      "verificationStatus": "unverified",
+      "retrievalState": "CONTEXTUAL",
+      "sourceLanguage": "en",
+      "verificationMethod": "keyword-plus-number assessment (slice-targeted pass)",
+      "uncertainty": "Targeted slice pass only: no PDF parse, scholarly resolution, authority check, or human review. Machine state stays CONTEXTUAL by design."
+    }
+  ],
+  "attempts": [
+    {
+      "claimId": "14-1:india:118735b7:c1",
+      "url": "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/",
+      "status": "http-200"
+    },
+    {
+      "claimId": "14-1:india:118735b7:c1",
+      "url": "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/",
+      "status": "browser-rendered"
+    },
+    {
+      "claimId": "14-1:india:118735b7:c2",
+      "url": "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/",
+      "status": "http-200"
+    },
+    {
+      "claimId": "14-1:india:118735b7:c2",
+      "url": "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/",
+      "status": "browser-rendered"
+    },
+    {
+      "claimId": "14-1:india:118735b7:c3",
+      "url": "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/",
+      "status": "http-200"
+    },
+    {
+      "claimId": "14-1:india:118735b7:c3",
+      "url": "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/",
+      "status": "browser-rendered"
+    },
+    {
+      "claimId": "14-1:india:118735b7:c4",
+      "url": "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/",
+      "status": "http-200"
+    },
+    {
+      "claimId": "14-1:india:118735b7:c4",
+      "url": "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/",
+      "status": "browser-rendered"
+    },
+    {
+      "claimId": "14-1:india:118735b7:c5",
+      "url": "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/",
+      "status": "http-200"
+    },
+    {
+      "claimId": "14-1:india:118735b7:c5",
+      "url": "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/",
+      "status": "browser-rendered"
+    },
+    {
+      "claimId": "14-1:india:118735b7:c6",
+      "url": "https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/",
+      "status": "http-200"
+    },
+    {
+      "claimId": "14-2:india:04035c6d:c1",
+      "url": "https://www.cisa.gov/secure-our-world/use-strong-passwords",
+      "status": "http-200"
+    },
+    {
+      "claimId": "14-2:india:04035c6d:c1",
+      "url": "https://www.cisa.gov/secure-our-world/use-strong-passwords",
+      "status": "browser-rendered"
+    },
+    {
+      "claimId": "14-2:india:04035c6d:c1",
+      "url": "https://www.cisa.gov/news-events/news/choosing-and-protecting-passwords",
+      "status": "http-200"
+    },
+    {
+      "claimId": "14-2:india:04035c6d:c1",
+      "url": "https://www.cisa.gov/news-events/news/choosing-and-protecting-passwords",
+      "status": "browser-rendered"
+    }
+  ],
+  "generatedAt": "2026-12-01T12:27:42.451Z"
+}
