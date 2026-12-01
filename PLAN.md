@@ -1,7 +1,7 @@
 # LifeAsUsual — India-First Product Completion Plan (P0–P9)
 
 > **Status:** ACTIVE DELIVERY PLAN, not a claim of completion  
-> **Plan revision:** 2026-12-01 · baseline refreshed after Phase 2D; refresh at each agent run  
+> **Plan revision:** 2026-12-01 · baseline refreshed after Phase 2E/2F trust, locale and source-provenance integration; refresh at each agent run  
 > **Repository:** https://github.com/RohannShetty/LifeAsUsual  
 > **Canonical goal:** https://github.com/RohannShetty/LifeAsUsual/issues/4  
 > **Approved roadmap:** `docs/india-first-roadmap.md`  
@@ -230,6 +230,22 @@ Use versioned, machine-readable JSON/CSV plus human-readable reports where appro
 Mark **Owner action needed** only for: (a) factual confirmation of an alleged personal review; (b) legally/clinically/financially qualified specialist attestation where release policy requires it; (c) real-device manual observations not reproducible through automated environment; (d) domain/payment/identity/spending or production account permissions; (e) genuine release/business decision not already approved. Missing source data does **not** permit inventing it: HOLD affected content and proceed with safe work.
 
 ---
+
+### 0.2i Integration snapshot — 1 December 2026 (master `f38ae60`; refresh before changing checkboxes)
+
+- **Current master:** `f38ae60dab0785dd5cea659c55dce28d7164ee4a`. GitHub Pages deployment [46672843942](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46672843942) succeeded. Post-merge India edition verification [46672843051](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46672843051) was still running the Playwright step at this snapshot; do not call the merged SHA fully verified until it concludes successfully.
+- **Merged since Phase 2E:**
+  - **#111** (`c4cdab6`): reconciles the Phase 2E baseline and execution ledger.
+  - **#112** (`07ee0d3`): high/critical help-route offline packs require an independent qualified-human pass on the exact current revision covering every high/critical claim. The cyber-fraud pack is held from offline download; the public guide remains available with its existing self-review disclosure.
+  - **#113** (`f2b89eb`): adds Chapter 14 source candidates/locators. The seven 14-1/14-2 claims remain held; candidate URLs and locators are not passage-verified artifacts.
+  - **#114** (`621e5b9`): guide offline packs require exactly one matching canonical publication record, a passing `assessLesson()` result and qualified current-revision review for high/critical claims. Missing/duplicate canonical records fail closed.
+  - **#115** (`193b734`): persisted en-IN/hi-IN/mr-IN language selector, navigation/settings UI strings and document/Open Graph locale metadata. This is a UI pilot only; article bodies remain predominantly English.
+  - **#116** (`f38ae60`): preserves full source-enrichment metadata on extracted claim records and prevents explicitly `contextual-only` records from being fed into supporting retrieval candidates. It does not change evidence verdicts.
+- **Open, rebased follow-up PRs:**
+  - **#117** head `d51bfd2`, based on `f38ae60`; exact-head India verification [46673314613](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46673314613) was queued/in progress. It adds page-specific Google Research PDF and CERT-In source locators plus candidate relationship labels; no source is marked verified and all seven account-security claims remain HELD.
+  - **#118** head `aac1be1`, based on `f38ae60`; exact-head India verification [46672976918](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46672976918) was in progress. It changes device acceptance so the high-risk self-reviewed fraud pack is tested as unavailable/ineligible; a successful download/offline-open test must use a genuinely eligible low/medium-risk pack.
+- **Specialist/content drafts:** PR #74 remains draft at head `c7e18ca`, rebased onto `f38ae60`; editorial inventory [46673149445](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46673149445) passed and India verification [46673149624](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46673149624) was in progress. It still requires independent qualified financial/legal review. PR #75 remains draft at `a213bf3` on older base `53f616b`; do not force-rebase its unresolved medical-content conflicts. Qualified medical review and safe conflict resolution remain required.
+- **External/owner gates unchanged:** fraud-guide qualified financial/legal review, qualified medical review for rabies guidance, physical Android touch/offline acceptance, brand/domain selection, payment authorization, reviewed full Hindi/Marathi content and remaining evidence batches. **All P0–P9 release gates remain open; no public promotion is authorized.**
 
 ## P0 — Stabilize CI, security, publication honesty and baseline
 
@@ -617,7 +633,7 @@ Also use script-specific unit tests, source checks, performance/accessibility to
 
 **Preferred immediate sequence:**
 
-1. Keep the exact master baseline current: PRs #72 and #73 are merged, and inventory, India verification/Playwright and Pages deployment are green on `53f616b`.
+1. Keep the exact master baseline current from §0.2i. Reconfirm the merged SHA's India verification and deployment; the latest known master is `f38ae60`, Pages deployment is green, and the post-merge India Playwright verification was still in progress at the snapshot.
 2. Preserve draft PR #74 despite its green exact-head inventory and Playwright checks. Do not merge it while the high-risk EPF/EPS content lacks qualified independent financial/legal review and the statutory text remains available only through third-party PDF mirrors; preserve `PROPOSED_REWRITE`, `reviewer_approval: NONE` and `HOLD`.
 3. Continue the P1 severity queue and the Chapter 7 job-loss journey. Recheck every benefit against current scheme text and effective dates; distinguish Board approval from an operative notification.
 4. Continue P0.3 real-device touch/visual QA, P0.4 security residual hardening and P0.5 qualified review preparation without blocking unrelated work.
@@ -628,15 +644,15 @@ Also use script-specific unit tests, source checks, performance/accessibility to
 
 ## 4. First executable task for the next agent session
 
-**Task:** continue from verified master `53f616b`; do not restart PR #26, repeat a completed architecture audit or reask approved product decisions.
+**Task:** continue from current master `f38ae60dab0785dd5cea659c55dce28d7164ee4a`; do not assume the previous snapshot or re-ask already-approved product decisions.
 
-1. Reconcile current master, open PRs and exact-head Actions. Master inventory, India verification/Playwright and Pages deployment are green on `53f616b`.
-2. PR #74's exact-head inventory and full India verification/Playwright now pass on `5d291aafc458e75e15a5c6876ae7cdd88f19d8b1`. The earlier case-sensitive assertion failure was fixed. Keep the PR draft while qualified independent financial/legal review and the official Gazette-source access limitation remain unresolved.
-3. Preserve Chapter 7 tips 7-1/7-12 as `PROPOSED_REWRITE`, reviewer approval `NONE`, candidate `HOLD`. Do not turn the 19 November CBT announcement into an operative entitlement without the implementing amendment and commencement date.
-4. Continue the next unblocked P1 editorial batch and cross-tip contradiction work. Recalculate all inventory totals from the generated CSV; regenerate artifacts with repository scripts and verify the exact PR head.
-5. Continue P0.3 real-device touch QA, P0.4 security residual review, P0.5 qualified-review preparation, and P2–P9 work in parallel where file ownership permits.
-6. Update issue #23 and epic #4 with actual counts, exact SHAs, CI links and named external blockers. Keep all P0–P9 release gates open until their full acceptance evidence exists.
+1. Reconcile exact-head Actions first. Pages deployment [46672843942](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46672843942) succeeded on master, while India verification [46672843051](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46672843051) was still in the Playwright step at this checkpoint.
+2. Review and verify PR #117 (head `d51bfd2`, run [46673314613](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46673314613)) and PR #118 (head `aac1be1`, run [46672976918](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46672976918)). Merge only when each exact head is green and its base/head are unchanged; refresh any branch and repeat checks after a master change.
+3. Keep PR #74 draft pending qualified independent financial/legal review; PR #75 stays draft until the medical-source conflict is resolved safely and qualified medical review exists. Green CI does not satisfy either professional-review gate.
+4. Continue Chapter 14 evidence work only through the repository retrieval/artifact/challenge pipeline. Google Research and CERT-In locators/relationship labels are candidates, not verification. Keep 14-1/14-2 at 7/7 HELD until exact passage artifacts, challenge/adjudication and the required review rules are satisfied. Do not manufacture retrieval artifacts or verdicts from manual notes.
+5. Perform physical Android touch, offline, quota/revocation and eligible low/medium-risk pack acceptance. The high-risk fraud guide is not a valid successful-download test while it remains specialist-held.
+6. Continue unblocked P0–P9 work without closing any gate early. Domain/brand selection, payments authorization, qualified professional review and real-device evidence remain owner/external actions. Record exact SHAs, run URLs and unresolved risks in this plan and issue #23.
 
-**STOP CONDITIONS:** no trusted tool access needed for safe repo work, actual authorization/credentials required, published high-risk claims cannot be verified, required qualified human sign-off missing, or all verified acceptance gates complete. A single blocked content item is **not** a reason to stop unrelated coding, evidence gathering or UI work. Escalate exactly what the owner must do, with link and consequence.
+**STOP CONDITIONS:** actual owner authorization/credentials are required, a required qualified reviewer is unavailable, source passages cannot be verified, or all acceptance evidence is complete. One blocked content item is not a reason to stop unrelated safe engineering or research.
 
 **Success is a useful verified public India-first product with transparent limitations, not a green test badge covering incomplete or unsafe content.**
