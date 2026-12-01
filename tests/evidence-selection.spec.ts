@@ -47,7 +47,7 @@ test.describe('evidence batch selection', () => {
   test('explicit IDs reject duplicate claim records as ambiguous', () => {
     const duplicated = [
       ...items,
-      { label: 'duplicate-medium', claim: { ...items[0].claim } },
+      { label: 'duplicate-medium', claim: { ...items[0]!.claim } },
     ];
     expect(() => selectEvidenceBatch(duplicated, { claimIds: ['m-1'] }))
       .toThrow('ambiguous: m-1');
