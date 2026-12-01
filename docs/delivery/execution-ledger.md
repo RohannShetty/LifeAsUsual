@@ -8,6 +8,30 @@ This ledger is the recovery checkpoint for an interrupted run. It records the
 current master, what merged, exact-head evidence, unmerged work, and the next
 safe action. It is not a release declaration.
 
+## Autonomous run — 1 December 2026 (evidence engine + PR91)
+
+- **Start of run:** local `5536a70` (stale) → reset to origin `e9eea26`; PR91 branch
+  `fix/publication-route-source-inventory-20261130` at `c0cc481` (MERGEABLE, CLEAN,
+  trust + India verification SUCCESS on exact head).
+- **Merged:** #91 as `c31146b` (trust: block unregistered chapter/guide route files),
+  then #92 as `65b27d3` (evidence engine). Each merged only after exact-head green.
+- **Post-merge master `65b27d3`:** India edition verification success, Pages deployment
+  success, dependency audit success. Editorial-inventory workflow path-filtered
+  (no inventory inputs changed); last green on `e9eea26`.
+- **Delivered:** `src/lib/confidence-scoring.ts` (7-factor model + chapter roll-up),
+  `scripts/assess-evidence.ts` (`npm run evidence:assess`), 8 unit tests green,
+  `reports/evidence/` (claim CSV, chapter Markdown, 3-sample validation),
+  `reports/owner-exception-queue.csv` (1 row: fraud-guide specialist review).
+  First run: fraud guide 83/100 HOLD, 6 specialist holds — honest, draft label stays.
+- **Production:** fraud-guide route HTTP 200 with owner self-review disclosure intact.
+- **Still open:** PR #74 draft (MERGEABLE, needs revalidation + qualified
+  financial/legal review); PR #75 draft (CONFLICTING, needs rebase + qualified
+  medical review); stray branch `content/ch5-triage-batch-05-20261129` (no PR,
+  duplicates merged #88 — left for owner to confirm deletion).
+- **Next safe action:** claim-extraction + retrieval passes for the 765-tip queue
+  (top risk-first batch), then the independent adversarial pass; keep high-risk
+  items held until qualified reviews exist.
+
 ## Current verified master
 
 - **Start of run:** `7861d9d` locally (stale) → fast-forwarded to `8da359b` (origin).
