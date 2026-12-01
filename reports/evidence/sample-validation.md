@@ -17,7 +17,17 @@ before scaling to the full inventory. This record covers the first three.
    `specialist-review-required` (recorded review is owner self-review,
    `independent: false`, not professional review).
 
-## Result
+## Result (updated 1 December 2026: retrieval-artifact semantics)
+
+- Locator-on-record no longer counts as retrieval. `scoreClaim` now requires a
+  qualifying `EvidenceArtifact` (retrieved passage ≥20 chars, exact locator,
+  successful retrieval status, not superseded) for `passage-verified`; without
+  one the level is `metadata-only` with a `passage-retrieval-pending` hold.
+- Real-data outcome is HOLD at evidenceLevel `metadata-only`, which is correct:
+  the fraud guide must keep its draft label until actual retrieval, a separate
+  adversarial pass and qualified specialist review exist.
+- Current report header states METADATA-DERIVED explicitly; no historical
+  coverage figure is silently preserved.
 
 - Bands, hard overrides and chapter roll-up behave as specified:
   no passage → unverified; unresolved contradiction → chapter HOLD;

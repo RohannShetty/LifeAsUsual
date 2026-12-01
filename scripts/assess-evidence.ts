@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { IndiaPublicationRecord } from '../src/lib/publication-gate';
 import type { CanonicalLesson } from '../src/lib/content-trust';
-import { assessChapter, scoreClaim, type ClaimConfidence } from '../src/lib/confidence-scoring';
+import { assessChapter, scoreClaim, type ClaimConfidence, type EvidenceArtifact } from '../src/lib/confidence-scoring';
 import type { ClaimRisk } from '../src/lib/content-trust';
 
 /**
@@ -94,7 +94,11 @@ function qualifiedReviewFor(lesson: CanonicalLesson, claimId: string): boolean {
   );
 }
 
-function scoreLesson(lesson: CanonicalLesson, today: string): ClaimConfidence[] {
+function scoreLesson(
+  lesson: CanonicalLesson,
+  today: string,
+  artifacts: EvidenceArtifact[],
+): ClaimConfidence[] {
   const sources = new Map(lesson.evidence.map((source) => [source.id, source]));
   return lesson.claims.map((claim) => {
     const linked = claim.sourceIds
@@ -129,6 +133,7 @@ function scoreLesson(lesson: CanonicalLesson, today: string): ClaimConfidence[] 
       contradictionHandling: contradicts ? 0 : 4,
       traceability,
       hasRetrievedPassage,
+      retrievalArtifacts: artifacts,
       hasUnresolvedContradiction: contradicts,
       hasQualifiedReview: qualifiedReviewFor(lesson, claim.id),
       adversarialReviewed: false,
@@ -141,21 +146,46 @@ function csvCell(value: string | number): string {
   return /[",\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
 }
 
-const raw: unknown = JSON.parse(fs.readFileSync(inputPath, 'utf8'));
+let raw: unknown;
+try {
+  raw = JSON.parse(fs.readFileSync(inputPath, 'utf8'));
+} catch (error) {
+  throw new Error('Cannot read evidence registry data/india-publications.json: ' + (error as Error).message);
+}
 if (!Array.isArray(raw)) throw new Error('data/india-publications.json must be an array');
 const records = raw as IndiaPublicationRecord[];
 const today = todayInIndia();
 
+// Retrieval artifacts from `npm run evidence:retrieve`. Absent file means no
+// retrieval pass has run yet and every claim scores metadata-only at best.
+const artifactsPath = path.join(outDir, 'retrieval-artifacts.json');
+let allArtifacts: EvidenceArtifact[] = [];
+try {
+  const artifactRaw: unknown = JSON.parse(fs.readFileSync(artifactsPath, 'utf8'));
+  if (Array.isArray(artifactRaw)) allArtifacts = artifactRaw as EvidenceArtifact[];
+} catch {
+  allArtifacts = [];
+}
+const artifactsFor = (lesson: CanonicalLesson): EvidenceArtifact[] => {
+  const ids = new Set(lesson.claims.map((claim) => claim.id));
+  return allArtifacts.filter((artifact) => ids.has(artifact.claimId));
+};
+
 const claimRows: string[] = [
-  'lesson_id,revision,route,claim_id,risk,total,band,recommendation,holds,factors_20_25_15_15_10_10_5',
+  'lesson_id,revision,route,claim_id,risk,total,band,evidence_level,recommendation,holds,factors_20_25_15_15_10_10_5',
 ];
+const retrievalLabel = allArtifacts.length === 0
+  ? 'No retrieval pass has run yet: every score below is METADATA-DERIVED. ' +
+    'A locator on record is not a retrieved passage. Run `npm run evidence:retrieve` first.'
+  : allArtifacts.length + ' retrieval artifact(s) on record; claims without a qualifying artifact remain metadata-only.';
 const chapterLines: string[] = [
   '# Chapter confidence — ' + today,
   '',
   'Model: sourceAuthority/20 + directSupport/25 + currentness/15 + jurisdictionFit/15 + ' +
   'corroboration/10 + contradictionHandling/10 + traceability/5. ' +
   'Bands: 90+ high, 80+ good, 65+ moderate, below 65 low. ' +
-  'High-risk claims hold without qualified review; no passage means unverified.',
+  'High-risk claims hold without qualified review; no passage means unverified. ' +
+  retrievalLabel,
   '',
 ];
 const ownerRows: string[] = [
@@ -163,7 +193,7 @@ const ownerRows: string[] = [
 ];
 
 for (const record of records) {
-  const scores = scoreLesson(record.lesson, today);
+  const scores = scoreLesson(record.lesson, today, artifactsFor(record.lesson));
   const stale = new Set(
     record.lesson.evidence.filter((source) => daysSince(source.checkedAt, today) > 180).map((s) => s.id),
   ).size;
@@ -194,6 +224,7 @@ for (const record of records) {
         score.risk,
         score.total,
         score.band,
+        score.evidenceLevel,
         score.recommendation,
         score.holds.join(';'),
         factorText,

@@ -1,0 +1,53 @@
+import { expect, test } from '@playwright/test';
+import {
+  docTypeOf,
+  findPassage,
+  isRetrievableStatus,
+  keywords,
+  visibleText,
+} from '../src/lib/evidence-retrieval';
+import type { ExtractedClaim } from '../src/lib/claim-extraction';
+
+const claim = (text: string): ExtractedClaim => ({
+  claimId: '9-99-c1',
+  text,
+  kind: 'factual',
+  risk: 'high',
+  requiresStateEvidence: false,
+  sourceCandidates: [],
+});
+
+test.describe('retrieval helpers (synthetic fixtures)', () => {
+  test('visible text strips scripts, styles and tags', () => {
+    const html = '<html><head><style>.x{color:red}</style><script>alert(1)</script></head><body><h1>Helpline 1930</h1><p>Call now.</p></body></html>';
+    expect(visibleText(html)).toBe('Helpline 1930 Call now.');
+  });
+
+  test('a supporting page matches and an unrelated page misses', () => {
+    const page = 'National cyber fraud helpline 1930 operates in every state. Call 1930 to report financial fraud within hours.';
+    const hit = findPassage(page, claim('The national cyber-fraud helpline number is 1930 and it operates in all States.'));
+    expect(hit.passage.length).toBeGreaterThan(20);
+    expect(hit.locator).toContain('keyword hits');
+    const miss = findPassage('Recipes for dinner: pasta, rice and soup.', claim('The national cyber-fraud helpline number is 1930.'));
+    expect(miss).toEqual({ passage: '', locator: '' });
+  });
+
+  test('a thin overlap is a miss, not a passage', () => {
+    const page = 'Helpline information is available. Contact details follow on the next page of this long document about other topics entirely.';
+    const result = findPassage(page, claim('The RBI circular of 6 July 2017 caps liability at Rs 25,000 for seven working days.'));
+    expect(result.passage).toBe('');
+  });
+
+  test('keywords drop stopwords and short tokens', () => {
+    expect(keywords('Call the helpline in 2026!')).toEqual(['helpline']);
+  });
+
+  test('document types and retrievable statuses', () => {
+    expect(docTypeOf('application/pdf', 'https://x/y.pdf')).toBe('pdf');
+    expect(docTypeOf('text/html', 'https://x/y')).toBe('web-page');
+    expect(isRetrievableStatus('http-200')).toBe(true);
+    expect(isRetrievableStatus('http-403')).toBe(true);
+    expect(isRetrievableStatus('fetch-failed')).toBe(false);
+    expect(isRetrievableStatus('http-404')).toBe(false);
+  });
+});
