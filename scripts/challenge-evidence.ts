@@ -170,7 +170,8 @@ for (const record of challenges) byOutcome[record.outcome] += 1;
 const held = scores.filter((score) => score.recommendation === 'hold').length;
 
 const lines = [
-  '# ' + label + ' — risk-first challenge, India edition (' + onlyRisk.join('/') + ') — ' + reviewedAt.slice(0, 10),
+  '# ' + label + ' — ' + (requestedClaimIds === undefined ? 'risk-first challenge' : 'exact-claim challenge') +
+    ', India edition (' + (requestedClaimIds === undefined ? onlyRisk.join('/') : 'explicit IDs') + ') — ' + reviewedAt.slice(0, 10),
   '',
   '> Adversarial pass over the INDIA_PUBLICATION register: multi-candidate retrieval, independent research and adjudication corrections. Scores are heuristic and metadata-led; ' +
   'no claim is publishable from this report. High/critical claims additionally require qualified review.',
