@@ -2,7 +2,7 @@
   {
     "claimId": "1-32:india:f060c67b:c1",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -12,7 +12,7 @@
   {
     "claimId": "1-37:india:e462e2c6:c4",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -22,7 +22,7 @@
   {
     "claimId": "1-43:india:6a44a2f4:c3",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -32,7 +32,7 @@
   {
     "claimId": "1-44:india:8b6ad9b3:c16",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -42,7 +42,7 @@
   {
     "claimId": "1-46:india:eaa85a5c:c1",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "INCONCLUSIVE",
     "issues": [
       "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
@@ -56,7 +56,7 @@
   {
     "claimId": "1-46:india:eaa85a5c:c14",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "INCONCLUSIVE",
     "issues": [
       "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
@@ -70,7 +70,7 @@
   {
     "claimId": "1-46:india:eaa85a5c:c16",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "INCONCLUSIVE",
     "issues": [
       "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
@@ -84,7 +84,7 @@
   {
     "claimId": "2-3:india:c5e88937:c7",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -94,7 +94,7 @@
   {
     "claimId": "2-21:india:583fbb81:c5",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -104,7 +104,7 @@
   {
     "claimId": "2-44:india:4edf839f:c13",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -114,7 +114,7 @@
   {
     "claimId": "2-47:india:cae22a93:c6",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -124,7 +124,7 @@
   {
     "claimId": "3-4:india:a0a1d529:c1",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "INCONCLUSIVE",
     "issues": [
       "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
@@ -139,7 +139,7 @@
   {
     "claimId": "3-4:india:a0a1d529:c2",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "INCONCLUSIVE",
     "issues": [
       "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
@@ -154,7 +154,7 @@
   {
     "claimId": "3-4:india:a0a1d529:c3",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "INCONCLUSIVE",
     "issues": [
       "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
@@ -169,7 +169,7 @@
   {
     "claimId": "3-4:india:a0a1d529:c5",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -179,7 +179,7 @@
   {
     "claimId": "3-25:india:1242b080:c11",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -189,7 +189,7 @@
   {
     "claimId": "6-4:india:14e2e99d:c3",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -199,7 +199,7 @@
   {
     "claimId": "6-4:india:14e2e99d:c5",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "INCONCLUSIVE",
     "issues": [
       "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
@@ -214,7 +214,7 @@
   {
     "claimId": "6-16:india:f3ede136:c6",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -224,7 +224,7 @@
   {
     "claimId": "6-17:india:2b6e4092:c3",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -234,7 +234,7 @@
   {
     "claimId": "6-17:india:2b6e4092:c5",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -244,7 +244,7 @@
   {
     "claimId": "6-17:india:2b6e4092:c11",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -254,7 +254,7 @@
   {
     "claimId": "6-19:india:a00fc33a:c1",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -264,7 +264,7 @@
   {
     "claimId": "6-19:india:a00fc33a:c3",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -274,7 +274,7 @@
   {
     "claimId": "6-19:india:a00fc33a:c5",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T08:07:55.847Z",
+    "reviewedAt": "2026-12-01T09:11:34.223Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"

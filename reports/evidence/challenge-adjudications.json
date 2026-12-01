@@ -20,13 +20,27 @@
         "url": "https://iitk.ac.in/counsel/TeleManas.php",
         "passage": "Anyone can call the toll-free numbers 14416 or 1800-891-4416.",
         "locator": "External 24x7 Counselling by Tele MANAS section",
-        "retrievedAt": "2026-12-01"
+        "retrievedAt": "2026-12-01",
+        "retrievedEvidence": {
+          "status": "browser-rendered",
+          "contentHash": "sha256:7e3a6daf1038943f8bb2fa6b4ec1e572c2819922cddd54c7e00ddb4bb95aafba",
+          "retrievalMethod": "browser-fetch (repo Playwright adapter)",
+          "passageChars": 400,
+          "title": "Centre for Mental Health and Wellbeing, IIT Kanpur"
+        }
       },
       {
         "url": "https://paper.people.com.cn/rmrb/pc/content/202511/28/content_30117256.html",
         "passage": "Article titled 'I answer calls at 12356' profiling a hotline operator (People's Daily, China).",
         "locator": "article title and byline context (Chinese-language page)",
-        "retrievedAt": "2026-12-01"
+        "retrievedAt": "2026-12-01",
+        "retrievedEvidence": {
+          "status": "browser-rendered",
+          "contentHash": "sha256:714bf17cafaf23c6d5b169ea8d66f827b2114b60cd494baccce906362d1adfb9",
+          "retrievalMethod": "browser-fetch (repo Playwright adapter)",
+          "passageChars": 0,
+          "title": "“12356”，“没事儿”热线如何解“心事”（人民眼·心理健康）"
+        }
       }
     ],
     "preservesPriorRecord": true
@@ -52,7 +66,14 @@
         "url": "https://medlineplus.gov/ency/article/002772.htm",
         "passage": "Do not make a person throw up unless told to do so by the poison control center or a health care provider.",
         "locator": "MedlinePlus poisoning first-aid section",
-        "retrievedAt": "2026-12-01"
+        "retrievedAt": "2026-12-01",
+        "retrievedEvidence": {
+          "status": "browser-rendered",
+          "contentHash": "sha256:01a980d8826a444faf2a66c4ec6a77ec3f90bfb74ba01659b4897a14dd70570b",
+          "retrievalMethod": "browser-fetch (repo Playwright adapter)",
+          "passageChars": 400,
+          "title": "Chlorine poisoning: MedlinePlus Medical Encyclopedia"
+        }
       }
     ],
     "preservesPriorRecord": true
@@ -78,13 +99,27 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8432443/",
         "passage": "Influenza vaccination also reduced by 41% both all-cause mortality (2.9% versus 4.9%; HR 0.59, 95% CI 0.39-0.89, P = 0.010) and cardiovascular mortality (2.7% versus 4.5%).",
         "locator": "IAMI results section, 12-month outcomes paragraph",
-        "retrievedAt": "2026-12-01"
+        "retrievedAt": "2026-12-01",
+        "retrievedEvidence": {
+          "status": "browser-rendered",
+          "contentHash": "sha256:d4417db295d4782af6ce5eb06942a6e28a955978dd36a61bbbb45d7f7a5ea230",
+          "retrievalMethod": "browser-fetch (repo Playwright adapter)",
+          "passageChars": 400,
+          "title": "Flu vaccination shortly after MI reduces the risk of complications - PMC"
+        }
       },
       {
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8432443/",
         "passage": "At 12 months, influenza vaccination was associated with a 28% reduction in the risk of a composite of all-cause death, MI or stent thrombosis (the primary outcome) compared with placebo (5.3% versus 7.2%).",
         "locator": "IAMI results section, primary outcome paragraph",
-        "retrievedAt": "2026-12-01"
+        "retrievedAt": "2026-12-01",
+        "retrievedEvidence": {
+          "status": "browser-rendered",
+          "contentHash": "sha256:d4417db295d4782af6ce5eb06942a6e28a955978dd36a61bbbb45d7f7a5ea230",
+          "retrievalMethod": "browser-fetch (repo Playwright adapter)",
+          "passageChars": 400,
+          "title": "Flu vaccination shortly after MI reduces the risk of complications - PMC"
+        }
       }
     ],
     "preservesPriorRecord": true

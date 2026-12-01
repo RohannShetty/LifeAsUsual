@@ -106,6 +106,36 @@ test.describe('adversarial challenge (synthetic fixtures)', () => {
     expect(researchFor('missing', [])).toBe(undefined);
   });
 
+  test('I-1: contradiction from a different population or jurisdiction scopes, not directs', () => {
+    const populationMismatch: AdjudicationDimensions = {
+      endpoint: 'match', measure: 'match', population: 'mismatch',
+      window: 'match', jurisdiction: 'match', revision: 'match',
+    };
+    expect(adjudicateFinding('contradicts', populationMismatch)).toBe('SCOPE_OR_POPULATION_MISMATCH');
+    const jurisdictionMismatch: AdjudicationDimensions = {
+      endpoint: 'match', measure: 'match', population: 'match',
+      window: 'match', jurisdiction: 'mismatch', revision: 'match',
+    };
+    expect(adjudicateFinding('contradicts', jurisdictionMismatch)).toBe('SCOPE_OR_POPULATION_MISMATCH');
+  });
+
+  test('I-2: qualifying-only research is consumed, never silently ignored', () => {
+    const research: ChallengeResearch[] = [{
+      claimId: '9-99-c1', researcher: 'test', searchedAt: '2026-12-01', queries: ['q'],
+      sources: [{ url: 'https://example.org/scope-note', passage: 'Trial enrolled post-MI patients only.', locator: 's1', retrievedAt: '2026-12-01' }],
+      findings: 'Evidence population is narrower than the claim.', amendmentsChecked: true,
+      contradictsClaim: false, qualifiesClaim: true,
+    }];
+    const record = challengeClaim(
+      claim({ risk: 'low' }),
+      [art({ freshness: 'current', verificationStatus: 'spot-checked' })],
+      '2026-12-01T00:00:00.000Z',
+      researchFor('9-99-c1', research),
+    );
+    expect(record.outcome).toBe('QUALIFIED');
+    expect(record.issues.join(' ')).toContain('qualifies');
+  });
+
   test('legacy research carries to the same India sentence (segmentation-proof)', () => {
     const normalize = (text: string): string =>
       text.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
