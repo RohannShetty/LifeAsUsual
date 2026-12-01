@@ -64,8 +64,8 @@ export function selectEvidenceBatch<T extends EvidenceBatchItem>(
 
   const riskLevels = options.riskLevels ?? ['critical', 'high'];
   const offset = Number.isFinite(options.offset) ? Math.max(0, Math.floor(options.offset!)) : 0;
-  const limit = Number.isFinite(options.limit) && options.limit! > 0
-    ? Math.floor(options.limit!)
+  const limit = Number.isFinite(options.limit)
+    ? Math.max(0, Math.floor(options.limit!))
     : 25;
   const eligible = items
     .filter((item) => riskLevels.includes(item.claim.risk) && item.claim.sourceCandidates.length > 0)
