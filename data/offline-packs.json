@@ -1,0 +1,24 @@
+{
+  "$comment": "Selective offline content packs. urls are base-relative public routes and are only ever stored after an explicit download on the offline page; nothing here is precached or auto-refreshed. state is the content review status of the pages in the pack, not an approval. The checklists pack carries a deliberately older verifiedDate so the 90-day stale warning stays exercised (see src/lib/offline-packs.ts).",
+  "staleAfterDays": 90,
+  "packs": [
+    {
+      "id": "travel-preparation",
+      "title": "Travel preparation",
+      "locale": "en-IN",
+      "state": "ai-reviewed-draft",
+      "contentRevision": "2026-11-28",
+      "verifiedDate": "2026-11-28",
+      "urls": ["chapters/21-travel-and-abroad-safety/", "offline/"]
+    },
+    {
+      "id": "checklists-shell",
+      "title": "Checklists",
+      "locale": "en-IN",
+      "state": "unverified",
+      "contentRevision": "2026-08-15",
+      "verifiedDate": "2026-08-15",
+      "urls": ["checklists/", "offline/"]
+    }
+  ]
+}
