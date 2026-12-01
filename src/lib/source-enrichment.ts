@@ -64,13 +64,23 @@ export function mergeEnrichedCandidates(
   existing: string[],
   enriched: SourceEnrichmentEntry[]
 ): string[] {
+  const relationshipsByUrl = new Map<string, Set<SourceRelationship>>();
+  for (const entry of enriched) {
+    const relationships = relationshipsByUrl.get(entry.url) ?? new Set<SourceRelationship>();
+    relationships.add(entry.relationship ?? 'unassessed');
+    relationshipsByUrl.set(entry.url, relationships);
+  }
+  // A URL is contextual-only only if every record for that URL says so.
+  // A separate direct/unassessed claim association must not be suppressed.
   const contextualOnly = new Set(
-    enriched.filter((entry) => entry.relationship === 'contextual-only').map((entry) => entry.url)
+    [...relationshipsByUrl.entries()]
+      .filter(([, relationships]) => [...relationships].every((value) => value === 'contextual-only'))
+      .map(([url]) => url)
   );
   const seen = new Set<string>();
   const out: string[] = [];
   for (const entry of enriched) {
-    if (entry.relationship === 'contextual-only') continue;
+    if (contextualOnly.has(entry.url)) continue;
     if (entry.url && !seen.has(entry.url)) {
       seen.add(entry.url);
       out.push(entry.url);
