@@ -10,6 +10,12 @@ safe action. It is not a release declaration.
 
 ## Fix pass — 1 December 2026 (final-review findings, one pass, TDD)
 
+Final review (fresh reviewer): 100 + 4 + 24 specs green in review sandbox; tsc clean.
+Re-graded: I-1/I-2/I-3 Important (fixed below); M-1..M-5 Minor (deferred, no fix pass).
+No second review pass; covering tests + green suite are the verification.
+
+- **Final: fixed I-1**
+
 - **Final: fixed I-1** — `adjudicateFinding` contradiction branch ignored population/jurisdiction scope; now scopes to SCOPE_OR_POPULATION_MISMATCH on mismatch — test `I-1` RED→GREEN, suite 232/232.
 - **Final: fixed I-2** — `qualifiesClaim` was a dead flag; qualifying-only research now forces QUALIFIED with recorded issue and sources — test `I-2` RED→GREEN, suite 232/232.
 - **Final: fixed I-3** — the 4 adjudication source URLs retrieved through the repo browser pipeline with content hashes (`challenge-source-evidence.json`); `retrievedEvidence` attached to every adjudication source; new `evidence:fetch-adjudication-sources` script for reproducibility.
