@@ -18,7 +18,7 @@ import {
   type ChallengeRecord,
   type ChallengeResearch,
 } from '../src/lib/evidence-challenge';
-import { selectEvidenceBatch } from '../src/lib/evidence-selection';
+import { evidenceChallengeOutputFiles, selectEvidenceBatch } from '../src/lib/evidence-selection';
 
 /**
  * Independent adversarial challenge (first slice).
@@ -161,8 +161,7 @@ for (const { claim } of batch) {
 }
 
 fs.mkdirSync(outDir, { recursive: true });
-const recordFile = label === 'batch-01' ? 'challenge-records.json' : 'challenge-records-' + label + '.json';
-const reportFile = label === 'batch-01' ? 'batch-01-risk-first.md' : label + '-risk-first.md';
+const { recordFile, reportFile } = evidenceChallengeOutputFiles(label, requestedClaimIds !== undefined);
 fs.writeFileSync(path.join(outDir, recordFile), JSON.stringify(challenges, null, 2) + '\n');
 
 const byOutcome: Record<ChallengeOutcome, number> = { PASSED: 0, CONTRADICTED: 0, QUALIFIED: 0, INCONCLUSIVE: 0, NOT_RUN: 0 };
