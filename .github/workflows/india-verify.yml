@@ -49,6 +49,9 @@ jobs:
       - name: Build the site
         run: npm run build
 
+      - name: Test offline pack manifest and service worker
+        run: npm run test:sw
+
       - name: Verify sitemap and robots generation
         run: node --test tests/build-sitemap.test.mjs
 
