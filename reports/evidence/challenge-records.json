@@ -2,32 +2,33 @@
   {
     "claimId": "1-20-c1",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "INCONCLUSIVE",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "CONTRADICTED",
     "issues": [
-      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
-      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
-      "source freshness unchecked; amendments or superseding rules not yet reviewed",
-      "retrieved content not yet independently spot-checked"
+      "independent research contradicts the claim: The claim states the yearly death rate dropped from 4.9% to 2.9%. The IAMI trial reported a composite endpoint (all-cause death, MI, stent thrombosis) of 5.3% vs 7.2%, not a death rate of 4.9% vs 2.9%. Direction is consistent with vaccination benefit, but the stated numbers do not match the trial; the trial also stopped early with crossover. Numbers as worded are unsupported."
     ],
     "sources": [
-      "https://doi.org/10.1161/CIRCULATIONAHA.121.057042"
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8432443/",
+      "https://www.acc.org/latest-in-cardiology/clinical-trials/2021/08/26/01/23/iami"
     ]
   },
   {
     "claimId": "1-25-c1",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "NOT_RUN",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "CONTRADICTED",
     "issues": [
-      "no retrieval artifact on record; claim never fetched"
+      "independent research contradicts the claim: The claim advises calling 12356 for suicidal thoughts. 12356 is a Chinese helpline number; India's national mental-health helpline is teleMANAS 14416 / 1800-891-4416 (MoHFW). Presenting 12356 as the number to call is wrong for Indian readers and safety-critical."
     ],
-    "sources": []
+    "sources": [
+      "https://iitk.ac.in/counsel/TeleManas.php",
+      "https://paper.people.com.cn/rmrb/pc/content/202511/28/content_30117256.html"
+    ]
   },
   {
     "claimId": "1-25-c3",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -37,7 +38,7 @@
   {
     "claimId": "1-25-c4",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -47,7 +48,7 @@
   {
     "claimId": "1-25-c5",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -57,7 +58,7 @@
   {
     "claimId": "1-25-c7",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
     "outcome": "NOT_RUN",
     "issues": [
       "no retrieval artifact on record; claim never fetched"
@@ -67,284 +68,194 @@
   {
     "claimId": "1-31-c3",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "INCONCLUSIVE",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "NOT_RUN",
     "issues": [
-      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
-      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
-      "source freshness unchecked; amendments or superseding rules not yet reviewed",
-      "retrieved content not yet independently spot-checked"
+      "no retrieval artifact on record; claim never fetched"
     ],
-    "sources": [
-      "https://wjw.beijing.gov.cn/zwgk_20040/zcwj2022/flfg/202304/t20230408_2992986.html"
-    ]
+    "sources": []
   },
   {
     "claimId": "1-32-c1",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "INCONCLUSIVE",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "NOT_RUN",
     "issues": [
-      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
-      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
-      "source freshness unchecked; amendments or superseding rules not yet reviewed",
-      "retrieved content not yet independently spot-checked"
+      "no retrieval artifact on record; claim never fetched"
     ],
-    "sources": [
-      "https://doi.org/10.4088/JCP.07m03904"
-    ]
+    "sources": []
   },
   {
     "claimId": "1-32-c3",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "INCONCLUSIVE",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "NOT_RUN",
     "issues": [
-      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
-      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
-      "source freshness unchecked; amendments or superseding rules not yet reviewed",
-      "retrieved content not yet independently spot-checked"
+      "no retrieval artifact on record; claim never fetched"
     ],
-    "sources": [
-      "https://doi.org/10.4088/JCP.07m03904"
-    ]
+    "sources": []
   },
   {
     "claimId": "1-32-c6",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "INCONCLUSIVE",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "NOT_RUN",
     "issues": [
-      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
-      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
-      "source freshness unchecked; amendments or superseding rules not yet reviewed",
-      "retrieved content not yet independently spot-checked"
+      "no retrieval artifact on record; claim never fetched"
     ],
-    "sources": [
-      "https://doi.org/10.4088/JCP.07m03904"
-    ]
+    "sources": []
   },
   {
     "claimId": "1-32-c7",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "INCONCLUSIVE",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "NOT_RUN",
     "issues": [
-      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
-      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
-      "source freshness unchecked; amendments or superseding rules not yet reviewed",
-      "retrieved content not yet independently spot-checked"
+      "no retrieval artifact on record; claim never fetched"
     ],
-    "sources": [
-      "https://doi.org/10.4088/JCP.07m03904"
-    ]
+    "sources": []
   },
   {
     "claimId": "1-33-c1",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "INCONCLUSIVE",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "NOT_RUN",
     "issues": [
-      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
-      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
-      "source freshness unchecked; amendments or superseding rules not yet reviewed",
-      "retrieved content not yet independently spot-checked"
+      "no retrieval artifact on record; claim never fetched"
     ],
-    "sources": [
-      "https://doi.org/10.1111/j.1365-2125.2011.04026.x"
-    ]
+    "sources": []
   },
   {
     "claimId": "1-37-c5",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "INCONCLUSIVE",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "NOT_RUN",
     "issues": [
-      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
-      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
-      "source freshness unchecked; amendments or superseding rules not yet reviewed",
-      "retrieved content not yet independently spot-checked"
+      "no retrieval artifact on record; claim never fetched"
     ],
-    "sources": [
-      "https://doi.org/10.1556/2006.7.2018.112"
-    ]
+    "sources": []
   },
   {
     "claimId": "1-43-c3",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "INCONCLUSIVE",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "NOT_RUN",
     "issues": [
-      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
-      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
-      "source freshness unchecked; amendments or superseding rules not yet reviewed",
-      "retrieved content not yet independently spot-checked"
+      "no retrieval artifact on record; claim never fetched"
     ],
-    "sources": [
-      "https://doi.org/10.1001/jama.293.13.1635"
-    ]
+    "sources": []
   },
   {
     "claimId": "1-44-c16",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "INCONCLUSIVE",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "NOT_RUN",
     "issues": [
-      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
-      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
-      "source freshness unchecked; amendments or superseding rules not yet reviewed",
-      "retrieved content not yet independently spot-checked"
+      "no retrieval artifact on record; claim never fetched"
     ],
-    "sources": [
-      "https://doi.org/10.7326/0003-4819-146-12-200706190-00007"
-    ]
+    "sources": []
   },
   {
     "claimId": "1-45-c19",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "INCONCLUSIVE",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "NOT_RUN",
     "issues": [
-      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
-      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
-      "source freshness unchecked; amendments or superseding rules not yet reviewed",
-      "retrieved content not yet independently spot-checked"
+      "no retrieval artifact on record; claim never fetched"
     ],
-    "sources": [
-      "https://doi.org/10.1001/jama.2020.1123"
-    ]
+    "sources": []
   },
   {
     "claimId": "1-46-c11",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "INCONCLUSIVE",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "NOT_RUN",
     "issues": [
-      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
-      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
-      "source freshness unchecked; amendments or superseding rules not yet reviewed",
-      "retrieved content not yet independently spot-checked"
+      "no retrieval artifact on record; claim never fetched"
     ],
-    "sources": [
-      "https://www.mem.gov.cn/gk/zcjd/202312/t20231212_471584.shtml"
-    ]
+    "sources": []
   },
   {
     "claimId": "1-48-c9",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "INCONCLUSIVE",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "CONTRADICTED",
     "issues": [
-      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
-      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
-      "source freshness unchecked; amendments or superseding rules not yet reviewed",
-      "retrieved content not yet independently spot-checked"
+      "independent research contradicts the claim: The claim advises inducing vomiting immediately after eating something suspicious. Current poison first-aid guidance says the opposite: do NOT make a person throw up unless a poison center or clinician says so. The advice as worded is dangerous."
     ],
     "sources": [
-      "https://doi.org/10.1371/journal.pone.0279957"
+      "https://medlineplus.gov/ency/article/002772.htm",
+      "https://ndpoison.org/poison-first-aid/"
     ]
   },
   {
     "claimId": "2-21-c5",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "INCONCLUSIVE",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "NOT_RUN",
     "issues": [
-      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
-      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
-      "source freshness unchecked; amendments or superseding rules not yet reviewed",
-      "retrieved content not yet independently spot-checked"
+      "no retrieval artifact on record; claim never fetched"
     ],
-    "sources": [
-      "https://doi.org/10.1002/14651858.CD004148.pub4"
-    ]
+    "sources": []
   },
   {
     "claimId": "2-40-c2",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "INCONCLUSIVE",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "NOT_RUN",
     "issues": [
-      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
-      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
-      "source freshness unchecked; amendments or superseding rules not yet reviewed",
-      "retrieved content not yet independently spot-checked"
+      "no retrieval artifact on record; claim never fetched"
     ],
-    "sources": [
-      "https://doi.org/10.3389/fpubh.2024.1484414"
-    ]
+    "sources": []
   },
   {
     "claimId": "2-40-c5",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "INCONCLUSIVE",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "NOT_RUN",
     "issues": [
-      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
-      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
-      "source freshness unchecked; amendments or superseding rules not yet reviewed",
-      "retrieved content not yet independently spot-checked"
+      "no retrieval artifact on record; claim never fetched"
     ],
-    "sources": [
-      "https://doi.org/10.3389/fpubh.2024.1484414"
-    ]
+    "sources": []
   },
   {
     "claimId": "2-44-c1",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "INCONCLUSIVE",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "NOT_RUN",
     "issues": [
-      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
-      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
-      "source freshness unchecked; amendments or superseding rules not yet reviewed",
-      "retrieved content not yet independently spot-checked"
+      "no retrieval artifact on record; claim never fetched"
     ],
-    "sources": [
-      "https://doi.org/10.1161/CIRCOUTCOMES.119.005554"
-    ]
+    "sources": []
   },
   {
     "claimId": "2-44-c12",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "INCONCLUSIVE",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "NOT_RUN",
     "issues": [
-      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
-      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
-      "source freshness unchecked; amendments or superseding rules not yet reviewed",
-      "retrieved content not yet independently spot-checked"
+      "no retrieval artifact on record; claim never fetched"
     ],
-    "sources": [
-      "https://doi.org/10.1161/CIRCOUTCOMES.119.005554"
-    ]
+    "sources": []
   },
   {
     "claimId": "2-46-c6",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "INCONCLUSIVE",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "NOT_RUN",
     "issues": [
-      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
-      "source freshness unchecked; amendments or superseding rules not yet reviewed",
-      "retrieved content not yet independently spot-checked"
+      "no retrieval artifact on record; claim never fetched"
     ],
-    "sources": [
-      "https://publications.iarc.fr/123"
-    ]
+    "sources": []
   },
   {
     "claimId": "2-47-c9",
     "reviewer": "evidence-challenge-prototype independent pass",
-    "reviewedAt": "2026-12-01T04:21:08.675Z",
-    "outcome": "INCONCLUSIVE",
+    "reviewedAt": "2026-12-01T06:15:00.531Z",
+    "outcome": "NOT_RUN",
     "issues": [
-      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
-      "source freshness unchecked; amendments or superseding rules not yet reviewed",
-      "retrieved content not yet independently spot-checked"
+      "no retrieval artifact on record; claim never fetched"
     ],
-    "sources": [
-      "https://publications.iarc.who.int/119"
-    ]
+    "sources": []
   }
 ]

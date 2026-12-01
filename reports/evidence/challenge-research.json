@@ -1,0 +1,94 @@
+[
+  {
+    "claimId": "1-25-c1",
+    "researcher": "phase-2b independent research pass (web search + fetched pages, separate from retrieval pipeline)",
+    "searchedAt": "2026-12-01",
+    "queries": [
+      "teleMANAS 14416 toll free mental health helpline India MoHFW",
+      "12356 Beijing psychological assistance hotline China"
+    ],
+    "sources": [
+      {
+        "url": "https://iitk.ac.in/counsel/TeleManas.php",
+        "passage": "Tele-MANAS is a free, 24x7 national mental-health helpline launched by the Ministry of Health and Family Welfare under the National Tele Mental Health Programme. Anyone can call the toll-free numbers 14416 or 1800-891-4416 to receive counselling, emotional support, and referrals for further care. The system offers services in around 20 languages.",
+        "locator": "External 24x7 Counselling by Tele MANAS section",
+        "retrievedAt": "2026-12-01"
+      },
+      {
+        "url": "https://paper.people.com.cn/rmrb/pc/content/202511/28/content_30117256.html",
+        "passage": "Article titled 'I answer calls at 12356' profiling a hotline operator; published by People's Daily (China). Establishes 12356 as a Chinese helpline number, not an Indian one.",
+        "locator": "article title and byline context (Chinese-language page)",
+        "retrievedAt": "2026-12-01"
+      }
+    ],
+    "findings": "The claim advises calling 12356 for suicidal thoughts. 12356 is a Chinese helpline number; India's national mental-health helpline is teleMANAS 14416 / 1800-891-4416 (MoHFW). Presenting 12356 as the number to call is wrong for Indian readers and safety-critical.",
+    "amendmentsChecked": true,
+    "contradictsClaim": true,
+    "qualifiesClaim": true
+  },
+  {
+    "claimId": "1-48-c9",
+    "researcher": "phase-2b independent research pass (web search + fetched pages, separate from retrieval pipeline)",
+    "searchedAt": "2026-12-01",
+    "queries": [
+      "do not induce vomiting poisoning first aid MedlinePlus call poison control"
+    ],
+    "sources": [
+      {
+        "url": "https://medlineplus.gov/ency/article/002772.htm",
+        "passage": "Do not make a person throw up unless told to do so by the poison control center or a health care provider.",
+        "locator": "MedlinePlus chlorine poisoning first-aid section (general poisoning rule, via search-verified excerpt)",
+        "retrievedAt": "2026-12-01"
+      },
+      {
+        "url": "https://ndpoison.org/poison-first-aid/",
+        "passage": "Do not make a person throw up unless told to do so by the poison control center or a health care provider. Call Poison Help right away at 1-800-222-1222. Do not wait for symptoms to appear.",
+        "locator": "Poison First Aid page (via search-verified excerpt)",
+        "retrievedAt": "2026-12-01"
+      }
+    ],
+    "findings": "The claim advises inducing vomiting immediately after eating something suspicious. Current poison first-aid guidance says the opposite: do NOT make a person throw up unless a poison center or clinician says so. The advice as worded is dangerous.",
+    "amendmentsChecked": true,
+    "contradictsClaim": true,
+    "qualifiesClaim": true
+  },
+  {
+    "claimId": "1-20-c1",
+    "researcher": "phase-2b independent research pass (web search + fetched pages, separate from retrieval pipeline)",
+    "searchedAt": "2026-12-01",
+    "queries": [
+      "IAMI trial influenza vaccine myocardial infarction death 2.9 4.9 percent"
+    ],
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8432443/",
+        "passage": "At 12 months, influenza vaccination was associated with a 28% reduction in the risk of a composite of all-cause death, MI or stent thrombosis (the primary outcome) compared with placebo (5.3% versus 7.2%; HR 0.72, 95% CI 0.52-0.99, P = 0.040).",
+        "locator": "IAMI results summary (via search-verified excerpt)",
+        "retrievedAt": "2026-12-01"
+      },
+      {
+        "url": "https://www.acc.org/latest-in-cardiology/clinical-trials/2021/08/26/01/23/iami",
+        "passage": "The study was terminated prematurely; approximately 13% crossed over from the placebo arm to the vaccination arm over the course of follow-up. Both of these factors would have biased the results towards null.",
+        "locator": "ACC IAMI trial limitations (via search-verified excerpt)",
+        "retrievedAt": "2026-12-01"
+      }
+    ],
+    "findings": "The claim states the yearly death rate dropped from 4.9% to 2.9%. The IAMI trial reported a composite endpoint (all-cause death, MI, stent thrombosis) of 5.3% vs 7.2%, not a death rate of 4.9% vs 2.9%. Direction is consistent with vaccination benefit, but the stated numbers do not match the trial; the trial also stopped early with crossover. Numbers as worded are unsupported.",
+    "amendmentsChecked": true,
+    "contradictsClaim": true,
+    "qualifiesClaim": true
+  },
+  {
+    "claimId": "1-44-c16",
+    "researcher": "phase-2b independent research pass (web search + fetched pages, separate from retrieval pipeline)",
+    "searchedAt": "2026-12-01",
+    "queries": [
+      "warfarin requires regular INR blood test monitoring dosage authoritative"
+    ],
+    "sources": [],
+    "findings": "Searched for authoritative warfarin/INR monitoring guidance; a candidate NHS Specialist Pharmacy Service page could not be retrieved (guessed URL returned 404 and is not recorded as a source). No confirming passage and no contradiction obtained in this pass.",
+    "amendmentsChecked": false,
+    "contradictsClaim": false,
+    "qualifiesClaim": false
+  }
+]

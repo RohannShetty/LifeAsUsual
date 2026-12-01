@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { challengeClaim } from '../src/lib/evidence-challenge';
+import { challengeClaim, researchFor, type ChallengeResearch } from '../src/lib/evidence-challenge';
 import type { ExtractedClaim } from '../src/lib/claim-extraction';
 import type { EvidenceArtifact } from '../src/lib/confidence-scoring';
 
@@ -73,5 +73,26 @@ test.describe('adversarial challenge (synthetic fixtures)', () => {
     );
     expect(record.outcome).toBe('QUALIFIED');
     expect(record.issues.join(' ')).toContain('India-specific authority');
+  });
+
+  test('independent research contradicting the claim decides CONTRADICTED', () => {
+    const research: ChallengeResearch[] = [{
+      claimId: '9-99-c1',
+      researcher: 'test',
+      searchedAt: '2026-12-01',
+      queries: ['helpline number'],
+      sources: [{ url: 'https://example.org/official', passage: 'The number is 14416.', locator: 's1', retrievedAt: '2026-12-01' }],
+      findings: 'Official source gives a different number.',
+      amendmentsChecked: true,
+      contradictsClaim: true,
+      qualifiesClaim: true,
+    }];
+    const record = challengeClaim(claim(), [], '2026-12-01T00:00:00.000Z', researchFor('9-99-c1', research));
+    expect(record.outcome).toBe('CONTRADICTED');
+    expect(record.sources).toContain('https://example.org/official');
+  });
+
+  test('research lookup misses return undefined', () => {
+    expect(researchFor('missing', [])).toBe(undefined);
   });
 });

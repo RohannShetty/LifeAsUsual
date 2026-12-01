@@ -1,6 +1,6 @@
 # Chapter confidence — 2026-12-01
 
-Model: sourceAuthority/20 + directSupport/25 + currentness/15 + jurisdictionFit/15 + corroboration/10 + contradictionHandling/10 + traceability/5. Bands: 90+ high, 80+ good, 65+ moderate, below 65 low. High-risk claims hold without qualified review; no passage means unverified. 20 retrieval artifact(s) on record; claims without a qualifying artifact remain metadata-only.
+Model: sourceAuthority/20 + directSupport/25 + currentness/15 + jurisdictionFit/15 + corroboration/10 + contradictionHandling/10 + traceability/5. Bands: 90+ high, 80+ good, 65+ moderate, below 65 low. High-risk claims hold without qualified review; no passage means unverified. No retrieval pass has run yet: every score below is METADATA-DERIVED. A locator on record is not a retrieved passage. Run `npm run evidence:retrieve` first.
 
 ## india-fraud-report-v1 — 83/100 | HOLD | 7 claims | 7 source-supported | 0 stale | 6 specialist hold
 

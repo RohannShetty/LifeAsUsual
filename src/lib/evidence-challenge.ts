@@ -41,10 +41,19 @@ export function challengeClaim(
   claim: ExtractedClaim,
   artifacts: EvidenceArtifact[],
   reviewedAt: string,
+  research?: ChallengeResearch,
 ): ChallengeRecord {
   const mine = artifacts.filter((artifact) => artifact.claimId === claim.claimId);
   const sources = [...new Set(mine.map((artifact) => artifact.sourceUrl))];
+  const researchSources = research ? research.sources.map((source) => source.url) : [];
+  for (const url of researchSources) {
+    if (!sources.includes(url)) sources.push(url);
+  }
   const issues: string[] = [];
+  if (research && research.contradictsClaim) {
+    issues.push('independent research contradicts the claim: ' + research.findings);
+    return { claimId: claim.claimId, reviewer: CHALLENGE_REVIEWER, reviewedAt, outcome: 'CONTRADICTED', issues, sources };
+  }
   if (mine.length === 0) {
     issues.push('no retrieval artifact on record; claim never fetched');
     return { claimId: claim.claimId, reviewer: CHALLENGE_REVIEWER, reviewedAt, outcome: 'NOT_RUN', issues, sources };
@@ -55,7 +64,14 @@ export function challengeClaim(
   }
   if (mine.some((artifact) => artifact.relationship === 'contradicts')) {
     issues.push('a retrieved source contradicts the claim wording');
-    return { claimId: claim.claimId, reviewer: CHALLENGE_REVIEWER, reviewedAt, outcome: 'CONTRADICTED', issues, sources };
+    return {
+      claimId: claim.claimId,
+      reviewer: CHALLENGE_REVIEWER,
+      reviewedAt,
+      outcome: 'CONTRADICTED',
+      issues,
+      sources,
+    };
   }
   const foreign = mine.filter((artifact) => !isIndianHost(hostOf(artifact.canonicalUrl || artifact.sourceUrl)));
   if ((claim.risk === 'critical' || claim.risk === 'high') && foreign.length === mine.length) {
@@ -78,6 +94,33 @@ export function challengeClaim(
     issues,
     sources,
   };
+}
+
+export interface ChallengeSource {
+  url: string;
+  passage: string;
+  locator: string;
+  retrievedAt: string;
+}
+
+/** Independent research produced by a separate adversarial pass (agent + web),
+ * consumed deterministically here. No research record means the independent
+ * pass did not run for that claim.
+ */
+export interface ChallengeResearch {
+  claimId: string;
+  researcher: string;
+  searchedAt: string;
+  queries: string[];
+  sources: ChallengeSource[];
+  findings: string;
+  amendmentsChecked: boolean;
+  contradictsClaim: boolean;
+  qualifiesClaim: boolean;
+}
+
+export function researchFor(claimId: string, research: ChallengeResearch[]): ChallengeResearch | undefined {
+  return research.find((entry) => entry.claimId === claimId);
 }
 
 export function authorityHeuristic(url: string): number {
