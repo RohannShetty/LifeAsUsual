@@ -2,11 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { resolvePath } from '../utils/paths';
 import { offlinePackViews } from '../lib/offline-packs';
+import { loadPackTrustSummary } from '../lib/offline-pack-trust';
 import manifest from '../../data/offline-packs.json';
 
-// Staleness is fixed at build time: a pack stays flagged until someone re-checks
-// the pages it contains and the site is rebuilt, not until a reader reloads.
-const packs = offlinePackViews(manifest, new Date());
+// Staleness and eligibility are computed at build time from the canonical
+// publication trust registries; unverified, AI-draft, and withdrawn packs
+// cannot be downloaded.
+const packs = offlinePackViews(manifest, new Date(), loadPackTrustSummary());
+const manifestUrl = resolvePath('offline-packs-manifest.json');
 ---
 <BaseLayout title="Offline — Life as Usual" description="You are offline. Pages you have already visited remain available.">
   <div class="page-shell offline-shell">
@@ -16,29 +19,58 @@ const packs = offlinePackViews(manifest, new Date());
     <p class="muted">Reading progress is stored on this device only and is not affected by being offline.</p>
   </div>
 
-  <section class="pack-section" aria-labelledby="packs-title">
+  <section class="pack-section" aria-labelledby="packs-title" data-manifest-url={manifestUrl}>
     <h2 id="packs-title">Save pages for offline reading</h2>
     <p class="pack-lead">
-      Download the pages you may need without a connection. Only the packs you download are saved on this device; nothing is updated automatically, so download a pack again after an update.
+      Download approved guides you may need without a connection. Only the packs you download are saved on this device; updates are manual, and withdrawn or unverified packs are never downloadable.
     </p>
     {packs.length === 0 ? (
       <p class="pack-empty">No offline packs are available right now.</p>
     ) : (
       <ul class="pack-list" role="list">
         {packs.map((pack) => (
-          <li class="pack-card liquid-glass" data-pack={pack.id} data-cache={pack.cacheName} data-urls={pack.urls.join(' ')}>
+          <li
+            class="pack-card liquid-glass"
+            data-pack={pack.id}
+            data-cache={pack.cacheName}
+            data-cache-prefix={pack.cachePrefix}
+            data-revision={pack.contentRevision}
+            data-state={pack.state}
+            data-eligibility={pack.eligibility}
+            data-urls={pack.urls.join(' ')}
+          >
             <h3 class="pack-title">{pack.title}</h3>
             <p class="pack-meta">{pack.locale} · content revision {pack.contentRevision} · content status: {pack.state}</p>
-            <p class="pack-meta">Last checked <time datetime={pack.verifiedDate}>{pack.verifiedDate}</time> · {pack.urls.length} pages</p>
+            <p class="pack-meta">
+              Last checked <time datetime={pack.verifiedDate}>{pack.verifiedDate}</time> · {pack.urls.length} pages
+              <span data-pack-size></span>
+            </p>
+            {pack.ownerSelfReviewOnly && pack.eligibility === 'eligible' && (
+              <p class="pack-meta" data-self-review-note>
+                Review disclosure: owner self-review only (not independent professional review).
+              </p>
+            )}
             <div class="pack-warnings">
               {pack.stale && (
                 <p class="pack-warning" data-stale-warning>
                   This pack was last checked {pack.ageDays} days ago, more than the {manifest.staleAfterDays} days we allow before asking for a recheck. Details may be out of date — read the live page when you can.
                 </p>
               )}
+              {pack.eligibility !== 'eligible' && (
+                <p class="pack-warning" data-ineligible-notice>
+                  {pack.eligibilityReason}
+                </p>
+              )}
             </div>
-            <p class="pack-status" data-pack-status role="status" aria-live="polite">Checking what is saved on this device…</p>
-            <button type="button" class="btn btn-primary" data-pack-download={pack.id}>Download for offline</button>
+            <p class="pack-status" data-pack-status role="status" aria-live="polite">
+              {pack.eligibility === 'eligible' ? 'Checking what is saved on this device…' : pack.eligibilityReason}
+            </p>
+            {pack.eligibility === 'eligible' && (
+              <div class="pack-actions">
+                <button type="button" class="btn btn-primary" data-pack-download={pack.id}>Download for offline</button>
+                <button type="button" class="btn btn-secondary" data-pack-remove={pack.id} hidden>Remove offline copy</button>
+              </div>
+            )}
           </li>
         ))}
       </ul>
@@ -47,29 +79,64 @@ const packs = offlinePackViews(manifest, new Date());
 </BaseLayout>
 
 <script>
-  // The card already carries the validated pack data, so the client script does
-  // not re-ship the manifest and the message lists exactly the routes shown.
+  interface AssetManifestEntry {
+    id: string;
+    contentRevision: string;
+    state: string;
+    eligibility: string;
+    eligible: boolean;
+    urls: string[];
+    assets: string[];
+    totalBytes: number;
+  }
+
+  interface AssetManifest {
+    packs?: AssetManifestEntry[];
+  }
+
+  const section = document.querySelector<HTMLElement>('.pack-section');
+  const manifestUrl = section?.dataset.manifestUrl ?? '';
+
   const packs = Array.from(document.querySelectorAll<HTMLElement>('[data-pack]')).map((element) => ({
     id: element.dataset.pack ?? '',
     cacheName: element.dataset.cache ?? '',
+    cachePrefix: element.dataset.cachePrefix ?? '',
+    revision: element.dataset.revision ?? '',
+    state: element.dataset.state ?? '',
+    eligibility: element.dataset.eligibility ?? 'unavailable',
     urls: (element.dataset.urls ?? '').split(' ').filter(Boolean)
   }));
 
   const FAILURE: Record<string, string> = {
-    quota: 'This device does not have enough free storage to save this pack, so it is not available offline. Free up space and try again.',
-    network: 'This pack could not be downloaded, so it is not available offline. Check your connection and try again.',
-    invalid: 'This pack could not be downloaded because its manifest entry is invalid.'
+    quota: 'This device does not have enough free storage to save this pack, so the download did not complete. Free up space and try again.',
+    network: 'This pack could not be downloaded. Check your connection and try again.',
+    invalid: 'This pack could not be downloaded because its manifest entry is invalid.',
+    ineligible: 'This pack is not eligible for offline download yet.',
+    withdrawn: 'This pack has been withdrawn and removed from offline storage.'
   };
 
   const savedMessage = 'Saved on this device. It is not updated automatically.';
   const unsavedMessage = 'Not available offline yet: it is not saved on this device.';
 
   const card = (id: string) => document.querySelector<HTMLElement>('[data-pack="' + id + '"]');
-  const status = (id: string) => card(id)?.querySelector<HTMLElement>('[data-pack-status]') ?? null;
-  const button = (id: string) => card(id)?.querySelector<HTMLButtonElement>('[data-pack-download]') ?? null;
+  const statusEl = (id: string) => card(id)?.querySelector<HTMLElement>('[data-pack-status]') ?? null;
+  const sizeEl = (id: string) => card(id)?.querySelector<HTMLElement>('[data-pack-size]') ?? null;
+  const downloadBtn = (id: string) => card(id)?.querySelector<HTMLButtonElement>('[data-pack-download]') ?? null;
+  const removeBtn = (id: string) => card(id)?.querySelector<HTMLButtonElement>('[data-pack-remove]') ?? null;
+
+  let assetManifestById = new Map<string, AssetManifestEntry>();
+  const savedRevisionById = new Map<string, string>();
+
+  function formatBytes(bytes: number): string {
+    if (!Number.isFinite(bytes) || bytes < 0) return '0 B';
+    if (bytes < 1024) return Math.round(bytes) + ' B';
+    const kb = bytes / 1024;
+    if (kb < 1024) return (kb < 10 ? kb.toFixed(1) : Math.round(kb)) + ' KB';
+    return (kb / 1024).toFixed(1) + ' MB';
+  }
 
   function setStatus(id: string, text: string) {
-    const element = status(id);
+    const element = statusEl(id);
     if (element) element.textContent = text;
   }
 
@@ -89,58 +156,244 @@ const packs = offlinePackViews(manifest, new Date());
     (element.querySelector('.pack-warnings') ?? element).appendChild(warning);
   }
 
-  function markSaved(id: string, show: boolean) {
-    setStatus(id, show ? savedMessage : unsavedMessage);
-    setUnsavedWarning(id, !show);
+  function setSavedUi(id: string, savedRev: string | null) {
+    const pack = packs.find((p) => p.id === id);
+    const dl = downloadBtn(id);
+    const rm = removeBtn(id);
+    if (savedRev) {
+      savedRevisionById.set(id, savedRev);
+      setUnsavedWarning(id, false);
+      if (rm) rm.hidden = false;
+      if (pack && savedRev !== pack.revision) {
+        setStatus(
+          id,
+          'Update available on this device (saved revision ' + savedRev + ', latest ' + pack.revision + ').'
+        );
+        if (dl) dl.textContent = 'Update offline pack';
+      } else {
+        setStatus(id, savedMessage + ' (revision ' + (savedRev || pack?.revision || '') + ').');
+        if (dl) dl.textContent = 'Download for offline';
+      }
+    } else {
+      savedRevisionById.delete(id);
+      if (rm) rm.hidden = true;
+      if (dl) dl.textContent = 'Download for offline';
+      if (pack?.eligibility === 'eligible') {
+        setStatus(id, unsavedMessage);
+        setUnsavedWarning(id, true);
+      }
+    }
+  }
+
+  async function loadAssetManifest() {
+    if (!manifestUrl) return;
+    try {
+      const response = await fetch(manifestUrl);
+      if (!response.ok) return;
+      const data = (await response.json()) as AssetManifest;
+      for (const entry of data.packs ?? []) {
+        assetManifestById.set(entry.id, entry);
+        const target = sizeEl(entry.id);
+        if (target) {
+          target.textContent =
+            ' · ' + formatBytes(entry.totalBytes) + ' (' + entry.assets.length + ' assets)';
+        }
+      }
+    } catch {
+      // Offline or manifest unavailable; size stays omitted without blocking.
+    }
+  }
+
+  async function activeWorker() {
+    const registration = await navigator.serviceWorker?.ready.catch(() => null);
+    return navigator.serviceWorker?.controller ?? registration?.active ?? null;
+  }
+
+  async function checkSavedCaches() {
+    if (!('caches' in window)) {
+      for (const pack of packs) {
+        if (pack.eligibility === 'eligible') {
+          setStatus(pack.id, 'This browser does not support offline downloads.');
+        }
+      }
+      return;
+    }
+
+    let keys: string[] = [];
+    try {
+      keys = await caches.keys();
+    } catch {
+      for (const pack of packs) {
+        if (pack.eligibility === 'eligible') {
+          setStatus(pack.id, 'This browser refused access to the offline cache, so nothing is saved.');
+        }
+      }
+      return;
+    }
+
+    let needsReconcile = false;
+    for (const pack of packs) {
+      const matching = keys.filter(
+        (key) => key === 'lasu-pack-' + pack.id || key.startsWith(pack.cachePrefix)
+      );
+      if (pack.eligibility !== 'eligible') {
+        if (matching.length > 0) needsReconcile = true;
+        continue;
+      }
+      if (matching.length === 0) {
+        setSavedUi(pack.id, null);
+        continue;
+      }
+      const exactMatch = matching.includes(pack.cacheName);
+      if (exactMatch) {
+        setSavedUi(pack.id, pack.revision);
+      } else {
+        const first = matching[0];
+        const savedRev = first.startsWith(pack.cachePrefix)
+          ? first.slice(pack.cachePrefix.length)
+          : 'legacy';
+        setSavedUi(pack.id, savedRev);
+      }
+    }
+
+    // Reconcile orphaned or newly-ineligible/withdrawn caches with the SW
+    const knownPrefixes = packs.map((p) => p.cachePrefix);
+    const knownExact = new Set(packs.map((p) => 'lasu-pack-' + p.id));
+    const hasOrphan = keys.some(
+      (k) =>
+        k.startsWith('lasu-pack-') &&
+        !k.startsWith('lasu-pack-staging-') &&
+        !knownExact.has(k) &&
+        !knownPrefixes.some((prefix) => k.startsWith(prefix))
+    );
+    if (needsReconcile || hasOrphan) {
+      const worker = await activeWorker();
+      if (worker) {
+        worker.postMessage({
+          type: 'RECONCILE_PACKS',
+          packs: packs.map((p) => ({
+            id: p.id,
+            contentRevision: p.revision,
+            state: p.state,
+            eligible: p.eligibility === 'eligible'
+          }))
+        });
+      }
+    }
   }
 
   navigator.serviceWorker?.addEventListener('message', (event: MessageEvent) => {
-    const data = event.data as { type?: string; id?: string; pages?: number; reason?: string } | null;
+    const data = event.data as {
+      type?: string;
+      id?: string;
+      contentRevision?: string;
+      pages?: number;
+      assets?: number;
+      reason?: string;
+    } | null;
     const id = data?.id ?? '';
     if (!packs.some((pack) => pack.id === id)) return;
+
+    const dl = downloadBtn(id);
+    const rm = removeBtn(id);
+
     if (data?.type === 'PACK_CACHED') {
-      setStatus(id, savedMessage + ' Saved pages: ' + (data.pages ?? 0) + '.');
-      setUnsavedWarning(id, false);
-      const element = button(id);
-      if (element) element.disabled = false;
+      const rev = data.contentRevision ?? packs.find((p) => p.id === id)?.revision ?? '';
+      setSavedUi(id, rev);
+      setStatus(
+        id,
+        savedMessage +
+          ' Saved ' +
+          (data.pages ?? 0) +
+          ' pages and ' +
+          (data.assets ?? 0) +
+          ' assets (revision ' +
+          rev +
+          ').'
+      );
+      if (dl) dl.disabled = false;
+      if (rm) rm.disabled = false;
     } else if (data?.type === 'PACK_FAILED') {
-      setStatus(id, FAILURE[data.reason ?? ''] ?? 'This pack could not be saved and is not available offline.');
-      setUnsavedWarning(id, true);
-      const element = button(id);
-      if (element) element.disabled = false;
+      const reasonMsg = FAILURE[data.reason ?? ''] ?? 'This pack could not be saved and is not available offline.';
+      const priorRev = savedRevisionById.get(id);
+      if (priorRev && data.reason !== 'withdrawn' && data.reason !== 'ineligible') {
+        setStatus(
+          id,
+          reasonMsg + ' Previously saved revision ' + priorRev + ' remains available offline.'
+        );
+        setUnsavedWarning(id, false);
+      } else {
+        setStatus(id, reasonMsg);
+        if (packs.find((p) => p.id === id)?.eligibility === 'eligible') {
+          setUnsavedWarning(id, true);
+        }
+      }
+      if (dl) dl.disabled = false;
+      if (rm) rm.disabled = false;
+    } else if (data?.type === 'PACK_REMOVED') {
+      setSavedUi(id, null);
+      if (dl) dl.disabled = false;
+      if (rm) rm.disabled = false;
+    } else if (data?.type === 'PACK_REVOKED') {
+      savedRevisionById.delete(id);
+      setStatus(id, 'Removed from offline storage because this pack is no longer eligible.');
     }
   });
 
   async function download(id: string) {
-    const urls = packs.find((pack) => pack.id === id)?.urls ?? [];
-    const element = button(id);
-    if (element) element.disabled = true;
-    setStatus(id, 'Downloading ' + urls.length + ' pages…');
-    const registration = await navigator.serviceWorker.ready.catch(() => null);
-    const worker = navigator.serviceWorker.controller ?? registration?.active;
+    const pack = packs.find((entry) => entry.id === id);
+    if (!pack || pack.eligibility !== 'eligible') return;
+    const dl = downloadBtn(id);
+    if (dl) dl.disabled = true;
+
+    await loadAssetManifest();
+    const manifestEntry = assetManifestById.get(id);
+    const urls = manifestEntry?.urls ?? pack.urls;
+    const assets = manifestEntry?.assets ?? [];
+    setStatus(
+      id,
+      'Downloading ' + urls.length + ' pages' + (assets.length ? ' and ' + assets.length + ' assets' : '') + '…'
+    );
+
+    const worker = await activeWorker();
     if (!worker) {
-      if (element) element.disabled = false;
+      if (dl) dl.disabled = false;
       setStatus(id, 'The offline support of this site is not active yet. Reload the page and try again.');
       return;
     }
-    worker.postMessage({ type: 'CACHE_PACK', id, urls });
+    worker.postMessage({
+      type: 'CACHE_PACK',
+      id,
+      contentRevision: pack.revision,
+      state: pack.state,
+      eligible: pack.eligibility === 'eligible',
+      urls,
+      assets
+    });
   }
 
-  function check(id: string, cacheName: string) {
-    if (!('caches' in window)) {
-      setStatus(id, 'This browser does not support offline downloads.');
+  async function removePack(id: string) {
+    const rm = removeBtn(id);
+    const dl = downloadBtn(id);
+    if (rm) rm.disabled = true;
+    if (dl) dl.disabled = true;
+    const worker = await activeWorker();
+    if (!worker) {
+      if (rm) rm.disabled = false;
+      if (dl) dl.disabled = false;
       return;
     }
-    caches.has(cacheName).then(
-      (has) => markSaved(id, has),
-      () => setStatus(id, 'This browser refused access to the offline cache, so nothing is saved.')
-    );
+    worker.postMessage({ type: 'REMOVE_PACK', id });
   }
 
+  void loadAssetManifest().then(() => checkSavedCaches());
   for (const pack of packs) {
-    check(pack.id, pack.cacheName);
-    button(pack.id)?.addEventListener('click', () => {
+    if (pack.eligibility !== 'eligible') continue;
+    downloadBtn(pack.id)?.addEventListener('click', () => {
       void download(pack.id);
+    });
+    removeBtn(pack.id)?.addEventListener('click', () => {
+      void removePack(pack.id);
     });
   }
 </script>
@@ -158,5 +411,6 @@ const packs = offlinePackViews(manifest, new Date());
   .pack-meta, .pack-status { font-size: 0.9rem; }
   .pack-warnings { display: grid; gap: 0.5rem; }
   .pack-warning { font-size: 0.9rem; padding: 0.6rem 0.75rem; border-radius: var(--radius-card); border: 1px solid var(--color-kumkum); color: var(--theme-text); }
+  .pack-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
   .pack-empty { color: var(--color-ink-muted); }
 </style>

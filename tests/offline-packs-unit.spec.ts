@@ -2,10 +2,13 @@ import { expect, test } from '@playwright/test';
 import fs from 'node:fs';
 import {
   DEFAULT_STALE_AFTER_DAYS,
+  evaluatePackEligibility,
+  formatBytes,
   offlinePackViews,
   packAgeDays,
   packCacheName,
-  readOfflinePacks
+  readOfflinePacks,
+  type TrustSummary
 } from '../src/lib/offline-packs';
 
 const shipped = () => JSON.parse(fs.readFileSync('data/offline-packs.json', 'utf8'));
@@ -21,10 +24,21 @@ const pack = (overrides: Record<string, unknown> = {}) => ({
   ...overrides
 });
 
+const trust: TrustSummary = {
+  eligibleHelpRoutes: new Set(['/help/report-financial-cyber-fraud/']),
+  ownerSelfReviewHelpRoutes: new Set(['/help/report-financial-cyber-fraud/']),
+  reviewedGuideRoutes: new Set(['/guides/reviewed-guide/']),
+  approvedChecklistCount: 0
+};
+
 test.describe('offline pack manifest (pure)', () => {
-  test('the shipped manifest lists two valid packs with base-relative routes', () => {
+  test('the shipped manifest lists three valid packs with base-relative routes', () => {
     const manifest = readOfflinePacks(shipped());
-    expect(manifest.packs.map((entry) => entry.id)).toEqual(['travel-preparation', 'checklists-shell']);
+    expect(manifest.packs.map((entry) => entry.id)).toEqual([
+      'cyber-fraud-help',
+      'travel-preparation',
+      'checklists-shell'
+    ]);
     expect(manifest.staleAfterDays).toBe(DEFAULT_STALE_AFTER_DAYS);
     for (const entry of manifest.packs) {
       expect(entry.urls.length).toBeGreaterThan(0);
@@ -67,19 +81,41 @@ test.describe('offline pack manifest (pure)', () => {
     expect(packAgeDays('2026-12-01', now)).toBe(0);
     expect(packAgeDays('2026-11-28', now)).toBe(3);
     expect(packAgeDays('2026-12-05', now)).toBe(-4);
-    const at = (date: string) => offlinePackViews({ packs: [pack({ verifiedDate: date })] }, now)[0];
+    const at = (date: string) => offlinePackViews({ packs: [pack({ verifiedDate: date })] }, now, trust)[0];
     expect(at('2026-09-02').stale).toBe(true);
     expect(at('2026-09-02').ageDays).toBe(90);
     expect(at('2026-09-03').stale).toBe(false);
     expect(at('2026-12-20').stale).toBe(false);
   });
 
-  test('a manifest may tighten the stale window and views carry the pack cache name', () => {
+  test('eligibility connects to publication trust and blocks unverified, draft, and withdrawn packs', () => {
     const now = new Date('2026-12-01T00:00:00.000Z');
-    const views = offlinePackViews({ staleAfterDays: 2, packs: [pack({ verifiedDate: '2026-11-28' })] }, now);
-    expect(views[0].stale).toBe(true);
-    expect(views[0].cacheName).toBe('lasu-pack-synthetic-pack');
+    const views = offlinePackViews(shipped(), now, trust);
+    expect(views.map((v) => [v.id, v.eligibility])).toEqual([
+      ['cyber-fraud-help', 'eligible'],
+      ['travel-preparation', 'awaiting-review'],
+      ['checklists-shell', 'unavailable']
+    ]);
+    expect(views[0].ownerSelfReviewOnly).toBe(true);
+    expect(views[0].cacheName).toBe('lasu-pack-cyber-fraud-help-v2026-11-17');
+
+    // Even if a pack claims human-reviewed, an unapproved route fails closed.
+    const unbacked = readOfflinePacks({
+      packs: [pack({ state: 'human-reviewed', urls: ['guides/unreviewed/', 'offline/'] })]
+    }).packs[0];
+    expect(evaluatePackEligibility(unbacked, trust).eligibility).toBe('awaiting-review');
+
+    const withdrawn = readOfflinePacks({
+      packs: [pack({ state: 'withdrawn', urls: ['help/report-financial-cyber-fraud/'] })]
+    }).packs[0];
+    expect(evaluatePackEligibility(withdrawn, trust).eligibility).toBe('withdrawn');
+  });
+
+  test('versioned cache names and byte formatting behave deterministically', () => {
+    expect(packCacheName('cyber-fraud-help', '2026-11-17')).toBe('lasu-pack-cyber-fraud-help-v2026-11-17');
     expect(packCacheName('travel-preparation')).toBe('lasu-pack-travel-preparation');
-    expect(offlinePackViews(shipped(), now).map((view) => view.stale)).toEqual([false, true]);
+    expect(formatBytes(512)).toBe('512 B');
+    expect(formatBytes(1536)).toBe('1.5 KB');
+    expect(formatBytes(20480)).toBe('20 KB');
   });
 });

@@ -7,15 +7,34 @@
 const VERSION = 'v1';
 const CACHE = 'lasu-' + VERSION;
 const OFFLINE_URL = 'offline/';
-// Downloaded content packs live in their own caches and survive shell version
-// bumps; they are only written when the reader asks for one (see CACHE_PACK).
-const PACK_PREFIX = 'lasu-pack-'; // must match packCacheName() in src/lib/offline-packs.ts
+// Downloaded content packs live in their own versioned caches and survive shell
+// version bumps; they are only written when the reader asks for an eligible
+// pack (see CACHE_PACK). Failed updates roll back a staging cache so the old
+// saved pack stays intact.
+const PACK_PREFIX = 'lasu-pack-'; // must match PACK_CACHE_PREFIX in src/lib/offline-packs.ts
+const STAGING_PREFIX = 'lasu-pack-staging-'; // must match PACK_STAGING_PREFIX
 const PACK_ID = /^[a-z0-9][a-z0-9._-]{0,79}$/;
+const REVISION_PATTERN = /^[a-zA-Z0-9._-]{1,64}$/;
 
 const scopeUrl = new URL(self.registration.scope);
 const abs = (path) => new URL(path, scopeUrl).href;
 
-const PRECACHE = ['', 'chapters/', 'guides/', 'offline/', 'manifest.webmanifest', 'favicon.svg'];
+const PRECACHE = ['', 'chapters/', 'guides/', 'offline/', 'manifest.webmanifest', 'favicon.svg', 'offline-packs-manifest.json'];
+
+function isActivePackCache(key) {
+  return key.startsWith(PACK_PREFIX) && !key.startsWith(STAGING_PREFIX);
+}
+
+function isPackCacheForId(key, id) {
+  return key === PACK_PREFIX + id || key.startsWith(PACK_PREFIX + id + '-v') || key.startsWith(STAGING_PREFIX + id + '-');
+}
+
+function extractPackIdFromCache(key) {
+  if (!isActivePackCache(key)) return null;
+  const rest = key.slice(PACK_PREFIX.length);
+  const vIdx = rest.lastIndexOf('-v');
+  return vIdx > 0 ? rest.slice(0, vIdx) : rest;
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -29,19 +48,26 @@ self.addEventListener('activate', (event) => {
       .keys()
       .then((keys) =>
         Promise.all(
-          keys.filter((key) => key !== CACHE && !key.startsWith(PACK_PREFIX)).map((key) => caches.delete(key))
+          keys
+            .filter((key) => key !== CACHE && (!isActivePackCache(key) || key.startsWith(STAGING_PREFIX)))
+            .map((key) => caches.delete(key))
         )
       )
       .then(() => self.clients.claim())
   );
 });
 
-// Pages saved by an explicit pack download are looked up last, so a pack can
-// never shadow a fresher copy the browser already cached from the network.
+// Pages and assets saved by an explicit pack download are looked up last, so a
+// pack can never shadow a fresher copy the browser already cached from the network.
 async function matchPack(request) {
   for (const key of await caches.keys()) {
-    if (!key.startsWith(PACK_PREFIX)) continue;
-    const cached = await (await caches.open(key)).match(request, { ignoreSearch: true });
+    if (!isActivePackCache(key)) continue;
+    const packCache = await caches.open(key);
+    const cached =
+      (await packCache.match(request, { ignoreSearch: true })) ||
+      (typeof request !== 'string' && request.url
+        ? await packCache.match(request.url, { ignoreSearch: true })
+        : undefined);
     if (cached) return cached;
   }
   return undefined;
@@ -86,46 +112,141 @@ async function staleWhileRevalidate(request) {
   });
 }
 
-// A pack is downloaded page by page into its own cache. Every page must resolve
-// inside the registration scope, and a failed or partial download is deleted so
-// the page never reports content as saved when some of it is missing.
+async function deleteCachesForId(id, keepCacheName) {
+  const keys = await caches.keys();
+  const toDelete = keys.filter((key) => isPackCacheForId(key, id) && key !== keepCacheName);
+  await Promise.all(toDelete.map((key) => caches.delete(key)));
+  return toDelete.length;
+}
+
+function resolveTargets(list) {
+  const out = [];
+  for (const raw of list) {
+    if (typeof raw !== 'string' || !raw || /^[a-z]+:/i.test(raw) || raw.startsWith('/')) {
+      return null;
+    }
+    const resolved = abs(raw);
+    if (!resolved.startsWith(scopeUrl.href)) return null;
+    out.push(resolved);
+  }
+  return [...new Set(out)];
+}
+
+// A pack is downloaded into a temporary staging cache first so a failed update
+// preserves the previously saved versioned cache. Ineligible or withdrawn packs
+// are refused and any existing cached copy is revoked.
 async function cachePack(data, reply) {
   const id = typeof data.id === 'string' ? data.id : '';
-  const urls = Array.isArray(data.urls) ? data.urls.filter((url) => typeof url === 'string' && url) : [];
-  const targets = urls
-    .map((url) => (/^[a-z]+:/i.test(url) || url.startsWith('/') ? null : abs(url)))
-    .filter((url) => url && url.startsWith(scopeUrl.href));
-  if (!PACK_ID.test(id) || targets.length === 0 || targets.length !== urls.length) {
+  if (!PACK_ID.test(id)) {
     reply({ type: 'PACK_FAILED', id, reason: 'invalid' });
     return;
   }
-  const name = PACK_PREFIX + id;
-  const cache = await caches.open(name);
+
+  const state = typeof data.state === 'string' ? data.state : '';
+  const eligible = data.eligible === true;
+  if (state === 'withdrawn' || !eligible) {
+    await deleteCachesForId(id);
+    reply({ type: 'PACK_FAILED', id, reason: state === 'withdrawn' ? 'withdrawn' : 'ineligible' });
+    return;
+  }
+
+  const contentRevision = typeof data.contentRevision === 'string' ? data.contentRevision : '';
+  if (!REVISION_PATTERN.test(contentRevision)) {
+    reply({ type: 'PACK_FAILED', id, reason: 'invalid' });
+    return;
+  }
+
+  const urls = Array.isArray(data.urls) ? data.urls : [];
+  const assets = Array.isArray(data.assets) ? data.assets : [];
+  const resolvedUrls = resolveTargets(urls);
+  const resolvedAssets = resolveTargets(assets);
+  if (!resolvedUrls || resolvedUrls.length === 0 || !resolvedAssets) {
+    reply({ type: 'PACK_FAILED', id, reason: 'invalid' });
+    return;
+  }
+
+  const targets = [...new Set([...resolvedUrls, ...resolvedAssets])];
+  const stagingName = STAGING_PREFIX + id + '-' + Date.now();
+  const finalName = PACK_PREFIX + id + '-v' + contentRevision;
+  const hadFinal = await caches.has(finalName);
+
   try {
-    // A failed addAll can leave some pages behind, so the whole pack cache is
-    // dropped: a partial pack would let the page claim content it cannot serve.
-    // shortcut: only the listed HTML routes are stored, so a pack page opened
-    // offline relies on the shell cache for its _astro CSS/JS; add an asset scan
-    // or build manifest when a pack must render fully offline on a fresh device.
-    await cache.addAll(targets);
+    const stagingCache = await caches.open(stagingName);
+    await stagingCache.addAll(targets);
+
+    const finalCache = await caches.open(finalName);
+    for (const target of targets) {
+      const response = await stagingCache.match(target);
+      if (!response) throw new Error('Missing staged asset');
+      await finalCache.put(target, response.clone());
+    }
   } catch (error) {
-    await caches.delete(name);
+    await caches.delete(stagingName);
+    if (!hadFinal) {
+      await caches.delete(finalName);
+    }
     const quota = Boolean(error) && error.name === 'QuotaExceededError';
     reply({ type: 'PACK_FAILED', id, reason: quota ? 'quota' : 'network' });
     return;
   }
-  reply({ type: 'PACK_CACHED', id, pages: targets.length });
+
+  await caches.delete(stagingName);
+  await deleteCachesForId(id, finalName);
+  reply({
+    type: 'PACK_CACHED',
+    id,
+    contentRevision,
+    pages: resolvedUrls.length,
+    assets: resolvedAssets.length,
+    cacheName: finalName
+  });
+}
+
+async function removePack(data, reply) {
+  const id = typeof data.id === 'string' ? data.id : '';
+  if (!PACK_ID.test(id)) return;
+  await deleteCachesForId(id);
+  reply({ type: 'PACK_REMOVED', id });
+}
+
+async function reconcilePacks(data, reply) {
+  const entries = Array.isArray(data.packs) ? data.packs : [];
+  const byId = new Map();
+  for (const entry of entries) {
+    if (entry && typeof entry.id === 'string') byId.set(entry.id, entry);
+  }
+  const keys = await caches.keys();
+  const checkedIds = new Set();
+  for (const key of keys) {
+    const id = extractPackIdFromCache(key);
+    if (!id || checkedIds.has(id)) continue;
+    checkedIds.add(id);
+    const entry = byId.get(id);
+    if (!entry || entry.state === 'withdrawn' || entry.eligible !== true) {
+      await deleteCachesForId(id);
+      reply({
+        type: 'PACK_REVOKED',
+        id,
+        reason: entry?.state === 'withdrawn' ? 'withdrawn' : 'ineligible'
+      });
+    }
+  }
 }
 
 self.addEventListener('message', (event) => {
   const data = event.data;
-  if (!data || data.type !== 'CACHE_PACK') return;
+  if (!data || typeof data.type !== 'string') return;
   const client = event.source;
-  event.waitUntil(
-    cachePack(data, (message) => {
-      if (client) client.postMessage(message);
-    })
-  );
+  const reply = (message) => {
+    if (client) client.postMessage(message);
+  };
+  if (data.type === 'CACHE_PACK') {
+    event.waitUntil(cachePack(data, reply));
+  } else if (data.type === 'REMOVE_PACK') {
+    event.waitUntil(removePack(data, reply));
+  } else if (data.type === 'RECONCILE_PACKS') {
+    event.waitUntil(reconcilePacks(data, reply));
+  }
 });
 
 self.addEventListener('fetch', (event) => {

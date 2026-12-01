@@ -1,7 +1,16 @@
 {
-  "$comment": "Selective offline content packs. urls are base-relative public routes and are only ever stored after an explicit download on the offline page; nothing here is precached or auto-refreshed. state is the content review status of the pages in the pack, not an approval. The checklists pack carries a deliberately older verifiedDate so the 90-day stale warning stays exercised (see src/lib/offline-packs.ts).",
+  "$comment": "Selective offline content packs. urls are base-relative public routes and are only ever stored after an explicit download on the offline page when the route passes publication trust checks. unverified, ai-reviewed-draft, and withdrawn packs cannot be downloaded. The checklists pack carries a deliberately older verifiedDate so the 90-day stale warning stays exercised.",
   "staleAfterDays": 90,
   "packs": [
+    {
+      "id": "cyber-fraud-help",
+      "title": "UPI and online cyber fraud: immediate steps",
+      "locale": "en-IN",
+      "state": "human-reviewed",
+      "contentRevision": "2026-11-17",
+      "verifiedDate": "2026-11-17",
+      "urls": ["help/report-financial-cyber-fraud/", "offline/"]
+    },
     {
       "id": "travel-preparation",
       "title": "Travel preparation",
