@@ -142,8 +142,8 @@ export function detectLanguage(text: string): string {
   const cjk = (sample.match(/[\u3000-\u303F\u3400-\u4DBF\u4E00-\u9FFF\uFF00-\uFFEF]/g) || []).length;
   const latin = (sample.match(/[a-zA-Z]/g) || []).length;
   if (devanagari > 20) return 'hi';
-  if (cjk > latin && cjk > 50) return 'zh';
-  if (latin > 100) return 'en';
+  if (cjk > latin && cjk > 20) return 'zh';
+  if (latin > 60) return 'en';
   return 'unknown';
 }
 

@@ -35,7 +35,9 @@ async function startServer(routes: Record<string, (count: number) => { status: n
 
 const AltaPage = (extra = ''): string =>
   '<html><head><title>Helpline 1930</title></head><body><h1>National cyber helpline 1930</h1>' +
-  '<p>Call 1930 within 24 hours to report financial fraud. The helpline operates in every state.</p>' + extra + '</body></html>';
+  '<p>Call 1930 within 24 hours to report financial fraud. The helpline operates in every state. ' +
+  'Contact your bank immediately and keep transaction records for the complaint. '.repeat(8) +
+  '</p>' + extra + '</body></html>';
 
 test.describe('retrieval status semantics (local fixtures)', () => {
   test('2xx/403/404/429/5xx classify correctly and redirects resolve', async () => {
@@ -74,7 +76,7 @@ test.describe('retrieval status semantics (local fixtures)', () => {
   });
 
   test('language is recorded, not assumed', () => {
-    expect(detectLanguage('The helpline number is 1930 and works in every state of the country today.')).toBe('en');
+    expect(detectLanguage('The helpline number is 1930 and works in every state of the country today without interruption.')).toBe('en');
     expect(detectLanguage('艾滋病防治条例是为了预防控制艾滋病的发生与流行保障人体健康制定的法规条例内容')).toBe('zh');
     expect(detectLanguage('राष्ट्रीय साइबर हेल्पलाइन नंबर 1930 है और यह सभी राज्यों में कार्य करती है')).toBe('hi');
     expect(detectLanguage('')).toBe('unknown');
