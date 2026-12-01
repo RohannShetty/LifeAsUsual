@@ -66,6 +66,11 @@ test.describe('evidence batch selection', () => {
     ]);
   });
 
+
+  test('legacy selection preserves an explicit zero limit', () => {
+    expect(selectEvidenceBatch(items, { limit: 0 })).toEqual([]);
+  });
+
   test('default selection remains critical/high and source-backed only', () => {
     const selected = selectEvidenceBatch(items);
     expect(selected.map((item) => item.label)).toEqual([
