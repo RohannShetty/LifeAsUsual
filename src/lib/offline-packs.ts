@@ -32,6 +32,8 @@ export interface TrustSummary {
   /** High/critical help routes without independent qualified review for this revision. */
   specialistReviewRequiredHelpRoutes: Set<string>;
   reviewedGuideRoutes: Set<string>;
+  /** Reviewed guide routes whose high/critical claims lack qualified current-revision review. */
+  specialistReviewRequiredGuideRoutes: Set<string>;
   approvedChecklistCount: number;
 }
 
@@ -225,10 +227,17 @@ export function evaluatePackEligibility(pack: OfflinePack, trust?: TrustSummary)
     }
 
     if (route.startsWith('/guides/')) {
+      if (trust.specialistReviewRequiredGuideRoutes.has(route)) {
+        return {
+          eligibility: 'awaiting-review',
+          reason: 'Awaiting independent qualified review — high-risk guide claims cannot be downloaded offline until the current revision has the required specialist review.',
+          ownerSelfReviewOnly: false
+        };
+      }
       if (!trust.reviewedGuideRoutes.has(route)) {
         return {
           eligibility: 'awaiting-review',
-          reason: 'Awaiting human review — this guide is not yet approved for offline download.',
+          reason: 'Awaiting human review — this guide has no matching, publishable canonical review record and cannot be downloaded offline.',
           ownerSelfReviewOnly: false
         };
       }

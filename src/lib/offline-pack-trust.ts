@@ -1,5 +1,6 @@
 import { assessLesson, type CanonicalLesson } from './content-trust';
 import { normalizePackRoute, type TrustSummary } from './offline-packs';
+import { deriveGuideOfflineTrust } from './guide-offline-trust';
 import publications from '../../data/india-publications.json';
 import guidePublication from '../../data/india-guide-publication.json';
 import checklistPublication from '../../data/india-checklists.json';
@@ -7,10 +8,6 @@ import checklistPublication from '../../data/india-checklists.json';
 interface RawPublicationRecord {
   route?: string;
   lesson?: CanonicalLesson;
-}
-
-interface RawGuidePolicy {
-  routes?: Array<{ route?: string; state?: string }>;
 }
 
 interface RawChecklistPolicy {
@@ -55,12 +52,10 @@ export function loadPackTrustSummary(): TrustSummary {
     if (!hasQualifiedReview) specialistReviewRequiredHelpRoutes.add(route);
   }
 
-  const reviewedGuideRoutes = new Set<string>();
-  for (const entry of ((guidePublication as RawGuidePolicy).routes ?? [])) {
-    if (entry?.route && entry.state === 'reviewed') {
-      reviewedGuideRoutes.add(normalizePackRoute(entry.route));
-    }
-  }
+  const guideTrust = deriveGuideOfflineTrust(
+    (guidePublication as { routes?: Array<{ route?: string; state?: string }> }).routes ?? [],
+    publications as RawPublicationRecord[]
+  );
 
   const checklists = (checklistPublication as RawChecklistPolicy).checklists;
   const approvedChecklistCount = Array.isArray(checklists) ? checklists.length : 0;
@@ -69,7 +64,8 @@ export function loadPackTrustSummary(): TrustSummary {
     eligibleHelpRoutes,
     ownerSelfReviewHelpRoutes,
     specialistReviewRequiredHelpRoutes,
-    reviewedGuideRoutes,
+    reviewedGuideRoutes: guideTrust.reviewedGuideRoutes,
+    specialistReviewRequiredGuideRoutes: guideTrust.specialistReviewRequiredGuideRoutes,
     approvedChecklistCount
   };
 }

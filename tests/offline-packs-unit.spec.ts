@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 import fs from 'node:fs';
+import { deriveGuideOfflineTrust } from '../src/lib/guide-offline-trust';
+import type { CanonicalLesson } from '../src/lib/content-trust';
 import {
   DEFAULT_STALE_AFTER_DAYS,
   evaluatePackEligibility,
@@ -29,8 +31,123 @@ const trust: TrustSummary = {
   ownerSelfReviewHelpRoutes: new Set(['/help/report-financial-cyber-fraud/']),
   specialistReviewRequiredHelpRoutes: new Set(['/help/report-financial-cyber-fraud/']),
   reviewedGuideRoutes: new Set(['/guides/reviewed-guide/']),
+  specialistReviewRequiredGuideRoutes: new Set(),
   approvedChecklistCount: 0
 };
+
+function guideLesson(risk: 'low' | 'high', independent: boolean): CanonicalLesson {
+  const claimId = 'guide-claim-1';
+  return {
+    id: 'guide-fixture',
+    revision: 'rev-1',
+    title: 'Guide fixture',
+    origin: 'india-original',
+    reviewStatus: 'human-reviewed',
+    claims: [{
+      id: claimId,
+      text: 'Use a unique password for every account.',
+      risk,
+      jurisdiction: 'IN',
+      sourceIds: ['cert-in']
+    }],
+    evidence: [{
+      id: 'cert-in',
+      title: 'CERT-In guidance',
+      publisher: 'CERT-In',
+      url: 'https://www.cert-in.org.in/',
+      locator: 'Safe Browsing, best practice 1',
+      checkedAt: '2026-12-01',
+      jurisdiction: 'IN',
+      assessment: 'supports'
+    }],
+    verification: [{
+      reviewer: independent ? 'Qualified reviewer' : 'Site owner',
+      method: independent ? 'qualified-human' : 'owner-self-review',
+      reviewedAt: '2026-12-01',
+      lessonRevision: 'rev-1',
+      claimIds: [claimId],
+      verdict: 'pass',
+      reportPath: 'reports/guide-review.md'
+    }],
+    humanApproval: {
+      name: independent ? 'Qualified reviewer' : 'Site owner',
+      qualification: independent ? 'Qualified cybersecurity professional' : 'Site owner, not a licensed professional',
+      scope: 'Guide fixture, revision rev-1',
+      approvedAt: '2026-12-01',
+      independent,
+      ...(independent ? {} : { limitation: 'Editorial self-review only; not independent professional review.' })
+    }
+  };
+}
+
+test.describe('offline guide trust requires a canonical publication record', () => {
+  const route = '/guides/guide-fixture/';
+  const policy = [{ route, state: 'reviewed' }];
+  const guidePack = () => readOfflinePacks({
+    packs: [pack({ id: 'guide-pack', state: 'human-reviewed', urls: ['guides/guide-fixture/', 'offline/'] })]
+  }).packs[0];
+
+  test('a static reviewed policy flag without exactly one canonical publication record fails closed', () => {
+    const absent = deriveGuideOfflineTrust(policy, []);
+    expect(absent.reviewedGuideRoutes.has(route)).toBe(false);
+    expect(evaluatePackEligibility(guidePack(), {
+      eligibleHelpRoutes: new Set(),
+      reviewedGuideRoutes: absent.reviewedGuideRoutes,
+      specialistReviewRequiredHelpRoutes: new Set(),
+      specialistReviewRequiredGuideRoutes: absent.specialistReviewRequiredGuideRoutes,
+      approvedChecklistCount: 0
+    }).eligibility).toBe('awaiting-review');
+
+    const duplicate = deriveGuideOfflineTrust(policy, [
+      { route, lesson: guideLesson('low', false) },
+      { route, lesson: guideLesson('low', false) }
+    ]);
+    expect(duplicate.reviewedGuideRoutes.has(route)).toBe(false);
+  });
+
+  test('an owner-self-reviewed high-risk canonical guide remains held for qualified review', () => {
+    const derived = deriveGuideOfflineTrust(policy, [{ route, lesson: guideLesson('high', false) }]);
+    expect(derived.reviewedGuideRoutes.has(route)).toBe(true);
+    expect(derived.specialistReviewRequiredGuideRoutes.has(route)).toBe(true);
+    const result = evaluatePackEligibility(guidePack(), {
+      eligibleHelpRoutes: new Set(),
+      reviewedGuideRoutes: derived.reviewedGuideRoutes,
+      specialistReviewRequiredHelpRoutes: new Set(),
+      specialistReviewRequiredGuideRoutes: derived.specialistReviewRequiredGuideRoutes,
+      approvedChecklistCount: 0
+    });
+    expect(result.eligibility).toBe('awaiting-review');
+    expect(result.reason).toMatch(/independent qualified review/);
+  });
+
+  test('a qualified current-revision review covering high-risk claims permits a reviewed guide pack', () => {
+    const derived = deriveGuideOfflineTrust(policy, [{ route, lesson: guideLesson('high', true) }]);
+    expect(derived.reviewedGuideRoutes.has(route)).toBe(true);
+    expect(derived.specialistReviewRequiredGuideRoutes.has(route)).toBe(false);
+    const result = evaluatePackEligibility(guidePack(), {
+      eligibleHelpRoutes: new Set(),
+      reviewedGuideRoutes: derived.reviewedGuideRoutes,
+      specialistReviewRequiredHelpRoutes: new Set(),
+      specialistReviewRequiredGuideRoutes: derived.specialistReviewRequiredGuideRoutes,
+      approvedChecklistCount: 0
+    });
+    expect(result.eligibility).toBe('eligible');
+  });
+
+  test('a low-risk owner-self-reviewed canonical guide may pass the specialist-only gate', () => {
+    const derived = deriveGuideOfflineTrust(policy, [{ route, lesson: guideLesson('low', false) }]);
+    expect(derived.reviewedGuideRoutes.has(route)).toBe(true);
+    expect(derived.specialistReviewRequiredGuideRoutes.has(route)).toBe(false);
+    const result = evaluatePackEligibility(guidePack(), {
+      eligibleHelpRoutes: new Set(),
+      reviewedGuideRoutes: derived.reviewedGuideRoutes,
+      specialistReviewRequiredHelpRoutes: new Set(),
+      specialistReviewRequiredGuideRoutes: derived.specialistReviewRequiredGuideRoutes,
+      approvedChecklistCount: 0
+    });
+    expect(result.eligibility).toBe('eligible');
+  });
+});
 
 test.describe('offline pack manifest (pure)', () => {
   test('the shipped manifest lists three valid packs with base-relative routes', () => {
@@ -111,6 +228,7 @@ test.describe('offline pack manifest (pure)', () => {
       ownerSelfReviewHelpRoutes: new Set(['/help/low-risk-guide/']),
       specialistReviewRequiredHelpRoutes: new Set(),
       reviewedGuideRoutes: new Set(),
+      specialistReviewRequiredGuideRoutes: new Set(),
       approvedChecklistCount: 0
     };
     const lowRiskPack = readOfflinePacks({
