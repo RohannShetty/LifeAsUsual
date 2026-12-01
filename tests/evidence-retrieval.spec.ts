@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import {
   docTypeOf,
   findPassage,
+  findPassageAtSection,
   isRetrievableStatus,
   keywords,
   visibleText,
@@ -30,6 +31,29 @@ test.describe('retrieval helpers (synthetic fixtures)', () => {
     expect(hit.locator).toContain('keyword hits');
     const miss = findPassage('Recipes for dinner: pasta, rice and soup.', claim('The national cyber-fraud helpline number is 1930.'));
     expect(miss).toEqual({ passage: '', locator: '' });
+  });
+
+  test('a registered HTML section is a hard locator and cannot fall back to matching text elsewhere', () => {
+    const page = [
+      'Introduction: enable account security and use passwords.',
+      'For Individuals',
+      'Use strong and unique passwords for all online accounts. Use a password manager.',
+      'Enable two-factor authentication wherever available.',
+      'Other sections repeat general account-security terms without the specific instruction.'
+    ].join(' ');
+    const result = findPassageAtSection(
+      page,
+      claim('Use a strong and unique password for every online account.'),
+      'VI. Best practices for individual users; items i–ii (HTML lines 202–204)'
+    );
+    expect(result.passage).toContain('strong and unique passwords');
+    expect(result.locator).toContain('registered section');
+    const missing = findPassageAtSection(
+      page,
+      claim('Use a strong and unique password for every online account.'),
+      'Tax filing > Documents for dependants'
+    );
+    expect(missing).toEqual({ passage: '', locator: '' });
   });
 
   test('a thin overlap is a miss, not a passage', () => {
