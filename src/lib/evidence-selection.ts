@@ -78,3 +78,25 @@ export function selectEvidenceBatch<T extends EvidenceBatchItem>(
 
   return eligible.slice(offset, offset + limit);
 }
+
+
+export interface EvidenceChallengeOutputFiles {
+  recordFile: string;
+  reportFile: string;
+}
+
+/** Keep exact-claim challenge outputs separate from the legacy risk-first files. */
+export function evidenceChallengeOutputFiles(
+  label: string,
+  exactClaimSelection: boolean,
+): EvidenceChallengeOutputFiles {
+  const safeLabel = label.trim() || 'batch-01';
+  if (safeLabel === 'batch-01' && !exactClaimSelection) {
+    return { recordFile: 'challenge-records.json', reportFile: 'batch-01-risk-first.md' };
+  }
+  const suffix = exactClaimSelection ? '-exact-claims' : '-risk-first';
+  return {
+    recordFile: 'challenge-records-' + safeLabel + (exactClaimSelection ? '-exact-claims' : '') + '.json',
+    reportFile: safeLabel + suffix + '.md',
+  };
+}
