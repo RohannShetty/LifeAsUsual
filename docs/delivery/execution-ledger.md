@@ -1,6 +1,6 @@
 # LifeAsUsual — Durable Execution Ledger
 
-> Poteto Mode autonomous delivery ledger — 1 December 2026; see latest Phase 2D completion checkpoint below.
+> Poteto Mode autonomous delivery ledger — 1 December 2026; see latest Phase 2E completion checkpoint below.
 > Canonical epic: <https://github.com/RohannShetty/LifeAsUsual/issues/4>
 > Mission: `LIFEASUSUAL_AUTONOMOUS_DELIVERY_MISSION.md` (local, not committed).
 
@@ -8,6 +8,16 @@ This ledger is the recovery checkpoint for an interrupted run. It records the
 current master, what merged, exact-head evidence, unmerged work, and the next
 safe action. It is not a release declaration.
 
+
+## Phase 2E completed — 1 December 2026 (offline pack integrity, evidence enrichment/batch 04, India product)
+
+- **Starting master:** `e5b1e3e` -> merged #106 (`ec68f34`), then landed #107 (`c446090`), #108 (`4723c35`), #109 (`33c0fa6`), and #110 (`bb16f80`).
+- **Post-merge (`bb16f80`):** Pages deployment (`46649159213`) and dependency audit (`46649159307`) successful; production smoke 8/8 HTTP 200 at `https://rohannshetty.github.io/LifeAsUsual/` (incl. `/offline/`, `/offline-packs-manifest.json`, `/india/`, `/checklists/`, `/help/report-financial-cyber-fraud/`).
+- **Workstream A (#107):** `scripts/build-offline-packs.ts` generates base-relative `dist/offline-packs-manifest.json` (HTML + CSS `url(...)` + transitive JS chunks); `src/lib/offline-pack-trust.ts` gates download eligibility on publication trust; `public/sw.js` uses staging + versioned caches (`lasu-pack-<id>-v<rev>`) with `REMOVE_PACK` and `RECONCILE_PACKS`; fresh-context Playwright offline navigation verified with zero 503 asset failures.
+- **Workstream B1 (#108):** `TipCard.astro`, `start.astro`, `about.astro`, and `verify-review-integrity.mjs` distinguish inherited evidence grades from claim-level verification.
+- **Workstream B2 (#109):** `data/source-register-enrichment.json` + `src/lib/source-enrichment.ts` wired into `extract-claims.ts`; `6-30:india:0580efc0:c7` adjudicated to `QUALIFIED` (`SCOPE_OR_POPULATION_MISMATCH`) via EuropePMC PMID `16481635`; batch 04 processed (`0/1/0/2/22`, `25/25` held); `14-1`/`14-2` account-security slice recorded honestly (`1` CONTEXTUAL abstract, `7/7` held).
+- **Workstream C (#110):** `en-IN`/`hi-IN`/`mr-IN` UI foundation + parity/script/emergency-number validator; `IN-MH` pilot `draft` in `india-jurisdictions.json`; fail-closed audio manifest gate (`verify:audio`); `/india/` & `/checklists/` Axe/keyboard verified; Android checklist updated.
+- **Remaining blockers:** PR #74/#75 qualified reviews, fraud-guide qualified review, physical Android device testing, domain/brand/payments. All P0–P9 gates remain open.
 
 ## Phase 2D completed — 1 December 2026
 
