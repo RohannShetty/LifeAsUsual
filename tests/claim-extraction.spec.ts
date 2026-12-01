@@ -151,31 +151,43 @@ test.describe('claim extraction (synthetic fixtures plus corpus accounting)', ()
     expect(matched[0].relevance).toBe('cited-number-match');
     expect(matched[0].citedByTip).toBe(true);
     expect(matched[0].discoveredIndependently).toBe(false);
-    const edition = extractTipEdition(
-      tip({ sources: 'NHTSA (2024). 45% reduction. <https://example.org/nhtsa>; Unrelated page. <https://example.org/other>' }),
-      's',
-      'LEGACY_SOURCE',
-    );
+    // shortcut: the NHTSA entry shares the 45% figure with the factual
+    // sentences, so it associates; the unrelated entry stays unassigned.
+    const beltTip = tip({
+      title: 'Wear a seat belt on every trip',
+      inPlainWords: 'Seat belts cut fatal injury risk by 45% in cars.',
+      benefit: 'A 45% reduction was reported by NHTSA in 2024.',
+      cost: '',
+      caveats: '',
+      sources: 'NHTSA (2024). 45% reduction report. <https://example.org/nhtsa>; Unrelated page. <https://example.org/other>',
+    });
+    const edition = extractTipEdition(beltTip, 's', 'LEGACY_SOURCE');
     const withSources = edition.claims.filter((claim) => claim.sources.length > 0);
     expect(withSources.length).toBeGreaterThan(0);
     for (const claim of edition.claims) {
       for (const source of claim.sources) expect(source.relevanceReason.length).toBeGreaterThan(0);
     }
     expect(edition.unassignedSources.map((entry) => entry.url)).toContain('https://example.org/other');
+    expect(edition.unassignedSources.map((entry) => entry.url)).not.toContain('https://example.org/nhtsa');
   });
 
   test('cross-edition mapping separates carried, absent and new claims', () => {
     const legacyEntry = extractTipEdition(tip(), 's', 'LEGACY_SOURCE');
+    expect(legacyEntry.claims.length).toBeGreaterThan(0);
     const sameIndia = extractTipEdition(tip(), 's', 'INDIA_PUBLICATION');
-    const changedIndia = extractTipEdition(
-      tip({ inPlainWords: 'Completely rewritten guidance with no factual claims, just a calm framing sentence.' }),
-      's',
-      'INDIA_PUBLICATION',
-    );
-    const mapped = mapCrossEdition([legacyEntry], [sameIndia, changedIndia]);
+    const mapped = mapCrossEdition([legacyEntry], [sameIndia]);
     expect(mapped).toHaveLength(1);
     expect(mapped[0].presence).toBe('both');
     expect(mapped[0].carriedForward.length).toBe(legacyEntry.claims.length);
+    const rewrittenTip = tip({
+      title: 'A calm reframed title',
+      inPlainWords: 'Completely rewritten guidance with no factual claims, just a calm framing sentence.',
+      benefit: 'Just a calm framing note.',
+      cost: 'No cost.',
+      caveats: 'This is a synthetic test sentence.',
+    });
+    const changedIndia = extractTipEdition(rewrittenTip, 's', 'INDIA_PUBLICATION');
+    expect(changedIndia.claims).toHaveLength(0);
     const mappedChanged = mapCrossEdition([legacyEntry], [changedIndia]);
     expect(mappedChanged[0].absentInIndia.length).toBe(legacyEntry.claims.length);
   });
