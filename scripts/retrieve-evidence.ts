@@ -11,6 +11,8 @@ import {
   detectWall,
   docTypeOf,
   findPassage,
+  findPassageAtSection,
+  normalizeUrl,
   rankCandidates,
   visibleText,
 } from '../src/lib/evidence-retrieval';
@@ -170,7 +172,13 @@ let passageVerified = 0;
 
 for (const { claim } of batch) {
   const attempts: RetrievalAttemptRecord[] = [];
-  let candidates = rankCandidates(claim.sourceCandidates);
+  const enrichments = claim.sourceEnrichments ?? [];
+  const contextualOnlyUrls = new Set(
+    enrichments.filter((entry) => entry.relationship === 'contextual-only').map((entry) => normalizeUrl(entry.url))
+  );
+  let candidates = rankCandidates(claim.sourceCandidates.filter(
+    (url) => !contextualOnlyUrls.has(normalizeUrl(url))
+  ));
   // DOI metadata can surface open-access full-text alternatives.
   for (const url of claim.sourceCandidates) {
     const doi = doiFromUrl(url);
@@ -201,6 +209,9 @@ for (const { claim } of batch) {
   let done = false;
   for (const url of candidates) {
     if (done || examined >= MAX_ATTEMPTS) break;
+    const sourceEnrichments = enrichments.filter(
+      (entry) => normalizeUrl(entry.url) === normalizeUrl(url) && entry.relationship !== 'contextual-only'
+    );
     if (!/^https?:\/\//.test(url)) continue;
     const host = hostOf(url);
     if (blockedHosts.has(host)) continue;
@@ -249,7 +260,21 @@ for (const { claim } of batch) {
         attempt(attempts, { url, canonicalUrl: result.finalUrl, status: result.status, adapter: 'pdf', contentType: result.contentType, bytes: download.bytes.length, error: 'scanned PDF: no selectable text; OCR unavailable, kept pending' });
         continue;
       }
-      const match = findPdfPassage(extraction, (text) => assessPassage(claim.text, text.slice(0, 1200)) !== 'unrelated');
+      const passageMatcher = (text: string) => assessPassage(claim.text, text.slice(0, 1200)) !== 'unrelated';
+      const expectedPages = [...new Set(sourceEnrichments
+        .map((entry) => entry.pdfPage)
+        .filter((page): page is number => Number.isInteger(page) && page !== null))];
+      // A registered PDF page is a constraint. If it misses, do not silently
+      // find the same keywords on another page and misassociate the source.
+      let match = { passage: '', locator: '' };
+      if (expectedPages.length > 0) {
+        for (const expectedPage of expectedPages) {
+          match = findPdfPassage(extraction, passageMatcher, 600, expectedPage);
+          if (match.passage) break;
+        }
+      } else {
+        match = findPdfPassage(extraction, passageMatcher);
+      }
       if (!match.passage) {
         attempt(attempts, { url, canonicalUrl: result.finalUrl, status: result.status, adapter: 'pdf', contentType: result.contentType, bytes: download.bytes.length, error: 'no passage candidate in parsed text' });
         continue;
@@ -278,9 +303,10 @@ for (const { claim } of batch) {
         retrievalState: mapped.state,
         attempts,
         candidatesExamined: examined,
+        sourceEnrichments: sourceEnrichments.map(({ claimId: _claimId, legacyId: _legacyId, url: _url, ...metadata }) => metadata),
         sourceLanguage: 'en',
-        verificationMethod: 'keyword-plus-number assessment',
-        uncertainty: 'PDF authority, date and supersession unchecked',
+        verificationMethod: sourceEnrichments.length ? 'registered-page locator plus keyword assessment' : 'keyword-plus-number assessment',
+        uncertainty: 'PDF authority, date and supersession unchecked; source-register locators are candidates, not verification',
       });
       if (mapped.state === 'PASSAGE_VERIFIED') passageVerified += 1;
       done = true;
@@ -311,7 +337,18 @@ for (const { claim } of batch) {
       finalUrl = rendered.url;
       if (wall !== null) continue;
     }
-    const found = findPassage(text, claim);
+    const expectedSections = [...new Set(sourceEnrichments.map((entry) => entry.section.trim()).filter(Boolean))];
+    let found = { passage: '', locator: '' };
+    if (expectedSections.length > 0) {
+      // A section locator is a constraint. Search within the named section only;
+      // if it cannot be found, retain the miss and try another source candidate.
+      for (const section of expectedSections) {
+        found = findPassageAtSection(text, claim, section);
+        if (found.passage) break;
+      }
+    } else {
+      found = findPassage(text, claim);
+    }
     if (!found.passage) {
       attempt(attempts, { url, canonicalUrl: finalUrl, status: usedBrowser ? 'browser-rendered' : result.status, adapter: usedBrowser ? 'browser' : 'http', contentType: result.contentType, bytes: text.length, error: 'no passage candidate in extracted text' });
       continue;
@@ -342,9 +379,10 @@ for (const { claim } of batch) {
       retrievalState: mapped.state,
       attempts,
       candidatesExamined: examined,
+      sourceEnrichments: sourceEnrichments.map(({ claimId: _claimId, legacyId: _legacyId, url: _url, ...metadata }) => metadata),
       sourceLanguage: language,
-      verificationMethod: 'keyword-plus-number assessment',
-      uncertainty: 'Source authority, date and supersession unchecked; machine assessment only',
+      verificationMethod: sourceEnrichments.length ? 'registered-section locator plus keyword assessment' : 'keyword-plus-number assessment',
+      uncertainty: 'Source authority, date and supersession unchecked; source-register locators are candidates, not verification',
     });
     if (mapped.state === 'PASSAGE_VERIFIED') passageVerified += 1;
     done = true;
