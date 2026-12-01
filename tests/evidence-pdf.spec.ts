@@ -54,6 +54,19 @@ test.describe('PDF retrieval and extraction (in-memory fixtures)', () => {
     expect(match.locator).toBe('p.1 of parsed PDF text');
   });
 
+  test('a registered PDF page is a hard locator and does not fall back to another matching page', async () => {
+    const bytes = buildPdf([
+      'Other pages mention accounts and passwords but do not contain this guidance.',
+      'CERT-In best practices for individual users: use strong and unique passwords for all online accounts.',
+      'A later page repeats passwords and account safety in another context.'
+    ]);
+    const extraction = await extractPdfText(bytes);
+    const matches = (text: string) => /unique passwords for all online accounts/i.test(text);
+    expect(findPdfPassage(extraction, matches, 600, 2).passage).toContain('unique passwords');
+    expect(findPdfPassage(extraction, matches, 600, 1)).toEqual({ passage: '', locator: '' });
+    expect(findPdfPassage(extraction, matches, 600, 3)).toEqual({ passage: '', locator: '' });
+  });
+
   test('a scanned PDF is detected and never faked as text', async () => {
     const bytes = buildPdf(['']);
     const extraction = await extractPdfText(bytes);

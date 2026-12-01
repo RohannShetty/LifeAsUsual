@@ -70,6 +70,15 @@ export interface RetrievalAttemptRecord {
  * attempt is logged in `attempts`; attempts alone are operational data and
  * never satisfy the passage requirement.
  */
+export interface EvidenceSourceRegisterLocator {
+  section: string;
+  pdfPage: number | null;
+  notificationId: string;
+  jurisdiction: string;
+  relationship: 'unassessed' | 'direct-support-candidate' | 'contextual-only' | 'contradiction-candidate' | 'qualification-candidate';
+  notes?: string;
+}
+
 export interface EvidenceArtifact {
   claimId: string;
   sourceId: string;
@@ -103,6 +112,8 @@ export interface EvidenceArtifact {
   attempts?: RetrievalAttemptRecord[];
   /** Number of distinct source candidates examined for the claim. */
   candidatesExamined?: number;
+  /** Source-register provenance used to target this retrieval; not an evidence verdict. */
+  sourceEnrichments?: EvidenceSourceRegisterLocator[];
   /** BCP-47-ish detected language of the retrieved content. */
   sourceLanguage?: string;
   /** Translated passage, stored separately and never counted as independent corroboration. */
