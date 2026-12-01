@@ -57,6 +57,43 @@ export function findPassage(text: string, claim: ExtractedClaim): { passage: str
   };
 }
 
+/**
+ * Locate a claim passage only inside the source-register's expected HTML section.
+ * If an explicit section is supplied but cannot be found, fail closed instead of
+ * matching a coincidentally similar passage elsewhere on the page.
+ */
+export function findPassageAtSection(
+  text: string,
+  claim: ExtractedClaim,
+  sectionLocator: string
+): { passage: string; locator: string } {
+  const label = sectionLocator.split(';')[0].split('>').pop()?.trim() ?? '';
+  const sectionWords = keywords(label);
+  if (!label || sectionWords.length === 0) return { passage: '', locator: '' };
+  const lower = text.toLowerCase();
+  let bestIndex = -1;
+  let bestHits = 0;
+  const searchWindow = 500;
+  for (let start = 0; start < lower.length; start += 120) {
+    const windowText = lower.slice(start, start + searchWindow);
+    const hits = sectionWords.filter((word) => windowText.includes(word)).length;
+    if (hits > bestHits) {
+      bestHits = hits;
+      bestIndex = start;
+    }
+  }
+  const requiredHits = Math.max(1, Math.ceil(sectionWords.length * 0.6));
+  if (bestIndex < 0 || bestHits < requiredHits) return { passage: '', locator: '' };
+
+  const sectionText = text.slice(bestIndex, Math.min(text.length, bestIndex + 10000));
+  const matched = findPassage(sectionText, claim);
+  if (!matched.passage) return { passage: '', locator: '' };
+  return {
+    passage: matched.passage,
+    locator: 'registered section "' + label + '" / ' + matched.locator
+  };
+}
+
 /** Normalize a URL for duplicate detection: lowercase host, drop fragment and tracking params. */
 export function normalizeUrl(url: string): string {
   try {
