@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "locales": {
+    "en-IN": {
+      "code": "en-IN",
+      "htmlLang": "en-IN",
+      "ogLocale": "en_IN",
+      "nativeName": "English (India)",
+      "englishName": "English (India)",
+      "script": "Latin",
+      "coverageStatus": "pilot-active",
+      "strings": {
+        "navChapters": "Chapters",
+        "navGuides": "Guides",
+        "navIndia": "India Edition",
+        "navOffline": "Offline",
+        "navChecklists": "Checklists",
+        "emergencyBanner": "Emergency in India: call 112. Cyber fraud: call 1930.",
+        "draftNotice": "AI-reviewed draft for India, not professional sign-off.",
+        "offlineUnavailable": "Not available offline yet: it is not saved on this device.",
+        "checklistsEmpty": "No checklists are published yet. Action steps appear only after independent human review.",
+        "jurisdictionUnsupported": "No state/UT-specific procedures verified yet.",
+        "jurisdictionDraft": "Pilot draft in progress; not independently human-reviewed."
+      }
+    },
+    "hi-IN": {
+      "code": "hi-IN",
+      "htmlLang": "hi-IN",
+      "ogLocale": "hi_IN",
+      "nativeName": "हिन्दी (भारत)",
+      "englishName": "Hindi (India)",
+      "script": "Devanagari",
+      "coverageStatus": "pilot-foundation",
+      "strings": {
+        "navChapters": "अध्याय",
+        "navGuides": "मार्गदर्शिकाएँ",
+        "navIndia": "भारत संस्करण",
+        "navOffline": "ऑफ़लाइन",
+        "navChecklists": "जाँच-सूचियाँ",
+        "emergencyBanner": "भारत में आपातकाल: 112 पर कॉल करें। साइबर धोखाधड़ी: 1930 पर कॉल करें।",
+        "draftNotice": "यह भारत के लिए एआई-समीक्षित मसौदा है, विशेषज्ञ स्वीकृति नहीं।",
+        "offlineUnavailable": "अभी ऑफ़लाइन उपलब्ध नहीं है: यह इस डिवाइस पर सहेजा नहीं गया है।",
+        "checklistsEmpty": "अभी कोई जाँच-सूची प्रकाशित नहीं है। स्वतंत्र मानव समीक्षा के बाद ही चरण दिखेंगे।",
+        "jurisdictionUnsupported": "इस राज्य/केंद्र शासित प्रदेश की प्रक्रियाएँ अभी सत्यापित नहीं हैं।",
+        "jurisdictionDraft": "पायलट मसौदा तैयार किया जा रहा है; अभी स्वतंत्र मानव समीक्षा बाकी है।"
+      }
+    },
+    "mr-IN": {
+      "code": "mr-IN",
+      "htmlLang": "mr-IN",
+      "ogLocale": "mr_IN",
+      "nativeName": "मराठी (भारत)",
+      "englishName": "Marathi (India)",
+      "script": "Devanagari",
+      "coverageStatus": "pilot-foundation",
+      "strings": {
+        "navChapters": "प्रकरणे",
+        "navGuides": "मार्गदर्शक",
+        "navIndia": "भारत आवृत्ती",
+        "navOffline": "ऑफलाइन",
+        "navChecklists": "तपासणी याद्या",
+        "emergencyBanner": "भारतातील आणीबाणी: 112 वर कॉल करा. सायबर फसवणूक: 1930 वर कॉल करा.",
+        "draftNotice": "हा भारतासाठी एआय-पुनरावलोकित मसुदा आहे, तज्ज्ञ मान्यता नाही.",
+        "offlineUnavailable": "सध्या ऑफलाइन उपलब्ध नाही: हे या डिव्हाइसवर जतन केलेले नाही.",
+        "checklistsEmpty": "अद्याप कोणतीही तपासणी यादी प्रकाशित झालेली नाही. स्वतंत्र मानवी पुनरावलोकनानंतरच पायऱ्या दिसतील.",
+        "jurisdictionUnsupported": "या राज्य/केंद्रशासित प्रदेशातील प्रक्रिया अद्याप पडताळलेल्या नाहीत.",
+        "jurisdictionDraft": "पायलट मसुदा प्रगतीपथावर आहे; स्वतंत्र मानवी पुनरावलोकन बाकी आहे."
+      }
+    }
+  }
+}

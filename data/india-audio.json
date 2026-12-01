@@ -1,0 +1,5 @@
+{
+  "$comment": "Audio manifest bound to exact lesson revisions and SHA-256 transcript hashes. Empty until audio scripts and pronunciations complete independent human review.",
+  "schemaVersion": 1,
+  "tracks": []
+}

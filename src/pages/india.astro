@@ -7,9 +7,14 @@ import manifest from '../../data/en-in/manifest.json';
 import allChapters from '../../data/en/all-chapters.json';
 import { resolvePath } from '../utils/paths';
 import jurisdictionData from '../../data/india-jurisdictions.json';
+import localeData from '../../data/locales/ui-strings.json';
+import audioData from '../../data/india-audio.json';
 
 const jurisdictions = jurisdictionData.jurisdictions;
-const verifiedJurisdictions = jurisdictions.filter((row) => row.coverageStatus === 'verified').length;
+const reviewedJurisdictions = jurisdictions.filter((row) => row.coverageStatus === 'reviewed').length;
+const draftJurisdictions = jurisdictions.filter((row) => row.coverageStatus === 'draft').length;
+const localeEntries = Object.values(localeData.locales);
+const approvedAudioCount = audioData.tracks.length;
 
 const sourceByChapter = new Map(
   (allChapters as Array<{ chapter: number; slug: string; title: string }>).map((chapter) => [chapter.chapter, chapter])
@@ -62,6 +67,7 @@ const queuedRows = manifestRows
       <a href="#helplines">Helplines</a>
       <a href="#chapters">Chapters</a>
       <a href="#states">States and UTs</a>
+      <a href="#languages">Languages &amp; Audio</a>
       <a href="#sources">Sources</a>
     </nav>
 
@@ -128,16 +134,30 @@ const queuedRows = manifestRows
     <section class="india-section" id="states">
       <p class="section-kicker">Where you are</p>
       <h2 class="india-h2">State and UT coverage</h2>
-      <p class="india-body">National guidance on this site is written for India as a whole. No state- or UT-specific procedure has been verified yet, so this page does not claim your state's rules are the same. Start with the national route, then confirm the local office, form and fee with the state department or the district administration. {verifiedJurisdictions} of {jurisdictions.length} states and UTs have a verified local procedure.</p>
+      <p class="india-body">National guidance on this site is written for India as a whole. {reviewedJurisdictions} of {jurisdictions.length} states and UTs have an independently reviewed local procedure, and {draftJurisdictions} state ({jurisdictions.find((row) => row.coverageStatus === 'draft')?.name ?? 'none'}) is in pilot draft. Start with the national route, then confirm the local office, form and fee with the state department or district administration.</p>
       <ul class="state-list">
         {jurisdictions.map((row) => (
-          <li class="state-row">
+          <li class="state-row" data-jurisdiction={row.code} data-coverage={row.coverageStatus}>
             <span class="state-name">{row.name}</span>
-            <span class="state-status">{row.coverageStatus === 'verified' ? 'Verified' : row.coverageStatus === 'partial' ? 'Partly verified' : 'Not yet verified'}</span>
+            <span class="state-status">{row.coverageStatus === 'reviewed' ? 'Reviewed' : row.coverageStatus === 'draft' ? 'Pilot draft' : 'Not yet verified'}</span>
           </li>
         ))}
       </ul>
-      <p class="source-note">Registry checked {jurisdictionData.directorySource.checkedAt} against the <a href={jurisdictionData.directorySource.url} target="_blank" rel="noopener noreferrer">{jurisdictionData.directorySource.title}</a>. A registry entry is not a coverage claim.</p>
+      <p class="source-note">Registry checked {jurisdictionData.directorySource.checkedAt} against the <a href={jurisdictionData.directorySource.url} target="_blank" rel="noopener noreferrer">{jurisdictionData.directorySource.title}</a>. A registry or pilot draft entry is not verified local coverage.</p>
+    </section>
+
+    <section class="india-section" id="languages">
+      <p class="section-kicker">Languages &amp; Audio</p>
+      <h2 class="india-h2">Language pilots and audio readiness</h2>
+      <p class="india-body">English (India) is active for the current draft corpus. Hindi (<code>hi-IN</code>) and Marathi (<code>mr-IN</code>) have schema-validated UI foundations; full lesson translations and {approvedAudioCount} audio tracks will publish only after independent human review.</p>
+      <ul class="state-list">
+        {localeEntries.map((entry) => (
+          <li class="state-row" data-locale-pilot={entry.code} lang={entry.htmlLang}>
+            <span class="state-name">{entry.nativeName} · {entry.strings.emergencyBanner}</span>
+            <span class="state-status">{entry.coverageStatus === 'pilot-active' ? 'Active pilot' : 'Foundation'}</span>
+          </li>
+        ))}
+      </ul>
     </section>
 
     <section class="india-section" id="sources">
