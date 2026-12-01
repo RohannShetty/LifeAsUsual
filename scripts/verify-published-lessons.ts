@@ -1,11 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { publicationInventoryErrors, type IndiaPublicationRecord } from '../src/lib/publication-gate';
+import { publicationInventoryErrors, protectedRouteSourceErrors, type IndiaPublicationRecord } from '../src/lib/publication-gate';
 import { publicationRegistryErrors } from '../src/lib/publication-registry';
 import { inheritedPublicationErrors, type InheritedRouteDeclaration } from '../src/lib/inherited-publication';
 import { guidePublicationErrors, type GuideRouteDeclaration } from '../src/lib/guide-publication';
 
 const helpRoot = path.resolve('src/pages/help');
+const chaptersRoot = path.resolve('src/pages/chapters');
+const guidesRoot = path.resolve('src/pages/guides');
 const registryPath = path.resolve('data/india-publications.json');
 const inheritedPolicyPath = path.resolve('data/india-inherited-publication.json');
 const chaptersPath = path.resolve('data/en-in/all-chapters.json');
@@ -14,7 +16,7 @@ const guidesPath = path.resolve('data/en/guides.json');
 const guidePolicyPath = path.resolve('data/india-guide-publication.json');
 const guideTemplatePath = path.resolve('src/pages/guides/[slug].astro');
 const repoRoot = path.resolve('.');
-const PAGE_EXTENSIONS = new Set(['.astro', '.md', '.mdx', '.ts', '.js', '.tsx', '.jsx']);
+const PAGE_EXTENSIONS = new Set(['.astro', '.md', '.mdx', '.html', '.ts', '.js', '.tsx', '.jsx']);
 
 function collectHelpRoutes(directory: string, relative = ''): string[] {
   if (!fs.existsSync(directory)) return [];
@@ -43,6 +45,24 @@ function collectHelpRoutes(directory: string, relative = ''): string[] {
     routes.push('/help/' + routePart);
   }
   return routes;
+}
+
+function collectPageFiles(directory: string, relative = ''): string[] {
+  if (!fs.existsSync(directory)) return [];
+  const files: string[] = [];
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    if (entry.name.startsWith('_')) continue; // Astro private module/directory, never a route
+    const childRelative = path.join(relative, entry.name);
+    const fullPath = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...collectPageFiles(fullPath, childRelative));
+      continue;
+    }
+    if (!entry.isFile()) continue;
+    if (!PAGE_EXTENSIONS.has(path.extname(entry.name))) continue;
+    files.push(childRelative.replaceAll(path.sep, '/'));
+  }
+  return files;
 }
 
 function readReport(relativePath: string): string | null {
@@ -95,6 +115,8 @@ try {
   const errors = [
     ...publicationRegistryErrors(parsed, { readReport }),
     ...publicationInventoryErrors(routes, records),
+    ...protectedRouteSourceErrors('chapter', collectPageFiles(chaptersRoot), ['index.astro', '[n]-[slug].astro']),
+    ...protectedRouteSourceErrors('guide', collectPageFiles(guidesRoot), ['index.astro', '[slug].astro']),
     ...inheritedPublicationErrors({
       declarations: readInheritedDeclarations(),
       discoveredRoutes: readChapterRoutes(),
@@ -113,7 +135,7 @@ try {
     for (const error of errors) console.error(' - ' + error);
     process.exitCode = 1;
   } else {
-    console.log('India-first publication gate passed for ' + routes.length + ' help route(s), ' + readChapterRoutes().length + ' inherited chapter route(s) and ' + readGuideRoutes().length + ' guide route(s).');
+    console.log('India-first publication gate passed for ' + routes.length + ' help route(s), ' + readChapterRoutes().length + ' inherited chapter route(s), ' + readGuideRoutes().length + ' guide route(s), and protected chapter/guide route sources.');
   }
 } catch (error) {
   console.error('India-first publication gate failed closed:', error);

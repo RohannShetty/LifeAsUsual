@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import { publicationRegistryErrors } from '../src/lib/publication-registry';
-import { publicationInventoryErrors } from '../src/lib/publication-gate';
+import { publicationInventoryErrors, protectedRouteSourceErrors } from '../src/lib/publication-gate';
 import { assessLesson } from '../src/lib/content-trust';
 
 const repoRoot = path.resolve(process.cwd());
@@ -80,5 +80,41 @@ test.describe('publication registry runtime validation', () => {
     for (const source of lesson.evidence) source.jurisdiction = 'US';
     const errors = assessLesson(lesson).errors.join('\n');
     expect(errors).toMatch(/No precise supporting evidence for claim fg-helpline/);
+  });
+});
+
+
+test.describe('protected chapter and guide route source inventory', () => {
+  test('the current index and data-driven templates are accepted', () => {
+    expect(protectedRouteSourceErrors(
+      'chapter',
+      ['index.astro', '[n]-[slug].astro'],
+      ['index.astro', '[n]-[slug].astro']
+    )).toEqual([]);
+    expect(protectedRouteSourceErrors(
+      'guide',
+      ['index.astro', '[slug].astro'],
+      ['index.astro', '[slug].astro']
+    )).toEqual([]);
+  });
+
+  test('an unregistered static alias or alternate route file fails closed', () => {
+    const errors = protectedRouteSourceErrors(
+      'guide',
+      ['index.astro', '[slug].astro', 'direct-alias.astro', 'nested/alternate.mdx', 'legacy.html'],
+      ['index.astro', '[slug].astro']
+    );
+    expect(errors.some((error) => error.includes('direct-alias.astro'))).toBe(true);
+    expect(errors.some((error) => error.includes('nested/alternate.mdx'))).toBe(true);
+    expect(errors.some((error) => error.includes('legacy.html'))).toBe(true);
+  });
+
+  test('removing an expected dynamic route template fails closed', () => {
+    const errors = protectedRouteSourceErrors(
+      'chapter',
+      ['index.astro'],
+      ['index.astro', '[n]-[slug].astro']
+    );
+    expect(errors.some((error) => error.includes('Required chapter route template is missing'))).toBe(true);
   });
 });
