@@ -58,8 +58,14 @@ test.describe('Phase 2E India-first product foundations', () => {
     await expect(mh).toContainText('Pilot draft');
     await expect(mh).not.toContainText('Verified');
 
+    await expect(page.locator('[data-locale-pilot="en-IN"]')).toContainText('112');
     await expect(page.locator('[data-locale-pilot="hi-IN"]')).toContainText('112');
     await expect(page.locator('[data-locale-pilot="mr-IN"]')).toContainText('1930');
+
+    await expect(page.locator('[data-locale-pilot="en-IN"] [data-locale-review]')).toHaveText('Active pilot');
+    await expect(page.locator('[data-locale-pilot="hi-IN"] [data-locale-review]')).toHaveText('Unreviewed draft');
+    await expect(page.locator('[data-locale-pilot="mr-IN"] [data-locale-review]')).toHaveText('Unreviewed draft');
+    await expect(page.locator('[data-locale-pilot="hi-IN"] [data-locale-review]')).not.toHaveText('Foundation');
 
     const axe = await new AxeBuilder({ page }).analyze();
     expect(axe.violations).toEqual([]);

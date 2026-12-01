@@ -8,12 +8,13 @@ import allChapters from '../../data/en/all-chapters.json';
 import { resolvePath } from '../utils/paths';
 import jurisdictionData from '../../data/india-jurisdictions.json';
 import localeData from '../../data/locales/ui-strings.json';
+import { localeReviewLabel, type UiStringsRegistry } from '../lib/locales';
 import audioData from '../../data/india-audio.json';
 
 const jurisdictions = jurisdictionData.jurisdictions;
 const reviewedJurisdictions = jurisdictions.filter((row) => row.coverageStatus === 'reviewed').length;
 const draftJurisdictions = jurisdictions.filter((row) => row.coverageStatus === 'draft').length;
-const localeEntries = Object.values(localeData.locales);
+const localeEntries = Object.values((localeData as unknown as UiStringsRegistry).locales);
 const approvedAudioCount = audioData.tracks.length;
 
 const sourceByChapter = new Map(
@@ -149,12 +150,12 @@ const queuedRows = manifestRows
     <section class="india-section" id="languages">
       <p class="section-kicker">Languages &amp; Audio</p>
       <h2 class="india-h2">Language pilots and audio readiness</h2>
-      <p class="india-body">English (India) is active for the current draft corpus. Hindi (<code>hi-IN</code>) and Marathi (<code>mr-IN</code>) have schema-validated UI foundations; full lesson translations and {approvedAudioCount} audio tracks will publish only after independent human review.</p>
+      <p class="india-body">English (India) is active for the current draft corpus. Hindi (<code>hi-IN</code>) and Marathi (<code>mr-IN</code>) have machine-drafted UI strings with no independent review yet; full lesson translations and {approvedAudioCount} audio tracks will publish only after independent human review.</p>
       <ul class="state-list">
         {localeEntries.map((entry) => (
           <li class="state-row" data-locale-pilot={entry.code} lang={entry.htmlLang}>
             <span class="state-name">{entry.nativeName} · {entry.strings.emergencyBanner}</span>
-            <span class="state-status">{entry.coverageStatus === 'pilot-active' ? 'Active pilot' : 'Foundation'}</span>
+            <span class="state-status" data-locale-review={entry.review.status}>{localeReviewLabel(entry.review.status)}</span>
           </li>
         ))}
       </ul>
