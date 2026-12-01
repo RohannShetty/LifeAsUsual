@@ -26,9 +26,19 @@ export function visibleText(html: string): string {
   return html
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi, (_match, level: string, body: string) =>
+      '\n\u001eH' + level + '\u001f' + body.replace(/<[^>]+>/g, ' ') + '\u001f\n')
+    .replace(/<\/(?:p|li|section|article|main|header|footer|tr|dt|dd)\s*>/gi, '\n')
+    .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .split(/\r?\n/)
+    .map((line) => line.replace(/[ \t]+/g, ' ').trim())
+    .filter(Boolean)
+    .join('\n');
 }
 
 /** Best matching window for the claim keywords, or empty when nothing matches. */
@@ -67,30 +77,58 @@ export function findPassageAtSection(
   claim: ExtractedClaim,
   sectionLocator: string
 ): { passage: string; locator: string } {
-  const label = sectionLocator.split(';')[0].split('>').pop()?.trim() ?? '';
-  const sectionWords = keywords(label);
-  if (!label || sectionWords.length === 0) return { passage: '', locator: '' };
-  const lower = text.toLowerCase();
-  let bestIndex = -1;
-  let bestHits = 0;
-  const searchWindow = 500;
-  for (let start = 0; start < lower.length; start += 120) {
-    const windowText = lower.slice(start, start + searchWindow);
-    const hits = sectionWords.filter((word) => windowText.includes(word)).length;
-    if (hits > bestHits) {
-      bestHits = hits;
-      bestIndex = start;
-    }
-  }
-  const requiredHits = Math.max(1, Math.ceil(sectionWords.length * 0.6));
-  if (bestIndex < 0 || bestHits < requiredHits) return { passage: '', locator: '' };
+  const locatorPath = sectionLocator
+    .split(';')[0]
+    .split('>')
+    .map((part) => part.replace(/\([^)]*\)/g, '').replace(/^\s*(?:section\s+)?[IVXLCDM]+[.)]?\s*/i, '').trim())
+    .filter((part) => keywords(part).length > 0);
+  if (locatorPath.length === 0) return { passage: '', locator: '' };
 
-  const sectionText = text.slice(bestIndex, Math.min(text.length, bestIndex + 10000));
+  // HTML extraction preserves heading levels in private sentinels. Requiring
+  // those headings prevents a matching paragraph elsewhere on the page from
+  // satisfying a source-register section locator.
+  const headings = [...text.matchAll(/\u001eH([1-6])\u001f([\s\S]*?)\u001f/g)].map((match) => ({
+    level: Number(match[1]),
+    title: match[2].replace(/\s+/g, ' ').trim(),
+    start: match.index ?? 0,
+    end: (match.index ?? 0) + match[0].length
+  }));
+  if (headings.length === 0) return { passage: '', locator: '' };
+
+  let cursor = 0;
+  let selected: typeof headings[number] | undefined;
+  for (const segment of locatorPath) {
+    const words = keywords(segment);
+    const requiredHits = Math.max(1, Math.ceil(words.length * 0.7));
+    let best: typeof headings[number] | undefined;
+    let bestHits = 0;
+    for (const heading of headings.filter((item) => item.start >= cursor)) {
+      const headingText = heading.title.toLowerCase();
+      const hits = words.filter((word) => headingText.includes(word)).length;
+      if (hits > bestHits) {
+        best = heading;
+        bestHits = hits;
+      }
+    }
+    if (!best || bestHits < requiredHits) return { passage: '', locator: '' };
+    selected = best;
+    cursor = best.end;
+  }
+
+  if (!selected) return { passage: '', locator: '' };
+  const nextSection = headings.find((heading) =>
+    heading.start > selected!.start && heading.level <= selected!.level
+  );
+  const end = nextSection?.start ?? Math.min(text.length, selected.end + 6000);
+  const sectionText = text
+    .slice(selected.end, end)
+    .replace(/\u001eH[1-6]\u001f/g, '')
+    .trim();
   const matched = findPassage(sectionText, claim);
   if (!matched.passage) return { passage: '', locator: '' };
   return {
     passage: matched.passage,
-    locator: 'registered section "' + label + '" / ' + matched.locator
+    locator: 'registered section "' + locatorPath.join(' > ') + '" / ' + matched.locator
   };
 }
 
