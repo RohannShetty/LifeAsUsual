@@ -9,6 +9,22 @@ current master, what merged, exact-head evidence, unmerged work, and the next
 safe action. It is not a release declaration.
 
 
+## Integration run — 1 December 2026 (offline trust, locale UI, source provenance)
+
+- **Starting master:** `193b734`; **current master:** `f38ae60dab0785dd5cea659c55dce28d7164ee4a`.
+- **Merged PRs since the Phase 2E snapshot:**
+  - #112 `07ee0d3`: high/critical help-route offline packs now require independent qualified-human review for the exact revision and all high/critical claims.
+  - #113 `f2b89eb`: Chapter 14 source candidates/locators for account-security claims; no source verification or confidence upgrade.
+  - #114 `621e5b9`: guide offline eligibility now derives from one matching canonical publication record and a passing trust assessment; high/critical guide claims need qualified current-revision review.
+  - #115 `193b734`: persisted en-IN/hi-IN/mr-IN navigation/settings UI pilot and locale metadata; not full content translation.
+  - #116 `f38ae60`: full source enrichment metadata is retained on extracted claims; contextual-only sources remain provenance but are excluded from supporting retrieval candidates.
+- **Production:** Pages deployment [46672843942](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46672843942) succeeded on `f38ae60`; post-merge India verification [46672843051](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46672843051) was in the Playwright step at this checkpoint.
+- **Open PR #117:** source page/section locator and relationship enrichment, head `d51bfd2`, based on `f38ae60`; India verification [46673314613](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46673314613) was queued/in progress. Candidate evidence only; all seven account-security claims remain held.
+- **Open PR #118:** device acceptance checklist update, head `aac1be1`, based on `f38ae60`; India verification [46672976918](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46672976918) was in progress. A successful offline-download acceptance now requires a genuinely eligible low/medium-risk pack; the fraud guide remains unsuitable for that test while specialist-held.
+- **PR #74:** draft head `c7e18ca`, current-base rebase complete; editorial inventory passed [46673149445](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46673149445), India verification [46673149624](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46673149624) in progress. Qualified financial/legal review remains external.
+- **PR #75:** draft head `a213bf3`, old base `53f616b`; leave content untouched until the medical editorial conflict can be resolved safely and qualified medical review is arranged.
+- **Release status:** no P0–P9 gate closed. Outstanding owner/external dependencies remain qualified finance/legal and medical reviews, actual Android testing, brand/domain selection, payment authorization, full reviewed translations and remaining source retrieval/challenge batches.
+
 ## Phase 2E completed — 1 December 2026 (offline pack integrity, evidence enrichment/batch 04, India product)
 
 - **Starting master:** `e5b1e3e` -> merged #106 (`ec68f34`), then landed #107 (`c446090`), #108 (`4723c35`), #109 (`33c0fa6`), and #110 (`bb16f80`).
