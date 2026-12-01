@@ -7,7 +7,8 @@
 ## Device matrix (minimum)
 
 - [ ] Low-cost Android (2–3 GB RAM, Chrome, 360×800): cold start, install prompt, offline cold-start.
-- [ ] Mid-range Android (390×844): install → select language/state → download verified pack → disconnect → open guide → checklist → resume progress → reconnect without data loss.
+- [ ] Mid-range Android (390×844): install → select language/state → verify unavailable/ineligible pack messaging → disconnect → open only previously saved eligible content → checklist → resume progress → reconnect without data loss.
+- [ ] When a low/medium-risk pack becomes publication-eligible, repeat the successful download → offline-open → reconnect journey with that exact pack revision; do not use a high-risk self-reviewed guide as the test pack.
 - [ ] Small tablet or large phone (768×1024 portrait): navigation, reading column, checklist usability.
 
 ## Network conditions (each core journey)
@@ -32,11 +33,14 @@
 
 ## Offline packs (selective download; automated UI specs green, device pending)
 
-- [ ] `/offline/` lists `cyber-fraud-help` as downloadable (`owner-self-review` disclosure + exact size) and blocks `travel-preparation` (`ai-reviewed-draft`) and `checklists-shell` (`unverified`) from download.
+- [ ] `/offline/` blocks `cyber-fraud-help` while its high-risk claims have only owner self-review and lack independent qualified financial/legal review; the reason must be visible and no download control may be present.
+- [ ] `travel-preparation` (`ai-reviewed-draft`) and `checklists-shell` (`unverified`) remain unavailable; the page must not imply that a descriptive manifest label overrides canonical publication trust.
+- [ ] No high/critical pack is downloadable until a qualified independent review covers the exact current revision and every high/critical claim.
 - [ ] Checklists pack shows the stale-content warning (check date older than 90 days).
-- [ ] Download `cyber-fraud-help` on Wi-Fi → airplane mode → `/help/report-financial-cyber-fraud/` opens with CSS, JS, and fonts loaded; unfetched pages show the honest not-available state.
-- [ ] Partial/quota failure shows the honest failure copy and preserves any previously saved revision.
-- [ ] Reconnect → pack is NOT silently refreshed; remove offline copy deletes the cache cleanly.
+- [ ] If a previously saved pack becomes ineligible or withdrawn, opening `/offline/` revokes/removes its cache and shows the unavailable state.
+- [ ] Partial/quota failure shows honest failure copy and preserves any previously saved valid revision.
+- [ ] Reconnect → packs are NOT silently refreshed; explicit remove deletes the relevant versioned cache cleanly.
+- [ ] **Successful download acceptance is pending:** only test this after a low/medium-risk pack has genuine publication eligibility and the generated asset manifest contains the complete HTML/CSS/JS/font/image dependency set. Do not substitute the fraud guide or an unverified checklist.
 
 ## Localization & state pilot (automated checks green, device pending)
 
