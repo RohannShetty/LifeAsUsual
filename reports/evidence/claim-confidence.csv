@@ -1,0 +1,8 @@
+lesson_id,revision,route,claim_id,risk,total,band,recommendation,holds,factors_20_25_15_15_10_10_5
+india-fraud-report-v1,2026-11-17,/help/report-financial-cyber-fraud/,fg-helpline,high,88,good,hold,adversarial-review-pending;specialist-review-required,18|23|15|15|8|4|5
+india-fraud-report-v1,2026-11-17,/help/report-financial-cyber-fraud/,fg-portal,medium,80,good,hold,adversarial-review-pending,18|18|15|15|5|4|5
+india-fraud-report-v1,2026-11-17,/help/report-financial-cyber-fraud/,fg-scope,high,81,good,hold,adversarial-review-pending;specialist-review-required,19|18|15|15|5|4|5
+india-fraud-report-v1,2026-11-17,/help/report-financial-cyber-fraud/,fg-zero-liability,high,81,good,hold,adversarial-review-pending;specialist-review-required,19|18|15|15|5|4|5
+india-fraud-report-v1,2026-11-17,/help/report-financial-cyber-fraud/,fg-caps,high,81,good,hold,adversarial-review-pending;specialist-review-required,19|18|15|15|5|4|5
+india-fraud-report-v1,2026-11-17,/help/report-financial-cyber-fraud/,fg-timelines,high,81,good,hold,adversarial-review-pending;specialist-review-required,19|18|15|15|5|4|5
+india-fraud-report-v1,2026-11-17,/help/report-financial-cyber-fraud/,fg-2027,high,89,good,hold,adversarial-review-pending;specialist-review-required,19|23|15|15|8|4|5

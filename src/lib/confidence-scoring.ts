@@ -1,0 +1,235 @@
+import type { ClaimRisk } from './content-trust';
+
+/**
+ * Autonomous evidence confidence model (weighted, reproducible).
+ *
+ * Weights (approved plan §5): authority 20, direct support 25, currentness 15,
+ * jurisdiction/audience fit 15, corroboration 10, contradiction handling 10,
+ * traceability 5. Total 100.
+ *
+ * A score is an evidence-quality estimate, never professional approval.
+ * Hard holds (§5 overrides) keep high-risk guidance unpublished until the
+ * required qualified review exists, regardless of the numeric total.
+ */
+
+export const CONFIDENCE_WEIGHTS = {
+  sourceAuthority: 20,
+  directSupport: 25,
+  currentness: 15,
+  jurisdictionFit: 15,
+  corroboration: 10,
+  contradictionHandling: 10,
+  traceability: 5,
+} as const;
+
+export type ConfidenceBand = 'high' | 'good' | 'moderate' | 'low';
+export type ConfidenceRecommendation =
+  | 'publishable'
+  | 'publishable-with-release-policy'
+  | 'rewrite-or-hold'
+  | 'hold';
+
+export interface ClaimConfidenceInput {
+  claimId: string;
+  risk: ClaimRisk;
+  sourceAuthority: number;
+  directSupport: number;
+  currentness: number;
+  jurisdictionFit: number;
+  corroboration: number;
+  contradictionHandling: number;
+  traceability: number;
+  /** A retrieved passage/section/page directly supporting the wording. */
+  hasRetrievedPassage: boolean;
+  hasUnresolvedContradiction: boolean;
+  /** Passing qualified-human verification covering this claim revision. */
+  hasQualifiedReview: boolean;
+  /** Adversarial pass attempted to disprove the claim (not a copy of evidence pass). */
+  adversarialReviewed: boolean;
+  notes?: string;
+}
+
+export interface ClaimConfidence {
+  claimId: string;
+  risk: ClaimRisk;
+  total: number;
+  band: ConfidenceBand;
+  holds: string[];
+  recommendation: ConfidenceRecommendation;
+  factors: Record<keyof typeof CONFIDENCE_WEIGHTS, number>;
+}
+
+function checkRange(name: string, value: number, max: number): void {
+  if (!Number.isFinite(value) || value < 0 || value > max) {
+    throw new RangeError(name + ' must be within 0..' + max);
+  }
+}
+
+export function bandFor(total: number): ConfidenceBand {
+  if (total >= 90) return 'high';
+  if (total >= 80) return 'good';
+  if (total >= 65) return 'moderate';
+  return 'low';
+}
+
+export function scoreClaim(input: ClaimConfidenceInput): ClaimConfidence {
+  checkRange('sourceAuthority', input.sourceAuthority, CONFIDENCE_WEIGHTS.sourceAuthority);
+  checkRange('directSupport', input.directSupport, CONFIDENCE_WEIGHTS.directSupport);
+  checkRange('currentness', input.currentness, CONFIDENCE_WEIGHTS.currentness);
+  checkRange('jurisdictionFit', input.jurisdictionFit, CONFIDENCE_WEIGHTS.jurisdictionFit);
+  checkRange('corroboration', input.corroboration, CONFIDENCE_WEIGHTS.corroboration);
+  checkRange(
+    'contradictionHandling',
+    input.contradictionHandling,
+    CONFIDENCE_WEIGHTS.contradictionHandling,
+  );
+  checkRange('traceability', input.traceability, CONFIDENCE_WEIGHTS.traceability);
+
+  const total =
+    input.sourceAuthority +
+    input.directSupport +
+    input.currentness +
+    input.jurisdictionFit +
+    input.corroboration +
+    input.contradictionHandling +
+    input.traceability;
+
+  const holds: string[] = [];
+  if (!input.hasRetrievedPassage) holds.push('no-retrieved-passage');
+  if (input.hasUnresolvedContradiction) holds.push('unresolved-contradiction');
+  if (!input.adversarialReviewed) holds.push('adversarial-review-pending');
+  if (
+    (input.risk === 'high' || input.risk === 'critical') &&
+    !input.hasQualifiedReview
+  ) {
+    holds.push('specialist-review-required');
+  }
+
+  const band = bandFor(total);
+
+  // shortcut: record the limit and when to revisit it.
+  // shortcut: numeric bands alone never authorize high-risk publication; the
+  // holds above enforce the specialist gate even when the total is high.
+  let recommendation: ConfidenceRecommendation;
+  if (holds.length > 0 || band === 'low') {
+    recommendation = band === 'moderate' && holds.length === 1 && holds[0] === 'adversarial-review-pending'
+      ? 'rewrite-or-hold'
+      : 'hold';
+    if (band === 'moderate' && holds.length === 0) recommendation = 'rewrite-or-hold';
+  } else if (band === 'high' && input.risk === 'low') {
+    recommendation = 'publishable';
+  } else if (band === 'high') {
+    recommendation = 'publishable-with-release-policy';
+  } else if (band === 'good') {
+    recommendation = input.risk === 'low' || input.risk === 'medium'
+      ? 'publishable-with-release-policy'
+      : 'rewrite-or-hold';
+  } else {
+    recommendation = 'rewrite-or-hold';
+  }
+
+  return {
+    claimId: input.claimId,
+    risk: input.risk,
+    total,
+    band,
+    holds,
+    recommendation,
+    factors: {
+      sourceAuthority: input.sourceAuthority,
+      directSupport: input.directSupport,
+      currentness: input.currentness,
+      jurisdictionFit: input.jurisdictionFit,
+      corroboration: input.corroboration,
+      contradictionHandling: input.contradictionHandling,
+      traceability: input.traceability,
+    },
+  };
+}
+
+export interface ChapterConfidenceInput {
+  chapterId: string;
+  title: string;
+  claims: ClaimConfidence[];
+  staleSourceCount: number;
+  unsupportedCount: number;
+}
+
+export interface ChapterConfidence {
+  chapterId: string;
+  title: string;
+  claimCount: number;
+  mean: number;
+  lowestCritical: number | null;
+  pctSupported: number;
+  staleSourceCount: number;
+  unsupportedCount: number;
+  unresolvedContradictions: number;
+  specialistHolds: number;
+  state: 'green' | 'amber' | 'red' | 'hold';
+  summary: string;
+}
+
+export function assessChapter(input: ChapterConfidenceInput): ChapterConfidence {
+  const claimCount = input.claims.length;
+  const mean = claimCount === 0
+    ? 0
+    : Math.round(
+      (input.claims.reduce((sum, claim) => sum + claim.total, 0) / claimCount) * 10,
+    ) / 10;
+  const critical = input.claims.filter(
+    (claim) => claim.risk === 'critical' || claim.risk === 'high',
+  );
+  const lowestCritical = critical.length === 0
+    ? null
+    : Math.min(...critical.map((claim) => claim.total));
+  const supported = input.claims.filter((claim) =>
+    claim.holds.includes('no-retrieved-passage') === false,
+  ).length;
+  const pctSupported = claimCount === 0 ? 0 : Math.round((supported / claimCount) * 100);
+  const unresolvedContradictions = input.claims.filter((claim) =>
+    claim.holds.includes('unresolved-contradiction'),
+  ).length;
+  const specialistHolds = input.claims.filter((claim) =>
+    claim.holds.includes('specialist-review-required'),
+  ).length;
+  const anyHold = input.claims.some((claim) => claim.holds.length > 0);
+
+  // A simple average must never hide a dangerous unsupported claim.
+  let state: ChapterConfidence['state'];
+  if (
+    specialistHolds > 0 ||
+    unresolvedContradictions > 0 ||
+    input.unsupportedCount > 0 ||
+    (lowestCritical !== null && lowestCritical < 65)
+  ) {
+    state = 'hold';
+  } else if (anyHold || mean < 80 || input.staleSourceCount > 0) {
+    state = mean < 65 ? 'red' : 'amber';
+  } else if (mean >= 90 && (lowestCritical === null || lowestCritical >= 90)) {
+    state = 'green';
+  } else {
+    state = 'amber';
+  }
+
+  const summary =
+    input.chapterId + ' — ' + mean + '/100 | ' + state.toUpperCase() +
+    ' | ' + claimCount + ' claims | ' +
+    supported + ' source-supported | ' + input.staleSourceCount + ' stale | ' +
+    specialistHolds + ' specialist hold';
+
+  return {
+    chapterId: input.chapterId,
+    title: input.title,
+    claimCount,
+    mean,
+    lowestCritical,
+    pctSupported,
+    staleSourceCount: input.staleSourceCount,
+    unsupportedCount: input.unsupportedCount,
+    unresolvedContradictions,
+    specialistHolds,
+    state,
+    summary,
+  };
+}
