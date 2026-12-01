@@ -19,6 +19,7 @@ import {
 import { downloadPdf, extractPdfText, findPdfPassage } from '../src/lib/pdf-extract';
 import { renderPage } from '../src/lib/browser-adapter';
 import { doiFromUrl, resolveDoi } from '../src/lib/scholarly';
+import { selectEvidenceBatch } from '../src/lib/evidence-selection';
 
 /**
  * Multi-candidate evidence retrieval (phase 2B).
@@ -146,8 +147,12 @@ function stateForAssessment(
 }
 
 const args = process.argv.slice(2);
+const claimIdsArg = args.find((arg) => arg.startsWith('--claim-ids='));
+const requestedClaimIds = claimIdsArg === undefined
+  ? undefined
+  : claimIdsArg.slice('--claim-ids='.length).split(',').map((id) => id.trim());
 const limitArg = args.find((arg) => arg.startsWith('--limit='));
-const limit = limitArg ? Number.parseInt(limitArg.split('=')[1], 10) : 25;
+const limit = limitArg ? Number.parseInt(limitArg.split('=')[1], 10) : requestedClaimIds?.length ?? 25;
 const riskArg = args.find((arg) => arg.startsWith('--risk='));
 const onlyRisk = riskArg ? riskArg.split('=')[1].split(',') : ['critical', 'high'];
 
@@ -155,13 +160,13 @@ const offsetArg = args.find((arg) => arg.startsWith('--offset='));
 const offset = offsetArg ? Number.parseInt(offsetArg.split('=')[1], 10) : 0;
 
 const register = readJson<EditionTipExtraction[]>(path.join(outDir, 'claim-register-india.json'));
-const ranked = register
-  .flatMap((entry) => entry.claims.map((claim) => ({ entry, claim })))
-  .filter(({ claim }) => onlyRisk.includes(claim.risk) && claim.sourceCandidates.length > 0);
-const riskOrder = { critical: 0, high: 1, medium: 2, low: 3 } as const;
-ranked.sort((a, b) => riskOrder[a.claim.risk] - riskOrder[b.claim.risk]);
-const start = Number.isFinite(offset) && offset > 0 ? offset : 0;
-const batch = ranked.slice(start, start + (Number.isFinite(limit) ? limit : 25));
+const ranked = register.flatMap((entry) => entry.claims.map((claim) => ({ entry, claim })));
+const batch = selectEvidenceBatch(ranked, {
+  claimIds: requestedClaimIds,
+  riskLevels: onlyRisk,
+  offset,
+  limit,
+});
 
 const artifacts: EvidenceArtifact[] = [];
 const attemptLog: ({ claimId: string } & RetrievalAttemptRecord)[] = [];
@@ -444,6 +449,9 @@ const mergedAttempts = [...priorAttempts.filter((entry) => !rerunIds.has(entry.c
 fs.writeFileSync(path.join(outDir, 'retrieval-artifacts.json'), JSON.stringify(merged, null, 2) + '\n');
 fs.writeFileSync(path.join(outDir, 'retrieval-attempts.json'), JSON.stringify(mergedAttempts, null, 2) + '\n');
 
+if (requestedClaimIds !== undefined) {
+  console.log('retrieve-evidence: exact claim selection ' + batch.map(({ claim }) => claim.claimId).join(', '));
+}
 console.log('retrieve-evidence: batch ' + batch.length + ', artifacts ' + artifacts.length +
   ', passage-verified ' + passageVerified + ', browser renders ' + browserRenders + ', PDFs parsed ' + pdfsParsed);
 console.log('states: ' + JSON.stringify(statusCounts));
