@@ -59,7 +59,7 @@ export function selectEvidenceBatch<T extends EvidenceBatchItem>(
     if (missing.length > 0) {
       throw new Error('Unknown claim ID(s): ' + missing.join(', '));
     }
-    return ids.map((id) => byId.get(id)![0]);
+    return ids.map((id) => byId.get(id)![0]!);
   }
 
   const riskLevels = options.riskLevels ?? ['critical', 'high'];
