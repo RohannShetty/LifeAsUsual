@@ -99,6 +99,14 @@ Where earlier wording in this file conflicts with these, this block wins: P0's p
 - **Reconciliation:** PR #74 stays draft (MERGEABLE, revalidation + qualified finance/legal review). PR #75 stays draft (CONFLICTING, rebase + qualified medical review). Stray triage branch untouched (owner confirmation required). Orca browser CLI has no page-driving commands in this build, so section-H research used recorded web_search/fetch_content passages; Orca interactive verification remains available as fallback.
 - **Release status:** unchanged — no P0–P9 gate closed, epic open, public promotion not authorized.
 
+### 0.2e Delivery snapshot 1 December 2026, phase 2C (edition-aware evidence + product; refresh before changing checkboxes)
+
+- **Master:** `d47e052` (evidence #99 `e80a6f2` + product #100 on top). Post-merge master shows India verification, Pages deploy and dependency audit success. Production fraud-guide route returns 200.
+- **#99** (evidence): two registers (LEGACY_SOURCE 4756 claims, INDIA_PUBLICATION 4168 claims) with revision-scoped IDs; per-claim source association (unassigned entries kept at tip level); cross-edition map (1748 carried / 3008 absent / 2420 new, 0 missing tips). Challenge adjudication with explicit endpoint relationships + history-preserving corrections: 12356 and vomiting verdicts scoped as fixed legacy defects (no live defect; India text verified), IAMI 4.9/2.9 corrected to QUALIFIED after PMC full-text verification via the repo browser adapter (2.9 vs 4.9 mortality supported; recommendation exceeds post-MI population). India batch-01 rerun: 7 inconclusive, 18 pending, 25/25 held. Batch-02 queue (25). One CI-only fixture-threshold failure found and fixed on-branch. Nothing published or reworded; no approval asserted.
+- **#100** (product, workstream K): explore results-count becomes role=status aria-live=polite; keyboard-only acceptance test (4/4 green); real-device checklist prepared (explicitly unexecuted). No content, route or publication changes.
+- **PR74/75:** #74 rebased cleanly onto master (48d5376, checks green) and stays draft pending qualified finance/legal review. #75 rebase hits editorial content conflicts — judged not technically safe, aborted, left untouched pending qualified medical review. Stray triage branch untouched.
+- **Release status:** unchanged — no P0–P9 gate closed, epic open, public promotion not authorized.
+
 ### 0.3 How this file was integrated
 
 - **Master:** `3bca72018298fc7bac88851f6ea048ba5c381ea4`. Post-merge India verification/Playwright [45688747404](https://github.com/RohannShetty/LifeAsUsual/actions/runs/45688747404) and Pages deployment [45688743949](https://github.com/RohannShetty/LifeAsUsual/actions/runs/45688743949) both passed on this exact master.
