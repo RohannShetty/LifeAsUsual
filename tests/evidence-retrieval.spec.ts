@@ -24,7 +24,7 @@ test.describe('retrieval helpers (synthetic fixtures)', () => {
     const text = visibleText(html);
     expect(text).toContain('Helpline 1930');
     expect(text).toContain('Call now.');
-    expect(text).toMatch(/\\u001eH1\\u001fHelpline 1930/);
+    expect(text).toContain('\u001eH1\u001fHelpline 1930\u001f');
   });
 
   test('a supporting page matches and an unrelated page misses', () => {
@@ -39,7 +39,7 @@ test.describe('retrieval helpers (synthetic fixtures)', () => {
   test('a registered HTML section is a hard locator and cannot fall back to matching text elsewhere', () => {
     const page = visibleText([
       '<h2>Introduction</h2><p>Enable account security and use passwords.</p>',
-      '<h2>Recommendations</h2><h3>For Individuals</h3>',
+      '<h2>VI. Best practices for individual users</h2>',
       '<p>Use strong and unique passwords for all online accounts. Use a password manager.</p>',
       '<p>Enable two-factor authentication wherever available.</p>',
       '<h2>Other sections</h2><p>Other sections repeat general account-security terms without the specific instruction.</p>'
