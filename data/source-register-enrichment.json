@@ -101,6 +101,96 @@
       "notificationId": "WHO-FS-RTI-2025",
       "jurisdiction": "INTL",
       "notes": "Direct WHO Road Traffic Injuries fact sheet, replacing bare who.int homepage."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c1",
+      "legacyId": "14-1",
+      "url": "https://www.damonmccoy.com/papers/loginchallenges.pdf",
+      "section": "Abstract; §4.1 Table 3; §4.2 phishing; §4.3 targeted attacks",
+      "pdfPage": null,
+      "notificationId": "DOI:10.1145/3308558.3313481",
+      "jurisdiction": "INTL",
+      "notes": "Author-hosted full text of peer-reviewed WWW '19 paper (CC BY 4.0). Google login data, not an India-specific study. Table 3 reports device-prompt results separately from the broader device-based category; preserve exact attack class."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c2",
+      "legacyId": "14-1",
+      "url": "https://www.damonmccoy.com/papers/loginchallenges.pdf",
+      "section": "Abstract; §4.1 Table 3; §4.2 Table 4; §4.3",
+      "pdfPage": null,
+      "notificationId": "DOI:10.1145/3308558.3313481",
+      "jurisdiction": "INTL",
+      "notes": "Scope warning: knowledge-based is a category, not a synonym for every personal question. §4.2 reports materially different outcomes across last-login location, account-creation date, backup email and security questions. Current wording appears overgeneralised; hold for narrower wording."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c3",
+      "legacyId": "14-1",
+      "url": "https://www.damonmccoy.com/papers/loginchallenges.pdf",
+      "section": "§4.1 Table 3; §4.2; §4.3",
+      "pdfPage": null,
+      "notificationId": "DOI:10.1145/3308558.3313481",
+      "jurisdiction": "INTL",
+      "notes": "Use method-specific Table 3 rows: device prompt, authenticator OTP, device SMS OTP and security key have different rates/sample limits. Google login/recovery datasets, not an India population estimate."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c4",
+      "legacyId": "14-1",
+      "url": "https://www.damonmccoy.com/papers/loginchallenges.pdf",
+      "section": "Abstract; §4.1 Table 3; §4.2 Table 4; §4.3",
+      "pdfPage": null,
+      "notificationId": "DOI:10.1145/3308558.3313481",
+      "jurisdiction": "INTL",
+      "notes": "Do not treat the abstract's class-level statement as evidence that every personal question is only 10% effective. The paper distinguishes last-login location from account-creation date, backup email and security question; outcomes differ. Likely needs rewrite/qualification."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c5",
+      "legacyId": "14-1",
+      "url": "https://www.damonmccoy.com/papers/loginchallenges.pdf",
+      "section": "Abstract; §3.2 usability datasets; §5.1 and §5.3",
+      "pdfPage": null,
+      "notificationId": "DOI:10.1145/3308558.3313481",
+      "jurisdiction": "INTL",
+      "notes": "Paper uses 1.2 million legitimate-user challenge observations. Check exact outcome definition and period before retaining 'failed on the first try'; the abstract describes initial friction and later access."
+    },
+    {
+      "claimId": "14-1:india:118735b7:c6",
+      "legacyId": "14-1",
+      "url": "https://www.damonmccoy.com/papers/loginchallenges.pdf",
+      "section": "Abstract; §5.3 Overall success rate",
+      "pdfPage": null,
+      "notificationId": "DOI:10.1145/3308558.3313481",
+      "jurisdiction": "INTL",
+      "notes": "Paper reports over 97% of users eventually gained access in a short period; §5.3 gives the exact measure/window. Google's sample, not an India-wide outcome."
+    },
+    {
+      "claimId": "14-2:india:04035c6d:c1",
+      "legacyId": "14-2",
+      "url": "https://www.cert-in.org.in/PDF/Sr_Citizen_Cyber_Security_booklet.pdf",
+      "section": "Safe Browsing > Best Practices (printed page 8)",
+      "pdfPage": null,
+      "notificationId": "CERT-In Cyber Security Best Practices for Senior Citizens (October 2025)",
+      "jurisdiction": "IN",
+      "notes": "India-specific passage: use strong, unique passwords for each account. Supports uniqueness, but not minimum length, password managers, or email as a special account."
+    },
+    {
+      "claimId": "14-2:india:04035c6d:c1",
+      "legacyId": "14-2",
+      "url": "https://www.cisa.gov/sites/default/files/2023-09/SOW-Web-Page-Animation-Passwords-Audio-Description.pdf",
+      "section": "Three: Unique; password manager; long passwords (at least 16 characters)",
+      "pdfPage": 1,
+      "notificationId": "CISA Secure Our World password guidance — audio-description PDF",
+      "jurisdiction": "INTL",
+      "notes": "Official CISA one-page PDF provides explicit long/random/unique guidance and password-manager advice. International corroboration, not Indian regulation."
+    },
+    {
+      "claimId": "14-2:india:04035c6d:c1",
+      "legacyId": "14-2",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2026-0020&pageid=PUBVLNOTES02",
+      "section": "Recommendations > For Individuals > use strong and unique passwords for all online accounts (26 April 2026)",
+      "pdfPage": null,
+      "notificationId": "CERT-In Advisory CIAD-2026-0020",
+      "jurisdiction": "IN",
+      "notes": "Direct, current CERT-In HTML advisory. This supports unique passwords for all online accounts, including email. The same paragraph also recommends MFA wherever available, but this advisory does not compare push prompts against SMS."
     }
   ]
 }

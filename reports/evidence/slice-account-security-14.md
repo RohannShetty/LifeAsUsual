@@ -36,3 +36,35 @@ Targeted retrieval (`scripts/retrieve-slice.ts`): **15 attempts, 1 CONTEXTUAL ar
 ## 5. Next executable step
 
 Parse the full Doerfler et al. (WWW '19) PDF via `pdf-extract.ts` for `14-1` figures (`>94%`, `100%`, `52%`, `97%`) and map the exact CISA passage locator for `14-2`, then run `challenge-evidence.ts` over the slice.
+
+
+## 6. Additional primary-source candidates — 1 December 2026
+
+The first retrieval run used a Google Research landing page and a CISA web page that did not yield the exact passage. A separate research pass located stronger document candidates. These are candidate sources, not passage-verified artifacts or publication approvals.
+
+### Tip 14-1: two-factor authentication
+
+- Full author-hosted WWW '19 paper: https://www.damonmccoy.com/papers/loginchallenges.pdf; DOI 10.1145/3308558.3313481; CC BY 4.0 as stated in the paper. Relevant locators: Abstract, §4.1/Table 3, §4.2, §4.3 and §5.3.
+- The paper separates device prompts, authenticator OTPs, SMS OTPs and security keys. Table 3 reports device prompts 99% phishing / 90% targeted / 100% bots; SMS OTP 96% phishing / 76% targeted / 100% bots. The abstract's greater-than-94% phishing and 100% automated figures refer to the broader device-based category. These are Google's observed login/recovery data, not India-specific results.
+- CERT-In's 2025 Senior Citizen Cyber Security booklet, Email Safety best practices (printed page 3), advises enabling MFA for an email account. This is India-specific context for the general MFA recommendation only; it is deliberately not mapped as direct support for the comparative efficacy claim because the current enrichment model does not yet preserve contextual-only relationships at claim level.
+- Claim c2 needs narrower wording: the paper does not show every personal-question/recovery method has the same 10% effectiveness. It distinguishes last-login location from account-creation date, backup email and security questions.
+- Claim c5 wording ('failed on the first try') needs exact metric/window reconciliation against §5 before being retained.
+
+### Tip 14-2: unique email password
+
+- CERT-In's 2025 booklet, Safe Browsing best practices (printed page 8), explicitly advises strong, unique passwords for each account. This is direct India-specific support for unique-per-account advice.
+- CISA's official one-page password audio-description PDF states long, random and unique guidance, recommends a password manager and specifies at least 16 characters. Useful corroboration, but international rather than Indian guidance.
+- The sources support uniqueness for every account, including email. They do not make email a uniquely privileged exception. Wording should explain that email needs its own unique password because it is often used for account recovery, without implying this alone secures the email account.
+
+### Status
+
+No claim status was upgraded. URLs and locators were added to data/source-register-enrichment.json to improve a future retrieval run. Actual PDF/HTML passage artifacts, exact page extraction, adversarial challenge and publication eligibility remain separate gates. All seven account-security claims remain held.
+
+
+## 7. Current CERT-In individual guidance candidate — 1 December 2026
+
+CERT-In Advisory CIAD-2026-0020, original issue date 26 April 2026, has a directly accessible HTML section titled **For Individuals**. It advises individuals to use strong and unique passwords for all online accounts and enable MFA wherever available. This is a direct Indian source candidate for tip 14-2's unique-password claim. The MFA sentence is only contextual support for the general MFA recommendation in tip 14-1; it does **not** support the comparison between phone prompts and SMS, so it has not been mapped to those comparative claims.
+
+Source: https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2026-0020&pageid=PUBVLNOTES02 (Recommendations > For Individuals; retrieved through web page rendering, lines 203–215 in the research record).
+
+No claim status, confidence score, editorial disposition or publication eligibility changed. This is an additional direct-source candidate pending the repository's retrieval-artifact and adversarial pipeline.
