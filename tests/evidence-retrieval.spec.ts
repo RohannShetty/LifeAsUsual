@@ -36,6 +36,18 @@ test.describe('retrieval helpers (synthetic fixtures)', () => {
     expect(miss).toEqual({ passage: '', locator: '' });
   });
 
+  test('stored passages never carry visibleText heading sentinels', () => {
+    const page = visibleText([
+      '<h2>Introduction</h2><p>General account security notes.</p>',
+      '<h2>Best practices for individual users</h2><p>Use strong and unique passwords for all online accounts and enable two-factor authentication.</p>',
+    ].join(''));
+    expect(page).toContain('\u001eH2\u001f');
+    const hit = findPassage(page, claim('Use strong and unique passwords for all online accounts and enable two-factor authentication.'));
+    expect(hit.passage.length).toBeGreaterThan(20);
+    expect(hit.passage).not.toMatch(/[\u001e\u001f]/);
+    expect(hit.passage).toContain('Use strong and unique passwords');
+  });
+
   test('a registered HTML section is a hard locator and cannot fall back to matching text elsewhere', () => {
     const page = visibleText([
       '<h2>Introduction</h2><p>Enable account security and use passwords.</p>',

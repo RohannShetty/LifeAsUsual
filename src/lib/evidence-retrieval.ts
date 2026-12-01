@@ -60,7 +60,13 @@ export function findPassage(text: string, claim: ExtractedClaim): { passage: str
   // shortcut: half the claim's distinctive words must appear in one window;
   // anything less is recorded as a miss, not a passage.
   if (bestHits < Math.max(2, Math.ceil(words.length / 2))) return { passage: '', locator: '' };
-  const excerpt = text.slice(bestIndex, bestIndex + 600).replace(/\s+/g, ' ').trim();
+  const excerpt = text
+    .slice(bestIndex, bestIndex + 600)
+    // heading sentinels from visibleText() are structural, never reader-facing
+    .replace(/\u001eH[1-6]\u001f[\s\S]*?\u001f/g, ' ')
+    .replace(/[\u001e\u001f]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
   return {
     passage: excerpt.slice(0, 400),
     locator: 'fetched page text near offset ' + bestIndex + ' (' + bestHits + '/' + words.length + ' keyword hits)',
