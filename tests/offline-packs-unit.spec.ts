@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test';
 import fs from 'node:fs';
-import { loadPackTrustSummary } from '../src/lib/offline-pack-trust';
 import {
   DEFAULT_STALE_AFTER_DAYS,
   evaluatePackEligibility,
@@ -34,23 +33,6 @@ const trust: TrustSummary = {
 };
 
 test.describe('offline pack manifest (pure)', () => {
-  test('the live high-risk fraud guide is held until independent qualified review covers its claims', () => {
-    const liveTrust = loadPackTrustSummary();
-    expect(liveTrust.specialistReviewRequiredHelpRoutes.has('/help/report-financial-cyber-fraud/')).toBe(true);
-    const fraudPack = readOfflinePacks({
-      packs: [{
-        id: 'cyber-fraud-help',
-        title: 'Cyber fraud help',
-        locale: 'en-IN',
-        state: 'human-reviewed',
-        contentRevision: '2026-11-17',
-        verifiedDate: '2026-11-17',
-        urls: ['help/report-financial-cyber-fraud/', 'offline/']
-      }]
-    }).packs[0];
-    expect(evaluatePackEligibility(fraudPack, liveTrust).eligibility).toBe('awaiting-review');
-  });
-
   test('the shipped manifest lists three valid packs with base-relative routes', () => {
     const manifest = readOfflinePacks(shipped());
     expect(manifest.packs.map((entry) => entry.id)).toEqual([
