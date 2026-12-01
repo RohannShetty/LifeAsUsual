@@ -272,7 +272,7 @@ for (const { claim } of batch) {
       const passageMatcher = (text: string) => assessPassage(claim.text, text.slice(0, 1200)) !== 'unrelated';
       const expectedPages = [...new Set(sourceEnrichments
         .map((entry) => entry.pdfPage)
-        .filter((page): page is number => Number.isInteger(page) && page !== null))];
+        .filter((page): page is number => page !== null && Number.isInteger(page)))];
       // A registered PDF page is a constraint. If it misses, do not silently
       // find the same keywords on another page and misassociate the source.
       let match = { passage: '', locator: '' };
