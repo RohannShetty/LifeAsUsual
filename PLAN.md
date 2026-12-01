@@ -1,7 +1,7 @@
 # LifeAsUsual — India-First Product Completion Plan (P0–P9)
 
 > **Status:** ACTIVE DELIVERY PLAN, not a claim of completion  
-> **Plan revision:** 2026-12-01 · baseline refreshed after Phase 2D; refresh at each agent run  
+> **Plan revision:** 2026-12-01 · baseline refreshed after Phase 2E/2F trust, locale and source-provenance integration; refresh at each agent run  
 > **Repository:** https://github.com/RohannShetty/LifeAsUsual  
 > **Canonical goal:** https://github.com/RohannShetty/LifeAsUsual/issues/4  
 > **Approved roadmap:** `docs/india-first-roadmap.md`  
@@ -231,6 +231,22 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 
 ---
 
+### 0.2i Integration snapshot — 1 December 2026 (master `b54f1da`; Phase 2F start)
+
+- **Current master:** `b54f1da5128e4ff32327c65efd6e91b8220fb420` (squash of #120). GitHub Pages deployment [46704943949](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46704943949) succeeded; post-merge India edition verification [46704943976](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46704943976), including the Playwright suite, concluded successfully, so `b54f1da` is fully verified at this snapshot.
+- **Merged since Phase 2E:**
+  - **#111** (`c4cdab6`): reconciles the Phase 2E baseline and execution ledger.
+  - **#112** (`07ee0d3`): high/critical help-route offline packs require an independent qualified-human pass on the exact current revision covering every high/critical claim. The cyber-fraud pack is held from offline download; the public guide remains available with its existing self-review disclosure.
+  - **#113** (`f2b89eb`): adds Chapter 14 source candidates/locators. The seven 14-1/14-2 claims remain held; candidate URLs and locators are not passage-verified artifacts.
+  - **#114** (`621e5b9`): guide offline packs require exactly one matching canonical publication record, a passing `assessLesson()` result and qualified current-revision review for high/critical claims. Missing/duplicate canonical records fail closed.
+  - **#115** (`193b734`): persisted en-IN/hi-IN/mr-IN language selector, navigation/settings UI strings and document/Open Graph locale metadata. This is a UI pilot only; article bodies remain predominantly English.
+  - **#116** (`f38ae60`): preserves full source-enrichment metadata on extracted claim records and prevents explicitly `contextual-only` records from being fed into supporting retrieval candidates. It does not change evidence verdicts.
+  - **#118** (`a382dc0`): aligns device acceptance with the specialist-review gates; exact-head India verification [46674873544](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46674873544) and Pages deployment [46674873562](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46674873562) succeeded.
+  - **#117** (`27fb6ff`): adds page-specific Google Research PDF (Table 3 on page 6, Table 7 on page 10 of <https://storage.googleapis.com/gweb-research2023-media/pubtools/5021.pdf>) and CERT-In CIAD-2021-0004 §VI locators as relationship-labelled candidates. Exact-head India verification [46675021240](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46675021240) passed; post-merge verification [46703238516](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46703238516) and Pages [46703239103](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46703239103) succeeded. No source is marked verified and all seven account-security claims remain HELD.
+  - **#120** (`b54f1da`): retrieval now treats a registered HTML section path and a registered PDF page as hard locators (`findPassageAtSection`, `findPdfPassage`), keeps mixed-role sources instead of dropping them, and records `registered page/section locator` as the verification method on artifacts. Exact-head India verification [46703125746](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46703125746) passed in 8m47s; merged 17:35:31Z. It also strips `visibleText()` heading sentinels before a passage is stored, so evidence artifacts cannot carry control characters; a regression test covers it.
+- **Phase 2F started this run:** chapter-5 disposition batch 06 (30 tips were undecided at start), locator-constrained claim/source verification on the remaining risk-first queue, India practical journeys, qualified human-review sourcing, Hindi/Marathi coverage inventory and selective offline/Android acceptance evidence. None of these is complete; a green build or a triage row is not editorial acceptance.
+- **Draft/held content PRs:** #74 remains draft at `c7e18ca` (Chapter 7 EPF/EPS) pending independent qualified financial/legal review; #75 remains draft at `a213bf3` on old base `53f616b` pending qualified medical review and safe conflict resolution. Do not force-rebase #75 and do not merge either while those reviews are missing.
+- **External/owner gates unchanged:** fraud-guide qualified financial/legal review, qualified medical review for rabies guidance, physical Android touch/offline acceptance, brand/domain selection, payment authorization, reviewed full Hindi/Marathi content and remaining evidence batches. **All P0–P9 release gates remain open; no public promotion is authorized.**
 ## P0 — Stabilize CI, security, publication honesty and baseline
 
 **Goal:** establish a repeatable, trustworthy build and remove immediately actionable failures before expanding live high-risk advice. **Trackers:** #4, #3, #25, #23. **Parallelism:** CI engineering + dependency/security + editorial safety.
@@ -617,7 +633,7 @@ Also use script-specific unit tests, source checks, performance/accessibility to
 
 **Preferred immediate sequence:**
 
-1. Keep the exact master baseline current: PRs #72 and #73 are merged, and inventory, India verification/Playwright and Pages deployment are green on `53f616b`.
+1. Keep the exact master baseline current from §0.2i. Reconfirm the merged SHA's India verification and deployment; the latest known master is `b54f1da`, Pages deployment [46704943949](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46704943949) is green, and the post-merge India Playwright verification [46704943976](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46704943976) was still in progress at the snapshot.
 2. Preserve draft PR #74 despite its green exact-head inventory and Playwright checks. Do not merge it while the high-risk EPF/EPS content lacks qualified independent financial/legal review and the statutory text remains available only through third-party PDF mirrors; preserve `PROPOSED_REWRITE`, `reviewer_approval: NONE` and `HOLD`.
 3. Continue the P1 severity queue and the Chapter 7 job-loss journey. Recheck every benefit against current scheme text and effective dates; distinguish Board approval from an operative notification.
 4. Continue P0.3 real-device touch/visual QA, P0.4 security residual hardening and P0.5 qualified review preparation without blocking unrelated work.
@@ -628,15 +644,16 @@ Also use script-specific unit tests, source checks, performance/accessibility to
 
 ## 4. First executable task for the next agent session
 
-**Task:** continue from verified master `53f616b`; do not restart PR #26, repeat a completed architecture audit or reask approved product decisions.
+**Task:** continue from current master `b54f1da5128e4ff32327c65efd6e91b8220fb420`; do not assume the previous snapshot or re-ask already-approved product decisions.
 
-1. Reconcile current master, open PRs and exact-head Actions. Master inventory, India verification/Playwright and Pages deployment are green on `53f616b`.
-2. PR #74's exact-head inventory and full India verification/Playwright now pass on `5d291aafc458e75e15a5c6876ae7cdd88f19d8b1`. The earlier case-sensitive assertion failure was fixed. Keep the PR draft while qualified independent financial/legal review and the official Gazette-source access limitation remain unresolved.
-3. Preserve Chapter 7 tips 7-1/7-12 as `PROPOSED_REWRITE`, reviewer approval `NONE`, candidate `HOLD`. Do not turn the 19 November CBT announcement into an operative entitlement without the implementing amendment and commencement date.
-4. Continue the next unblocked P1 editorial batch and cross-tip contradiction work. Recalculate all inventory totals from the generated CSV; regenerate artifacts with repository scripts and verify the exact PR head.
-5. Continue P0.3 real-device touch QA, P0.4 security residual review, P0.5 qualified-review preparation, and P2–P9 work in parallel where file ownership permits.
-6. Update issue #23 and epic #4 with actual counts, exact SHAs, CI links and named external blockers. Keep all P0–P9 release gates open until their full acceptance evidence exists.
+1. The post-merge India edition verification [46704943976](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46704943976) for `b54f1da` concluded successfully and the GitHub Pages deployment [46704943949](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46704943949) is green; `b54f1da` is the verified baseline. Re-check both before relying on this snapshot.
+2. Merge this plan/ledger refresh (#119) only after its exact-head India verification passes; it is documentation and changes no gate. #117, #118 and #120 are merged and were verified at their exact heads (#117 [46675021240](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46675021240), #118 [46674873544](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46674873544), #120 [46703125746](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46703125746)).
+3. Keep PR #74 draft pending qualified independent financial/legal review; PR #75 stays draft until the medical-source conflict is resolved safely and qualified medical review exists. Green CI does not satisfy either professional-review gate.
+4. Continue Chapter 14 evidence work only through the repository retrieval/artifact/challenge pipeline. Retrieval now enforces a registered HTML section path and a registered PDF page as hard locators, so a matching paragraph elsewhere on the page cannot satisfy a locator; keep 14-1/14-2 at 7/7 HELD until exact passage artifacts, challenge/adjudication and the required review rules are satisfied. Do not manufacture retrieval artifacts or verdicts from manual notes.
+5. Perform physical Android touch, offline, quota/revocation and eligible low/medium-risk pack acceptance. The high-risk fraud guide is not a valid successful-download test while it remains specialist-held. No device gate has verified evidence yet; `reports/product/real-device-acceptance.md` is a plan with unfilled sign-off cells.
+6. Phase 2F queue, in this order unless master breaks: chapter-5 disposition batches (30 tips were undecided at the start of this run), wire the existing `tests/sw-offline-assets.test.mjs` pack-cache suite into CI plus a pack-manifest completeness test, Hindi/Marathi coverage inventory, and the qualified-review sourcing brief. A triage row, a green build or a new test does not close an editorial or release gate.
+7. Continue unblocked P0–P9 work without closing any gate early. Domain/brand selection, payments authorization, qualified professional review and real-device evidence remain owner/external actions. Record exact SHAs, run URLs and unresolved risks in this plan and issue #23.
 
-**STOP CONDITIONS:** no trusted tool access needed for safe repo work, actual authorization/credentials required, published high-risk claims cannot be verified, required qualified human sign-off missing, or all verified acceptance gates complete. A single blocked content item is **not** a reason to stop unrelated coding, evidence gathering or UI work. Escalate exactly what the owner must do, with link and consequence.
+**STOP CONDITIONS:** actual owner authorization/credentials are required, a required qualified reviewer is unavailable, source passages cannot be verified, or all acceptance evidence is complete. One blocked content item is not a reason to stop unrelated safe engineering or research.
 
 **Success is a useful verified public India-first product with transparent limitations, not a green test badge covering incomplete or unsafe content.**

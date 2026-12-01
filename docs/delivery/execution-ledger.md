@@ -1,6 +1,6 @@
 # LifeAsUsual — Durable Execution Ledger
 
-> Poteto Mode autonomous delivery ledger — 1 December 2026; see latest Phase 2E completion checkpoint below.
+> Poteto Mode autonomous delivery ledger — 1 December 2026; see the latest Phase 2F start checkpoint below.
 > Canonical epic: <https://github.com/RohannShetty/LifeAsUsual/issues/4>
 > Mission: `LIFEASUSUAL_AUTONOMOUS_DELIVERY_MISSION.md` (local, not committed).
 
@@ -8,6 +8,34 @@ This ledger is the recovery checkpoint for an interrupted run. It records the
 current master, what merged, exact-head evidence, unmerged work, and the next
 safe action. It is not a release declaration.
 
+
+## Phase 2F start — 1 December 2026 (locator-aware evidence, chapter 5 triage, plan reconciliation)
+
+- **Starting master:** `a382dc0`; **current master:** `b54f1da5128e4ff32327c65efd6e91b8220fb420`.
+- **Merged this run:**
+  - #117 `27fb6ff`: page-specific Google Research PDF locators (Table 3 on page 6, Table 7 on page 10 of <https://storage.googleapis.com/gweb-research2023-media/pubtools/5021.pdf>) and CERT-In CIAD-2021-0004 §VI, recorded as relationship-labelled candidates. Exact-head India verification 46675021240 passed; post-merge verification 46703238516 and Pages 46703239103 succeeded. No claim status changed; all seven account-security claims remain HELD.
+  - #120 `b54f1da`: locator-aware retrieval. `findPassageAtSection` requires the registered heading path (≥70% keyword match per segment, sequential cursor) and fails closed; `findPdfPassage` searches only the registered PDF page; mixed-role sources are kept; the artifact records `registered page/section locator` as its verification method. Exact-head India verification 46703125746 passed in 8m47s; merged 2026-12-01T17:35:31Z.
+  - #120 also carries the passage-sanitisation fix: `findPassage()` now strips `visibleText()` heading sentinels (`\u001eH<level>\u001f…\u001f`) before storing any excerpt, so evidence artifacts cannot carry control characters. Regression test: `tests/evidence-retrieval.spec.ts` — "stored passages never carry visibleText heading sentinels".
+  - #118 `a382dc0` was already on master at the start of this run (exact-head 46674873544, Pages 46674873562, both succeeded).
+- **Post-merge verification:** Pages 46704943949 succeeded on `b54f1da`; India verification 46704943976 concluded successfully (Playwright suite included), so `b54f1da` is fully verified at this checkpoint.
+- **Plan/ledger reconciliation:** this entry ships with the PLAN.md §0.2i refresh in PR #119, rebased from `f38ae60` onto `b54f1da`.
+- **Phase 2F opened, not complete:** 765-tip inventory (703 unassessed at the start of the run), chapter-5 disposition batch 06, locator-constrained claim/source verification on the risk-first queue, practical India journeys, qualified human-review sourcing, Hindi/Marathi coverage, and offline/Android acceptance evidence.
+- **Release status:** no P0–P9 gate closed. Owner/external dependencies unchanged: qualified financial/legal review (and medical review for rabies guidance), real Android device observations, brand/domain selection, payment authorization, reviewed full Hindi/Marathi content and the remaining evidence batches.
+## Integration run — 1 December 2026 (offline trust, locale UI, source provenance)
+
+- **Starting master:** `193b734`; **current master:** `f38ae60dab0785dd5cea659c55dce28d7164ee4a`.
+- **Merged PRs since the Phase 2E snapshot:**
+  - #112 `07ee0d3`: high/critical help-route offline packs now require independent qualified-human review for the exact revision and all high/critical claims.
+  - #113 `f2b89eb`: Chapter 14 source candidates/locators for account-security claims; no source verification or confidence upgrade.
+  - #114 `621e5b9`: guide offline eligibility now derives from one matching canonical publication record and a passing trust assessment; high/critical guide claims need qualified current-revision review.
+  - #115 `193b734`: persisted en-IN/hi-IN/mr-IN navigation/settings UI pilot and locale metadata; not full content translation.
+  - #116 `f38ae60`: full source enrichment metadata is retained on extracted claims; contextual-only sources remain provenance but are excluded from supporting retrieval candidates.
+- **Production:** Pages deployment [46672843942](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46672843942) succeeded on `f38ae60`; post-merge India verification [46672843051](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46672843051) was in the Playwright step at this checkpoint.
+- **Open PR #117:** source page/section locator and relationship enrichment, head `d51bfd2`, based on `f38ae60`; India verification [46673314613](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46673314613) was queued/in progress. Candidate evidence only; all seven account-security claims remain held.
+- **Open PR #118:** device acceptance checklist update, head `aac1be1`, based on `f38ae60`; India verification [46672976918](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46672976918) was in progress. A successful offline-download acceptance now requires a genuinely eligible low/medium-risk pack; the fraud guide remains unsuitable for that test while specialist-held.
+- **PR #74:** draft head `c7e18ca`, current-base rebase complete; editorial inventory passed [46673149445](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46673149445), India verification [46673149624](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46673149624) in progress. Qualified financial/legal review remains external.
+- **PR #75:** draft head `a213bf3`, old base `53f616b`; leave content untouched until the medical editorial conflict can be resolved safely and qualified medical review is arranged.
+- **Release status:** no P0–P9 gate closed. Outstanding owner/external dependencies remain qualified finance/legal and medical reviews, actual Android testing, brand/domain selection, payment authorization, full reviewed translations and remaining source retrieval/challenge batches.
 
 ## Phase 2E completed — 1 December 2026 (offline pack integrity, evidence enrichment/batch 04, India product)
 
