@@ -159,12 +159,20 @@ test.describe('adversarial challenge (synthetic fixtures)', () => {
     expect(adjudicationForClaim(indiaClaim, list, legacyTexts, normalize)?.correctedOutcome).toBe('QUALIFIED');
   });
 
-  test('IAMI endpoint mismatch: composite numbers do not refute mortality figures', () => {
+  test('partial support on a different endpoint is insufficient evidence, not support', () => {
     const dimensions: AdjudicationDimensions = {
       endpoint: 'mismatch', measure: 'match', population: 'match',
       window: 'match', jurisdiction: 'unknown', revision: 'match',
     };
-    expect(adjudicateFinding('supports', dimensions)).toBe('PARTIAL_SUPPORT');
+    expect(adjudicateFinding('partial', dimensions)).toBe('INSUFFICIENT_EVIDENCE');
+  });
+
+  test('partial support scoped to the wrong population qualifies on scope', () => {
+    const dimensions: AdjudicationDimensions = {
+      endpoint: 'match', measure: 'match', population: 'mismatch',
+      window: 'match', jurisdiction: 'unknown', revision: 'match',
+    };
+    expect(adjudicateFinding('partial', dimensions)).toBe('SCOPE_OR_POPULATION_MISMATCH');
   });
 
   test('correct mortality figures with overbroad recommendation qualify on scope', () => {

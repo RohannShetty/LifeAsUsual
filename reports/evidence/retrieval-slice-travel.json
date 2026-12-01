@@ -1,0 +1,166 @@
+{
+  "artifacts": [],
+  "attempts": [
+    {
+      "claimId": "21-1:india:38eb8e45:c2",
+      "url": "https://www.mea.gov.in/",
+      "status": "http-200"
+    },
+    {
+      "claimId": "21-1:india:38eb8e45:c2",
+      "url": "https://www.mea.gov.in/",
+      "status": "browser-rendered"
+    },
+    {
+      "claimId": "21-1:india:38eb8e45:c2",
+      "url": "https://www.mea.gov.in/press-releases?dtl/41836&amp;amp;lang=en",
+      "status": "http-200"
+    },
+    {
+      "claimId": "21-1:india:38eb8e45:c2",
+      "url": "https://www.mea.gov.in/press-releases?dtl/41836&amp;amp;lang=en",
+      "status": "browser-rendered"
+    },
+    {
+      "claimId": "21-1:india:38eb8e45:c2",
+      "url": "https://www.mea.gov.in/indian-mission-abroad",
+      "status": "http-200"
+    },
+    {
+      "claimId": "21-1:india:38eb8e45:c2",
+      "url": "https://www.mea.gov.in/indian-mission-abroad",
+      "status": "browser-rendered"
+    },
+    {
+      "claimId": "21-1:india:38eb8e45:c2",
+      "url": "https://www.mea.gov.in/travel-advisories",
+      "status": "http-200"
+    },
+    {
+      "claimId": "21-1:india:38eb8e45:c2",
+      "url": "https://www.mea.gov.in/travel-advisories",
+      "status": "browser-rendered"
+    },
+    {
+      "claimId": "21-1:india:38eb8e45:c2",
+      "url": "https://www.madad.gov.in/",
+      "status": "fetch-failed",
+      "error": "fetch-failed: fetch failed"
+    },
+    {
+      "claimId": "21-2:india:d9f46bfa:c1",
+      "url": "https://www.mea.gov.in/",
+      "status": "http-200"
+    },
+    {
+      "claimId": "21-2:india:d9f46bfa:c1",
+      "url": "https://www.mea.gov.in/",
+      "status": "browser-rendered"
+    },
+    {
+      "claimId": "21-2:india:d9f46bfa:c1",
+      "url": "https://www.mea.gov.in/consular-services-main",
+      "status": "http-200"
+    },
+    {
+      "claimId": "21-2:india:d9f46bfa:c1",
+      "url": "https://www.mea.gov.in/consular-services-main",
+      "status": "browser-rendered"
+    },
+    {
+      "claimId": "21-2:india:d9f46bfa:c1",
+      "url": "https://www.mea.gov.in/contact-tele-inquiry",
+      "status": "http-200"
+    },
+    {
+      "claimId": "21-2:india:d9f46bfa:c1",
+      "url": "https://www.mea.gov.in/contact-tele-inquiry",
+      "status": "browser-rendered"
+    },
+    {
+      "claimId": "21-2:india:d9f46bfa:c1",
+      "url": "https://www.madad.gov.in/",
+      "status": "fetch-failed",
+      "error": "fetch-failed: fetch failed"
+    },
+    {
+      "claimId": "21-2:india:d9f46bfa:c1",
+      "url": "https://www.mea.gov.in/indian-missions-abroad.htm",
+      "status": "http-200"
+    },
+    {
+      "claimId": "21-2:india:d9f46bfa:c1",
+      "url": "https://www.mea.gov.in/indian-missions-abroad.htm",
+      "status": "browser-empty-render",
+      "error": "empty-render"
+    },
+    {
+      "claimId": "21-2:india:d9f46bfa:c2",
+      "url": "https://www.mea.gov.in/",
+      "status": "http-200"
+    },
+    {
+      "claimId": "21-2:india:d9f46bfa:c2",
+      "url": "https://www.mea.gov.in/",
+      "status": "browser-rendered"
+    },
+    {
+      "claimId": "21-2:india:d9f46bfa:c2",
+      "url": "https://www.madad.gov.in/",
+      "status": "fetch-failed",
+      "error": "fetch-failed: fetch failed"
+    },
+    {
+      "claimId": "21-13:india:0109d409:c1",
+      "url": "https://www.cbic.gov.in/",
+      "status": "fetch-failed",
+      "error": "fetch-failed: fetch failed"
+    },
+    {
+      "claimId": "21-13:india:0109d409:c1",
+      "url": "https://www.indiacode.nic.in/",
+      "status": "http-200"
+    },
+    {
+      "claimId": "21-13:india:0109d409:c1",
+      "url": "https://www.indiacode.nic.in/",
+      "status": "browser-http-403",
+      "error": "http-403"
+    },
+    {
+      "claimId": "21-13:india:0109d409:c2",
+      "url": "https://ppqs.gov.in/",
+      "status": "wall-detected",
+      "error": "captcha"
+    },
+    {
+      "claimId": "21-13:india:0109d409:c2",
+      "url": "https://www.indiacode.nic.in/",
+      "status": "http-200"
+    },
+    {
+      "claimId": "21-13:india:0109d409:c2",
+      "url": "https://www.indiacode.nic.in/",
+      "status": "browser-page.goto: net::ERR_INSUFFICIENT_RESOURCES at https://www.indiacode.nic.in/\nCall log:\n\u001b[2m  - navigating to \"https://www.indiacode.nic.in/\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "error": "page.goto: net::ERR_INSUFFICIENT_RESOURCES at https://www.indiacode.nic.in/\nCall log:\n\u001b[2m  - navigating to \"https://www.indiacode.nic.in/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    },
+    {
+      "claimId": "21-13:india:0109d409:c3",
+      "url": "https://www.cbic.gov.in/",
+      "status": "fetch-failed",
+      "error": "fetch-failed: fetch failed"
+    },
+    {
+      "claimId": "21-13:india:0109d409:c3",
+      "url": "https://www.indiacode.nic.in/",
+      "status": "http-200"
+    },
+    {
+      "claimId": "21-13:india:0109d409:c3",
+      "url": "https://www.indiacode.nic.in/",
+      "status": "browser-http-403",
+      "error": "http-403"
+    }
+  ],
+  "generatedAt": "2026-12-01T10:30:34.809Z"
+}

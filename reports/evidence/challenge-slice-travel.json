@@ -1,0 +1,82 @@
+[
+  {
+    "claimId": "21-1:india:38eb8e45:c1",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:34:54.526Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "21-1:india:38eb8e45:c2",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:34:54.526Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "21-1:india:38eb8e45:c3",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:34:54.526Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "21-2:india:d9f46bfa:c1",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:34:54.526Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "21-2:india:d9f46bfa:c2",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:34:54.526Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "21-13:india:0109d409:c1",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:34:54.526Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "21-13:india:0109d409:c2",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:34:54.526Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "21-13:india:0109d409:c3",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:34:54.526Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  }
+]

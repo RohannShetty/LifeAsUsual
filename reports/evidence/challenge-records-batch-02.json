@@ -1,0 +1,270 @@
+[
+  {
+    "claimId": "6-19:india:a00fc33a:c7",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "6-21:india:6e62f624:c4",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "INCONCLUSIVE",
+    "issues": [
+      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
+      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
+      "source freshness unchecked; amendments or superseding rules not yet reviewed",
+      "retrieved content not yet independently spot-checked"
+    ],
+    "sources": [
+      "https://www.nice.org.uk/guidance/ng118/chapter/Recommendations"
+    ]
+  },
+  {
+    "claimId": "6-28:india:1f69b18d:c6",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "6-30:india:0580efc0:c5",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "6-30:india:0580efc0:c6",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "6-30:india:0580efc0:c7",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "CONTRADICTED",
+    "issues": [
+      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
+      "a retrieved source contradicts the claim wording"
+    ],
+    "sources": [
+      "http://link.springer.com/article/10.1007/s00223-004-0167-0/fulltext.html"
+    ]
+  },
+  {
+    "claimId": "6-34:india:60e9ac9c:c4",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "6-35:india:50dc9f3f:c1",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "8-7:india:937af152:c2",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "9-27:india:1b594b2c:c3",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "12-22:india:a8f49deb:c4",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "13-1:india:773542dd:c1",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "13-2:india:514d86fd:c3",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "13-3:india:c41e417f:c8",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "13-16:india:acecbbeb:c1",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "INCONCLUSIVE",
+    "issues": [
+      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
+      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
+      "source freshness unchecked; amendments or superseding rules not yet reviewed",
+      "retrieved content not yet independently spot-checked"
+    ],
+    "sources": [
+      "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html"
+    ]
+  },
+  {
+    "claimId": "13-19:india:7a07aea5:c2",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "13-40:india:5c44de9e:c3",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "INCONCLUSIVE",
+    "issues": [
+      "no qualifying retrieved passage (blocked fetch, language mismatch, or miss)",
+      "high-stakes claim rests only on non-Indian hosts; India-specific authority required",
+      "source freshness unchecked; amendments or superseding rules not yet reviewed",
+      "retrieved content not yet independently spot-checked"
+    ],
+    "sources": [
+      "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid,%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+    ]
+  },
+  {
+    "claimId": "13-44:india:531d3ff1:c1",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "13-44:india:531d3ff1:c7",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "13-45:india:89129bf1:c2",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "13-45:india:89129bf1:c7",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "13-45:india:89129bf1:c10",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "16-9:india:56449674:c3",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "16-9:india:56449674:c6",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  },
+  {
+    "claimId": "18-3:india:4a3bac24:c1",
+    "reviewer": "evidence-challenge-prototype independent pass",
+    "reviewedAt": "2026-12-01T10:33:44.432Z",
+    "outcome": "NOT_RUN",
+    "issues": [
+      "no retrieval artifact on record; claim never fetched"
+    ],
+    "sources": []
+  }
+]
