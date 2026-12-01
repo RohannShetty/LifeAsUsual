@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { selectEvidenceBatch } from '../src/lib/evidence-selection';
+import { evidenceChallengeOutputFiles, selectEvidenceBatch } from '../src/lib/evidence-selection';
 
 type Item = {
   label: string;
@@ -69,6 +69,35 @@ test.describe('evidence batch selection', () => {
 
   test('legacy selection preserves an explicit zero limit', () => {
     expect(selectEvidenceBatch(items, { limit: 0 })).toEqual([]);
+  });
+
+
+  test('default risk-first challenge keeps its established output names', () => {
+    expect(evidenceChallengeOutputFiles('batch-01', false)).toEqual({
+      recordFile: 'challenge-records.json',
+      reportFile: 'batch-01-risk-first.md',
+    });
+  });
+
+  test('exact account-security challenge gets separate non-risk-first output names', () => {
+    expect(evidenceChallengeOutputFiles('account-security-14', true)).toEqual({
+      recordFile: 'challenge-records-account-security-14-exact-claims.json',
+      reportFile: 'account-security-14-exact-claims.md',
+    });
+  });
+
+  test('exact selection with the default label does not overwrite batch-01 files', () => {
+    expect(evidenceChallengeOutputFiles('batch-01', true)).toEqual({
+      recordFile: 'challenge-records-batch-01-exact-claims.json',
+      reportFile: 'batch-01-exact-claims.md',
+    });
+  });
+
+  test('custom risk-first challenge keeps the existing label-based naming', () => {
+    expect(evidenceChallengeOutputFiles('batch-02', false)).toEqual({
+      recordFile: 'challenge-records-batch-02.json',
+      reportFile: 'batch-02-risk-first.md',
+    });
   });
 
   test('default selection remains critical/high and source-backed only', () => {
