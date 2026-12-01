@@ -30,14 +30,45 @@ export type ConfidenceRecommendation =
   | 'hold';
 
 export type ArtifactRelationship = 'supports' | 'contradicts' | 'qualifies' | 'contextual';
-export type RetrievalMethod = 'browser-fetch' | 'http-fetch' | 'pdf-extract' | 'manual-transcription';
+export type RetrievalMethod =
+  | 'browser-fetch'
+  | 'http-fetch'
+  | 'pdf-extract'
+  | 'manual-transcription'
+  | 'scholarly-api';
 export type FreshnessStatus = 'current' | 'stale' | 'superseded' | 'unknown';
 export type ArtifactVerification = 'unverified' | 'spot-checked' | 'independently-verified';
+
+export type RetrievalState =
+  | 'FETCHED'
+  | 'CONTENT_EXTRACTED'
+  | 'PASSAGE_CANDIDATE'
+  | 'PASSAGE_VERIFIED'
+  | 'CONTEXTUAL'
+  | 'CONTRADICTS'
+  | 'QUALIFIES'
+  | 'RETRIEVAL_BLOCKED'
+  | 'RETRIEVAL_FAILED'
+  | 'LANGUAGE_REVIEW_REQUIRED'
+  | 'JURISDICTION_REVIEW_REQUIRED';
+
+export interface RetrievalAttemptRecord {
+  url: string;
+  canonicalUrl: string;
+  status: string;
+  adapter: string;
+  contentType: string;
+  bytes: number;
+  error?: string;
+  notedAt: string;
+}
 
 /**
  * A single actual retrieval event. A URL in the inventory is not retrieval;
  * only a record with a stored relevant passage, exact locator and retrieval
- * metadata counts toward the retrieved-passage requirement.
+ * metadata counts toward the retrieved-passage requirement. Every fetch
+ * attempt is logged in `attempts`; attempts alone are operational data and
+ * never satisfy the passage requirement.
  */
 export interface EvidenceArtifact {
   claimId: string;
@@ -66,6 +97,21 @@ export interface EvidenceArtifact {
   retrievalMethod: RetrievalMethod;
   freshness: FreshnessStatus;
   verificationStatus: ArtifactVerification;
+  /** Pipeline state. Legacy records without it are assessed by the original criteria. */
+  retrievalState?: RetrievalState;
+  /** Every fetch attempt for this claim/source, successes and failures. */
+  attempts?: RetrievalAttemptRecord[];
+  /** Number of distinct source candidates examined for the claim. */
+  candidatesExamined?: number;
+  /** BCP-47-ish detected language of the retrieved content. */
+  sourceLanguage?: string;
+  /** Translated passage, stored separately and never counted as independent corroboration. */
+  translatedPassage?: string;
+  translationMethod?: string;
+  translatedAt?: string;
+  verificationMethod?: string;
+  reviewedBy?: string;
+  uncertainty?: string;
 }
 
 export type EvidenceLevel = 'passage-verified' | 'metadata-only' | 'none';
@@ -81,7 +127,8 @@ export function passageVerifiedArtifacts(claimId: string, artifacts: EvidenceArt
       artifact.locator?.trim().length >= 4 &&
       artifact.passage?.trim().length >= 20 &&
       SUCCESSFUL_RETRIEVAL.test(artifact.retrievalStatus) &&
-      artifact.freshness !== 'superseded',
+      artifact.freshness !== 'superseded' &&
+      (artifact.retrievalState === undefined || artifact.retrievalState === 'PASSAGE_VERIFIED'),
   );
 }
 

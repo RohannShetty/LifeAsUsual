@@ -10,8 +10,10 @@ import type { TipExtraction } from '../src/lib/claim-extraction';
 import {
   authorityHeuristic,
   challengeClaim,
+  researchFor,
   type ChallengeOutcome,
   type ChallengeRecord,
+  type ChallengeResearch,
 } from '../src/lib/evidence-challenge';
 
 /**
@@ -53,6 +55,13 @@ try {
 } catch {
   artifacts = [];
 }
+let research: ChallengeResearch[] = [];
+try {
+  const rawResearch = readJson<ChallengeResearch[]>(path.join(outDir, 'challenge-research.json'));
+  if (Array.isArray(rawResearch)) research = rawResearch;
+} catch {
+  research = [];
+}
 
 const ranked = register
   .flatMap((entry) => entry.claims.map((claim) => ({ entry, claim })))
@@ -65,7 +74,7 @@ const reviewedAt = new Date().toISOString();
 const challenges: ChallengeRecord[] = [];
 const scores: ClaimConfidence[] = [];
 for (const { claim } of batch) {
-  const record = challengeClaim(claim, artifacts, reviewedAt);
+  const record = challengeClaim(claim, artifacts, reviewedAt, researchFor(claim.claimId, research));
   challenges.push(record);
   const matched = passageVerifiedArtifacts(claim.claimId, artifacts).length > 0;
   const authority = claim.sourceCandidates.length > 0

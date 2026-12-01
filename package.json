@@ -36,6 +36,7 @@
     "verify:checklists": "tsx scripts/verify-checklists.ts"
   },
   "dependencies": {
+    "pdfjs-dist": "^6.5.438",
     "zod": "4.6.7"
   },
   "devDependencies": {
