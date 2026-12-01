@@ -8,6 +8,24 @@ This ledger is the recovery checkpoint for an interrupted run. It records the
 current master, what merged, exact-head evidence, unmerged work, and the next
 safe action. It is not a release declaration.
 
+## Autonomous run — 1 December 2026, phase 2C (edition-aware evidence + product)
+
+- **Start of run:** local `05e0697` → origin `4dd52d7`; synced clean.
+- **Merged:** #99 as `e80a6f2` (edition-aware evidence; one CI-only fixture fix on branch)
+  and #100 as `d47e052` (search live-region + keyboard test + device checklist).
+  Each after exact-head green.
+- **Post-merge master `d47e052`:** India verification, Pages deploy, dependency audit success.
+  Production fraud-guide route HTTP 200. (Intermediate `e80a6f2` verification run
+  cancelled by concurrency on the #100 push; final head fully green.)
+- **Delivered:** two claim registers + cross-edition map; claim-specific sources;
+  adjudication model + 3 preserved-history corrections (IAMI verified via PMC);
+  India batch-01 rerun (7 inconclusive / 18 pending, 25/25 held); batch-02 queue;
+  explore live-region + keyboard test + device checklist (prep only).
+- **PR74/75:** #74 rebased cleanly (48d5376, green) stays draft; #75 rebase unsafe
+  (editorial conflicts) aborted, untouched. Stray triage branch untouched.
+- **Next safe action:** Indian-authority sourcing for batch-01 misses, re-challenge
+  with research, batch 02; keep high-stakes items held.
+
 ## Autonomous run — 1 December 2026, phase 2B (retrieval reliability + research-backed challenge)
 
 - **Start of run:** local `05e0697` at origin; no fetch drift.
