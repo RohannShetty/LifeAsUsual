@@ -35,9 +35,17 @@ Targeted retrieval (`scripts/retrieve-slice.ts`): **15 attempts, 1 CONTEXTUAL ar
 
 ## 5. Next executable step
 
-Parse the full Doerfler et al. (WWW '19) PDF via `pdf-extract.ts` for `14-1` figures (`>94%`, `100%`, `52%`, `97%`) and map the exact CISA passage locator for `14-2`, then run `challenge-evidence.ts` over the slice.
+PR #125 and PR #127 are now merged. After India verification and Pages deployment succeed on master `e7facc9`, run the seven INDIA_PUBLICATION claims through the shared locator-aware pipeline. The c5 52% statement is located in the abstract on PDF page 1; c6's one-week recovery outcomes are in Table 7 on page 10. This locator distinction does not validate c5's current phrase “on their first try”; adjudicate the paper's exact metric separately and keep both claims HELD until the evidence and challenge pass support any change.
 
+```bash
+npm run evidence:extract
+npm run evidence:retrieve -- --claim-ids=14-1:india:118735b7:c1,14-1:india:118735b7:c2,14-1:india:118735b7:c3,14-1:india:118735b7:c4,14-1:india:118735b7:c5,14-1:india:118735b7:c6,14-2:india:04035c6d:c1
+npm run evidence:challenge -- --claim-ids=14-1:india:118735b7:c1,14-1:india:118735b7:c2,14-1:india:118735b7:c3,14-1:india:118735b7:c4,14-1:india:118735b7:c5,14-1:india:118735b7:c6,14-2:india:04035c6d:c1 --label=account-security-14
+```
 
+The shared retrieval runner parses actual PDF bytes and constrains extraction to the registered PDF pages; HTML section locators are hard constraints. Do not use the older plain-HTML `retrieve-slice.ts` driver for this run. Inspect every artifact's exact passage, locator, hash, source relationship and scope, then inspect the independent challenge record. An abstract, HTTP 200, keyword overlap or candidate-source relationship is not direct passage verification. Keep all seven claims held unless the actual artifacts and review requirements support a different status. No wording change or publication is authorized by this retrieval run.
+
+ 
 ## 6. Additional primary-source candidates — 1 December 2026
 
 The first retrieval run used a Google Research landing page and a CISA web page that did not yield the exact passage. A separate research pass located stronger document candidates. These are candidate sources, not passage-verified artifacts or publication approvals.

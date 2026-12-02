@@ -1,6 +1,6 @@
 # LifeAsUsual — Durable Execution Ledger
 
-> Poteto Mode autonomous delivery ledger — 1 December 2026; see the latest Phase 2F start checkpoint below.
+> Poteto Mode autonomous delivery ledger — 3 December 2026; see the latest Phase 2F integration checkpoint below.
 > Canonical epic: <https://github.com/RohannShetty/LifeAsUsual/issues/4>
 > Mission: `LIFEASUSUAL_AUTONOMOUS_DELIVERY_MISSION.md` (local, not committed).
 
@@ -8,6 +8,25 @@ This ledger is the recovery checkpoint for an interrupted run. It records the
 current master, what merged, exact-head evidence, unmerged work, and the next
 safe action. It is not a release declaration.
 
+
+## Phase 2F integration checkpoint — 3 December 2026 (after PR #127 merge)
+
+- **Current master:** `e7facc9e239c4366407654a6352bd532684816f7` (`e7facc9`).
+- **PR #125:** merged as `8f4d669` from exact head `08e586c4c95406cdf464d59036615c612f89eeef`; exact-head India verification [46950490882](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46950490882) passed. It adds exact claim-ID selection and safe output handling to retrieval/challenge runners; no content or evidence status changed.
+- **PR #127:** merged as `e7facc9` from exact head `26639adb26e2cf503ff76e99fe253a94d3e8fdc0`; exact-head India verification [46953102829](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46953102829) passed. It corrects c5's PDF locator to the abstract on page 1 and retains c6's Table 7 page-10 locator. Regression coverage protects the distinct page/relationship mapping. A technical review checked the PDF locator; it is not professional or specialist review.
+- **Post-merge master verification:** India verification [46955501245](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46955501245) and Pages deployment [46955501480](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46955501480) were in progress at this snapshot on exact master `e7facc9`. Parent `8f4d669` passed India verification [46953091460](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46953091460) and Pages deployment [46953091446](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46953091446).
+- **Dependency audit:** no new run triggered because #127 changed no dependency manifest, lockfile, audit script or workflow. The latest successful audit [46713323920](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46713323920) was on parent `9985996`; the dependency tree is unchanged. This is not a new audit on `e7facc9`.
+- **Merged since the previous Phase 2F start:** #119–#125 and #127. #126 remains an open draft documentation PR and is not merged.
+- **Inventory:** 765 inherited IDs; 673 UNASSESSED; 92 proposed dispositions; 0 owner-approved. Chapter 5 has 0 unassessed tips; its 30 batch-06 decisions remain proposals (4 KEEP, 22 REWRITE, 4 HOLD).
+- **Evidence:** Chapter 14 account-security remains 7/7 HELD. No new retrieval/challenge run has been generated. c5's “on their first try” phrase still needs metric-level adjudication; a locator correction does not verify wording or India applicability.
+- **Source locator:** the official Google Research PDF was checked: c5's 52% statement is in the abstract on PDF page 1; c6's one-week outcome table is Table 7 on PDF page 10. The study describes Google data and is not an India population estimate.
+- **Documentation:** PR #126's plan, ledger and slice handoff are being rebased onto `e7facc9` and refreshed to record the #127 merge and current post-merge checks. Keep draft until exact-head verification passes.
+- **Locales:** en-IN is the source; hi-IN/mr-IN are machine-drafted and unreviewed. 25 UI keys, 17 used, 7 orphaned; 0 chapter/tip translations and 0 audio tracks.
+- **Offline/checklists:** all three offline packs remain ineligible; checklist registry empty; no physical Android acceptance.
+- **Open high-risk drafts:** #74 remains draft on an older base pending qualified independent financial/legal review. #75 remains draft and divergent; untouched pending safe conflict resolution and qualified medical review.
+- **Release:** no P0–P9 gate closed; epic open; public promotion unauthorized.
+
+**Next action:** after India verification and Pages deployment succeed on `e7facc9`, run only the seven exact Chapter 14 account-security IDs through extraction, locator-aware retrieval and adversarial challenge. Inspect every passage, locator, hash, source relationship, scope and challenge result. Keep unsupported claims HELD. Do not rerun batches 03/04 until source enrichment changes their candidates.
 
 ## Phase 2F start — 1 December 2026 (locator-aware evidence, chapter 5 triage, plan reconciliation)
 
