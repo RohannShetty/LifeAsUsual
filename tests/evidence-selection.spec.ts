@@ -114,6 +114,13 @@ test.describe('evidence batch selection', () => {
     });
   });
 
+  test('challenge labels reject path separators and unsafe characters', () => {
+    expect(() => evidenceChallengeOutputFiles('../outside', true))
+      .toThrow('Challenge label must be');
+    expect(() => evidenceChallengeOutputFiles('account security', true))
+      .toThrow('Challenge label must be');
+  });
+
   test('custom risk-first challenge keeps the existing label-based naming', () => {
     expect(evidenceChallengeOutputFiles('batch-02', false)).toEqual({
       recordFile: 'challenge-records-batch-02.json',
