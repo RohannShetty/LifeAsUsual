@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-03",
   "entries": [
     {
       "claimId": "6-30:india:0580efc0:c7",
@@ -244,12 +244,12 @@
       "claimId": "14-1:india:118735b7:c5",
       "legacyId": "14-1",
       "url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/5021.pdf",
-      "section": "Abstract; §5.1; §5.3 Table 7 (PDF pages 1–2, 10)",
-      "pdfPage": 10,
+      "section": "Abstract (PDF page 1)",
+      "pdfPage": 1,
       "notificationId": "DOI:10.1145/3308558.3313481; Google Research official PDF",
       "jurisdiction": "INTL",
       "relationship": "qualification-candidate",
-      "notes": "Do not state '52% failed on the first try' without defining the challenge cohort and pass metric. Table 7 reports recovery within one week: login challenge 97.3%, device-based login challenge 97.9%, and 2FA 98.4%. Abstract describes 52% failing to sign in, but the 97% is not a blanket rate for the subset that failed on the first attempt."
+      "notes": "The 52% initial sign-in failure figure is in the abstract on PDF page 1. Do not conflate it with Table 7's separate one-week recovery rates on page 10; those describe different cohorts and measures."
     },
     {
       "claimId": "14-1:india:118735b7:c6",
