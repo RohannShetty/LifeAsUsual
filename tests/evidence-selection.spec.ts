@@ -114,6 +114,13 @@ test.describe('evidence batch selection', () => {
     });
   });
 
+  test('blank challenge labels retain the batch-01 default', () => {
+    expect(evidenceChallengeOutputFiles('   ', false)).toEqual({
+      recordFile: 'challenge-records.json',
+      reportFile: 'batch-01-risk-first.md',
+    });
+  });
+
   test('challenge labels reject path separators and unsafe characters', () => {
     expect(() => evidenceChallengeOutputFiles('../outside', true))
       .toThrow('Challenge label must be');
