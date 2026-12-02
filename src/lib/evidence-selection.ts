@@ -101,6 +101,9 @@ export function evidenceChallengeOutputFiles(
   exactClaimSelection: boolean,
 ): EvidenceChallengeOutputFiles {
   const safeLabel = label.trim() || 'batch-01';
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(safeLabel)) {
+    throw new Error('Challenge label must be 1-80 letters, numbers, dots, underscores or hyphens and start with a letter or number');
+  }
   if (safeLabel === 'batch-01' && !exactClaimSelection) {
     return { recordFile: 'challenge-records.json', reportFile: 'batch-01-risk-first.md' };
   }
