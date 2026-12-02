@@ -18,6 +18,7 @@ import {
   type ChallengeRecord,
   type ChallengeResearch,
 } from '../src/lib/evidence-challenge';
+import { evidenceChallengeOutputFiles, selectEvidenceBatch } from '../src/lib/evidence-selection';
 
 /**
  * Independent adversarial challenge (first slice).
@@ -45,8 +46,12 @@ function readJson<T extends object>(file: string): T {
 }
 
 const args = process.argv.slice(2);
+const claimIdsArg = args.find((arg) => arg.startsWith('--claim-ids='));
+const requestedClaimIds = claimIdsArg === undefined
+  ? undefined
+  : claimIdsArg.slice('--claim-ids='.length).split(',').map((id) => id.trim());
 const limitArg = args.find((arg) => arg.startsWith('--limit='));
-const limit = limitArg ? Number.parseInt(limitArg.split('=')[1], 10) : 25;
+const limit = limitArg ? Number.parseInt(limitArg.split('=')[1], 10) : requestedClaimIds?.length ?? 25;
 const riskArg = args.find((arg) => arg.startsWith('--risk='));
 const onlyRisk = riskArg ? riskArg.split('=')[1].split(',') : ['critical', 'high'];
 
@@ -91,14 +96,13 @@ const offset = offsetArg ? Number.parseInt(offsetArg.split('=')[1], 10) : 0;
 const labelArg = args.find((arg) => arg.startsWith('--label='));
 const label = labelArg ? labelArg.split('=')[1] : 'batch-01';
 
-const ranked = register
-  .flatMap((entry) => entry.claims.map((claim) => ({ entry, claim })))
-  .filter(({ claim }) => onlyRisk.includes(claim.risk) && claim.sourceCandidates.length > 0);
-const riskOrder = { critical: 0, high: 1, medium: 2, low: 3 } as const;
-ranked.sort((a, b) => riskOrder[a.claim.risk] - riskOrder[b.claim.risk]);
-const size = Number.isFinite(limit) ? limit : 25;
-const start = Number.isFinite(offset) && offset > 0 ? offset : 0;
-const batch = ranked.slice(start, start + size);
+const ranked = register.flatMap((entry) => entry.claims.map((claim) => ({ entry, claim })));
+const batch = selectEvidenceBatch(ranked, {
+  claimIds: requestedClaimIds,
+  riskLevels: onlyRisk,
+  offset,
+  limit,
+});
 
 const reviewedAt = new Date().toISOString();
 const challenges: ChallengeRecord[] = [];
@@ -157,8 +161,7 @@ for (const { claim } of batch) {
 }
 
 fs.mkdirSync(outDir, { recursive: true });
-const recordFile = label === 'batch-01' ? 'challenge-records.json' : 'challenge-records-' + label + '.json';
-const reportFile = label === 'batch-01' ? 'batch-01-risk-first.md' : label + '-risk-first.md';
+const { recordFile, reportFile } = evidenceChallengeOutputFiles(label, requestedClaimIds !== undefined);
 fs.writeFileSync(path.join(outDir, recordFile), JSON.stringify(challenges, null, 2) + '\n');
 
 const byOutcome: Record<ChallengeOutcome, number> = { PASSED: 0, CONTRADICTED: 0, QUALIFIED: 0, INCONCLUSIVE: 0, NOT_RUN: 0 };
@@ -166,7 +169,8 @@ for (const record of challenges) byOutcome[record.outcome] += 1;
 const held = scores.filter((score) => score.recommendation === 'hold').length;
 
 const lines = [
-  '# ' + label + ' — risk-first challenge, India edition (' + onlyRisk.join('/') + ') — ' + reviewedAt.slice(0, 10),
+  '# ' + label + ' — ' + (requestedClaimIds === undefined ? 'risk-first challenge' : 'exact-claim challenge') +
+    ', India edition (' + (requestedClaimIds === undefined ? onlyRisk.join('/') : 'explicit IDs') + ') — ' + reviewedAt.slice(0, 10),
   '',
   '> Adversarial pass over the INDIA_PUBLICATION register: multi-candidate retrieval, independent research and adjudication corrections. Scores are heuristic and metadata-led; ' +
   'no claim is publishable from this report. High/critical claims additionally require qualified review.',
@@ -195,5 +199,8 @@ const lines = [
 ];
 fs.writeFileSync(path.join(outDir, reportFile), lines.join('\n'));
 
+if (requestedClaimIds !== undefined) {
+  console.log('challenge-evidence: exact claim selection ' + batch.map(({ claim }) => claim.claimId).join(', '));
+}
 console.log('challenge-evidence: ' + batch.length + ' challenged (' + JSON.stringify(byOutcome) + '), held ' + held + '/' + scores.length);
 console.log('wrote ' + outDir + '/' + recordFile + ', ' + outDir + '/' + reportFile);
