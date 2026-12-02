@@ -19,7 +19,7 @@ import {
 import { downloadPdf, extractPdfText, findPdfPassage } from '../src/lib/pdf-extract';
 import { renderPage } from '../src/lib/browser-adapter';
 import { doiFromUrl, resolveDoi } from '../src/lib/scholarly';
-import { selectEvidenceBatch } from '../src/lib/evidence-selection';
+import { replaceEvidenceRecordsForBatch, selectEvidenceBatch } from '../src/lib/evidence-selection';
 
 /**
  * Multi-candidate evidence retrieval (phase 2B).
@@ -428,7 +428,7 @@ for (const { claim } of batch) {
 }
 
 fs.mkdirSync(outDir, { recursive: true });
-// Cumulative store: new artifacts replace prior records for the same claims.
+// Cumulative store: every processed claim replaces prior records, even when retrieval finds no new passage.
 let priorArtifacts: EvidenceArtifact[] = [];
 try {
   const prior = readJson<EvidenceArtifact[]>(path.join(outDir, 'retrieval-artifacts.json'));
@@ -436,8 +436,8 @@ try {
 } catch {
   priorArtifacts = [];
 }
-const rerunIds = new Set(artifacts.map((artifact) => artifact.claimId));
-const merged = [...priorArtifacts.filter((artifact) => !rerunIds.has(artifact.claimId)), ...artifacts];
+const processedClaimIds = batch.map(({ claim }) => claim.claimId);
+const merged = replaceEvidenceRecordsForBatch(priorArtifacts, artifacts, processedClaimIds);
 let priorAttempts: ({ claimId: string } & RetrievalAttemptRecord)[] = [];
 try {
   const priorLog = readJson<({ claimId: string } & RetrievalAttemptRecord)[]>(path.join(outDir, 'retrieval-attempts.json'));
@@ -445,7 +445,7 @@ try {
 } catch {
   priorAttempts = [];
 }
-const mergedAttempts = [...priorAttempts.filter((entry) => !rerunIds.has(entry.claimId)), ...attemptLog];
+const mergedAttempts = replaceEvidenceRecordsForBatch(priorAttempts, attemptLog, processedClaimIds);
 fs.writeFileSync(path.join(outDir, 'retrieval-artifacts.json'), JSON.stringify(merged, null, 2) + '\n');
 fs.writeFileSync(path.join(outDir, 'retrieval-attempts.json'), JSON.stringify(mergedAttempts, null, 2) + '\n');
 

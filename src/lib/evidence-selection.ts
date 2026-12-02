@@ -80,6 +80,16 @@ export function selectEvidenceBatch<T extends EvidenceBatchItem>(
 }
 
 
+/** Replace all prior records for claims in the processed batch, including claims that produced no new artifacts. */
+export function replaceEvidenceRecordsForBatch<T extends { claimId: string }>(
+  prior: T[],
+  next: T[],
+  processedClaimIds: string[],
+): T[] {
+  const processed = new Set(processedClaimIds);
+  return [...prior.filter((record) => !processed.has(record.claimId)), ...next];
+}
+
 export interface EvidenceChallengeOutputFiles {
   recordFile: string;
   reportFile: string;

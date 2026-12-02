@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { evidenceChallengeOutputFiles, selectEvidenceBatch } from '../src/lib/evidence-selection';
+import { evidenceChallengeOutputFiles, replaceEvidenceRecordsForBatch, selectEvidenceBatch } from '../src/lib/evidence-selection';
 
 type Item = {
   label: string;
@@ -16,6 +16,27 @@ const items: Item[] = [
   { label: 'low-without-source', claim: { claimId: 'l-1', risk: 'low', sourceCandidates: [] } },
   { label: 'critical-with-source', claim: { claimId: 'c-1', risk: 'critical', sourceCandidates: ['https://example.in/c'] } },
 ];
+
+test.describe('evidence record replacement', () => {
+  test('a processed claim with no new artifact clears stale records while untouched claims remain', () => {
+    const prior = [
+      { claimId: 'no-source', value: 'stale-artifact' },
+      { claimId: 'retried', value: 'old-artifact' },
+      { claimId: 'untouched', value: 'keep' },
+    ];
+    const next = [{ claimId: 'retried', value: 'new-artifact' }];
+
+    expect(replaceEvidenceRecordsForBatch(prior, next, ['no-source', 'retried'])).toEqual([
+      { claimId: 'untouched', value: 'keep' },
+      { claimId: 'retried', value: 'new-artifact' },
+    ]);
+  });
+
+  test('an empty processed batch preserves the cumulative store', () => {
+    const prior = [{ claimId: 'existing', value: 'keep' }];
+    expect(replaceEvidenceRecordsForBatch(prior, [], [])).toEqual(prior);
+  });
+});
 
 test.describe('evidence batch selection', () => {
   test('explicit IDs select exact low-risk and source-pending claims in requested order', () => {
