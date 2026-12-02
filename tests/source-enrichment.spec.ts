@@ -23,6 +23,26 @@ test.describe('source register enrichment (pure)', () => {
     }
   });
 
+  test('Google paper locators separate the abstract failure figure from Table 7 recovery outcomes', () => {
+    const raw = JSON.parse(
+      fs.readFileSync('data/source-register-enrichment.json', 'utf8')
+    ) as SourceEnrichmentRegister;
+    const pdf = 'https://storage.googleapis.com/gweb-research2023-media/pubtools/5021.pdf';
+    const initialFailure = raw.entries.find(
+      (entry) => entry.claimId === '14-1:india:118735b7:c5' && entry.url === pdf
+    );
+    const oneWeekRecovery = raw.entries.find(
+      (entry) => entry.claimId === '14-1:india:118735b7:c6' && entry.url === pdf
+    );
+
+    expect(initialFailure?.pdfPage).toBe(1);
+    expect(initialFailure?.section).toContain('Abstract');
+    expect(oneWeekRecovery?.pdfPage).toBe(10);
+    expect(oneWeekRecovery?.section).toContain('Table 7');
+    expect(initialFailure?.relationship).toBe('qualification-candidate');
+    expect(oneWeekRecovery?.relationship).toBe('qualification-candidate');
+  });
+
   test('full locator, jurisdiction, notes and relationship metadata survive merging onto a claim', () => {
     const contextual: SourceEnrichmentEntry = {
       claimId: '14-1:india:rev:c1',
