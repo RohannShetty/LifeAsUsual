@@ -50,3 +50,14 @@ test('every node:test file is executed by CI', () => {
   const missing = files.filter((name) => !executedInCi.includes('tests/' + name));
   assert.deepEqual(missing, [], 'node:test files no workflow executes');
 });
+
+// A gate that runs but may not fail is not fail-closed.
+test('no workflow can pass while a fail-closed gate fails', () => {
+  const gates = npmRuns(pkg.scripts.precheck);
+  assert.ok(!/continue-on-error:\s*true/.test(workflowText), 'a workflow step is allowed to fail');
+  const swallowed = workflowText
+    .split('\n')
+    .filter((line) => gates.some((gate) => line.includes('npm run ' + gate)))
+    .filter((line) => /\|\|\s*(true|exit 0)\s*$/.test(line.trim()));
+  assert.deepEqual(swallowed, [], 'gate commands that cannot fail');
+});
