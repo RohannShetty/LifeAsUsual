@@ -48,11 +48,25 @@ export function makeInventory(legacyChapters, indiaChapters, manifest, editorial
   const choices = editorialDecisions || {};
   const allowed = new Set(['UNASSESSED','KEEP','REWRITE','REPLACE','COMBINE','RETIRE','HOLD',
     'PROPOSED_KEEP','PROPOSED_REWRITE','PROPOSED_REPLACE','PROPOSED_COMBINE','PROPOSED_RETIRE','PROPOSED_HOLD']);
+  const AUTOMATION_APPROVER = /(?:^|[^a-z])(?:agent|automation|automated|ai|bot|script|generated)(?:[^a-z]|$)/i;
   for (const [key, decision] of Object.entries(choices)) {
     if (!legacyById.has(key)) throw new Error('Editorial decision for unknown legacy ID: ' + key);
     if (!decision || !allowed.has(decision.disposition)) throw new Error('Invalid disposition for ' + key);
     if (decision.disposition !== 'UNASSESSED' && (!decision.rationale || !decision.author))
       throw new Error('Disposition needs a rationale and decision author: ' + key);
+    // A disposition outside PROPOSED_* records editorial acceptance, so it needs
+    // a human acting. Automation may propose, never approve.
+    const approvedBy = typeof decision.approvedBy === 'string' ? decision.approvedBy.trim() : '';
+    if (decision.disposition.startsWith('PROPOSED_')) {
+      if (approvedBy) throw new Error('Proposed disposition must not record an owner approver: ' + key);
+      continue;
+    }
+    if (decision.disposition === 'UNASSESSED') continue;
+    const approver = approvedBy || String(decision.author || '').trim();
+    if (approvedBy && approvedBy === String(decision.author || '').trim())
+      throw new Error('The owner approver must differ from the decision author: ' + key);
+    if (AUTOMATION_APPROVER.test(approver))
+      throw new Error('An automated source cannot approve a disposition: ' + key);
   }
   const rows = [];
   for (const [id, original] of legacyById) {
