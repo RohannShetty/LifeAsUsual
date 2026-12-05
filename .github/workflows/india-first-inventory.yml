@@ -8,6 +8,7 @@ on:
       - scripts/india-first-audit.mjs
       - scripts/verify-inventory.ts
       - tests/india-first-audit.test.mjs
+      - tests/inventory-approval.test.mjs
       - tests/verify-inventory.test.mjs
       - reports/india-first-inventory/**
       - .github/workflows/india-first-inventory*.yml
@@ -16,6 +17,7 @@ on:
       - scripts/india-first-audit.mjs
       - scripts/verify-inventory.ts
       - tests/india-first-audit.test.mjs
+      - tests/inventory-approval.test.mjs
       - tests/verify-inventory.test.mjs
       - reports/india-first-inventory/**
       - .github/workflows/india-first-inventory*.yml
@@ -31,6 +33,8 @@ jobs:
           node-version: '22'
       - name: Test legacy ID and review safeguards
         run: node --test tests/india-first-audit.test.mjs
+      - name: Test that an approved disposition needs a human approver
+        run: node --test tests/inventory-approval.test.mjs
       - name: Test inventory progress summary
         run: node --experimental-strip-types --test tests/verify-inventory.test.mjs
       - name: Check deterministic full inventory
