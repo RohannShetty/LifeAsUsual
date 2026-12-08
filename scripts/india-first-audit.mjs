@@ -49,6 +49,8 @@ export function makeInventory(legacyChapters, indiaChapters, manifest, editorial
   const allowed = new Set(['UNASSESSED','KEEP','REWRITE','REPLACE','COMBINE','RETIRE','HOLD',
     'PROPOSED_KEEP','PROPOSED_REWRITE','PROPOSED_REPLACE','PROPOSED_COMBINE','PROPOSED_RETIRE','PROPOSED_HOLD']);
   const AUTOMATION_APPROVER = /(?:^|[^a-z])(?:agent|automation|automated|ai|bot|script|generated)(?:[^a-z]|$)/i;
+  // The approver is kept so the CSV records who accepted a disposition.
+  const ownerApprovers = new Map();
   for (const [key, decision] of Object.entries(choices)) {
     if (!legacyById.has(key)) throw new Error('Editorial decision for unknown legacy ID: ' + key);
     if (!decision || !allowed.has(decision.disposition)) throw new Error('Invalid disposition for ' + key);
@@ -61,12 +63,16 @@ export function makeInventory(legacyChapters, indiaChapters, manifest, editorial
       if (approvedBy) throw new Error('Proposed disposition must not record an owner approver: ' + key);
       continue;
     }
-    if (decision.disposition === 'UNASSESSED') continue;
+    if (decision.disposition === 'UNASSESSED') {
+      if (approvedBy) throw new Error('Unassessed tip must not record an owner approver: ' + key);
+      continue;
+    }
     const approver = approvedBy || String(decision.author || '').trim();
     if (approvedBy && approvedBy === String(decision.author || '').trim())
       throw new Error('The owner approver must differ from the decision author: ' + key);
     if (AUTOMATION_APPROVER.test(approver))
       throw new Error('An automated source cannot approve a disposition: ' + key);
+    ownerApprovers.set(key, approver);
   }
   const rows = [];
   for (const [id, original] of legacyById) {
@@ -114,6 +120,7 @@ export function makeInventory(legacyChapters, indiaChapters, manifest, editorial
       editorial_rationale: decision.rationale || '',
       reviewer_identity: '',
       reviewer_approval: 'NONE',
+      owner_approver: ownerApprovers.get(id) || '',
       disposition_candidate: candidate.disposition,
       candidate_rule: candidate.rule,
       candidate_rationale: candidate.rationale
@@ -141,7 +148,7 @@ const csvColumns = ['legacy_id','legacy_chapter','legacy_title','current_title',
   'scope','audience','tier_from_manifest','risk_triage_signals','potential_content_gaps','source_urls',
   'evidence_grade_from_edition','ai_review_status_from_edition','chapter_human_review_from_manifest',
   'verification_date_from_manifest','claim_source_verified_in_this_audit','disposition','india_first_journey',
-  'replacement_or_redirect_id','migration_decision','editorial_rationale','reviewer_identity','reviewer_approval',
+  'replacement_or_redirect_id','migration_decision','editorial_rationale','reviewer_identity','reviewer_approval','owner_approver',
   'disposition_candidate','candidate_rule','candidate_rationale'];
 export function asCsv(report) {
   const q = value => { const s = String(value ?? ''); return /[",\r\n]/.test(s) ? '"' + s.replaceAll('"', '""') + '"' : s; };
