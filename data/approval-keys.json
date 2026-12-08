@@ -1,0 +1,5 @@
+{
+  "$comment": "Public keys that may sign an editorial approval. The private key never enters the repository. To add yourself, run: node -e \"const {generateKeyPairSync}=require('node:crypto');const k=generateKeyPairSync('ed25519');console.log('public base64:',k.publicKey.export({format:'der',type:'spki'}).toString('base64'));require('fs').writeFileSync(process.env.HOME+'/.lasu-approval-key.pem',k.privateKey.export({format:'pem',type:'pkcs8'}))\" and keep the printed private key file out of git.",
+  "schema": "lasu-approval-keys/v1",
+  "keys": {}
+}
