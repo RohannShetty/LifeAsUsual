@@ -1,0 +1,4 @@
+# Normalise line endings. Without this, a Windows checkout with
+# core.autocrlf=true makes every YAML workflow look modified and breaks any
+# test that matches multi-line workflow text.
+* text=auto eol=lf

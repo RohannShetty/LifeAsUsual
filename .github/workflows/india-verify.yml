@@ -23,68 +23,69 @@ jobs:
     name: Verify India edition
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout
-      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      with:
-        submodules: recursive
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          submodules: recursive
+          persist-credentials: false
 
-    - name: Set up Node
-      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-      with:
-        node-version: 22
-        cache: npm
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
 
-    - name: Install dependencies
-      run: npm ci
+      - name: Install dependencies
+        run: npm ci
 
-    - name: Verify immutable GitHub Actions references
-      run: >-
-        npm run verify:actions
-        && node --test tests/verify-actions-pinned.test.mjs
+      - name: Verify immutable GitHub Actions references
+        run: >-
+          npm run verify:actions
+          && node --test tests/verify-actions-pinned.test.mjs
 
-    - name: Validate India manifest and chapter data
-      run: npm run verify:india
+      - name: Validate India manifest and chapter data
+        run: npm run verify:india
 
-    - name: Type-check Astro project
-      run: npm run check
+      - name: Type-check Astro project
+        run: npm run check
 
-    - name: Verify locale review provenance
-      run: >-
-        npm run verify:locales -- --check
-        && node --experimental-strip-types
-        --test tests/verify-locales.test.mjs
+      - name: Verify locale review provenance
+        run: >-
+          npm run verify:locales -- --check
+          && node --experimental-strip-types
+          --test tests/verify-locales.test.mjs
 
-    # precheck already runs these gates through `npm run check`; the tests pin
-    # the behaviour so a weakened gate cannot pass unnoticed.
-    - name: Test review-status integrity guard
-      run: node --test tests/verify-review-integrity.test.mjs
+      # precheck already runs these gates through `npm run check`; the tests pin
+      # the behaviour so a weakened gate cannot pass unnoticed.
+      - name: Test review-status integrity guard
+        run: node --test tests/verify-review-integrity.test.mjs
 
-    - name: Verify every gate and gate test actually runs in CI
-      run: node --test tests/ci-gate-coverage.test.mjs
+      - name: Verify every gate and gate test actually runs in CI
+        run: node --test tests/ci-gate-coverage.test.mjs
 
-    - name: Verify delivery snapshots record terminal check results
-      run: node --test tests/delivery-snapshot.test.mjs
+      - name: Verify delivery snapshots record terminal check results
+        run: node --test tests/delivery-snapshot.test.mjs
 
-    - name: Build the site
-      run: npm run build
+      - name: Build the site
+        run: npm run build
 
-    - name: Test offline pack manifest and service worker
-      run: npm run test:sw
+      - name: Test offline pack manifest and service worker
+        run: npm run test:sw
 
-    - name: Verify sitemap and robots generation
-      run: node --test tests/build-sitemap.test.mjs
+      - name: Verify sitemap and robots generation
+        run: node --test tests/build-sitemap.test.mjs
 
-    - name: Verify social and search metadata on every built page
-      run: node --test tests/seo-metadata.test.mjs
+      - name: Verify social and search metadata on every built page
+        run: node --test tests/seo-metadata.test.mjs
 
-    - name: Check fragment links and duplicate anchor ids
-      run: npm run check:anchors && node --test tests/verify-anchors.test.mjs
+      - name: Check fragment links and duplicate anchor ids
+        run: npm run check:anchors && node --test tests/verify-anchors.test.mjs
 
-    - name: Scan every built page for source-edition terms
-      run: npm run scan:terms -- --final
+      - name: Scan every built page for source-edition terms
+        run: npm run scan:terms -- --final
 
-    - name: Install Playwright browsers
-      run: npx playwright install --with-deps chromium
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox webkit
 
-    - name: Run Playwright tests
-      run: npx playwright test
+      - name: Run Playwright tests
+        run: npx playwright test
