@@ -35,7 +35,7 @@ Targeted retrieval (`scripts/retrieve-slice.ts`): **15 attempts, 1 CONTEXTUAL ar
 
 ## 5. Next executable step
 
-PR #125 and PR #127 are now merged. After India verification and Pages deployment succeed on master `e7facc9`, run the seven INDIA_PUBLICATION claims through the shared locator-aware pipeline. The c5 52% statement is located in the abstract on PDF page 1; c6's one-week recovery outcomes are in Table 7 on page 10. This locator distinction does not validate c5's current phrase “on their first try”; adjudicate the paper's exact metric separately and keep both claims HELD until the evidence and challenge pass support any change.
+PR #125, PR #127, PR #128 and PR #129 are now merged. India verification and Pages deployment succeeded on `e7facc9`, and again on the later masters `6876c0f` and `e55fa6e`. Run the seven INDIA_PUBLICATION claims through the shared locator-aware pipeline. The c5 52% statement is located in the abstract on PDF page 1; c6's one-week recovery outcomes are in Table 7 on page 10. This locator distinction does not validate c5's current phrase “on their first try”; adjudicate the paper's exact metric separately and keep both claims HELD until the evidence and challenge pass support any change.
 
 ```bash
 npm run evidence:extract
