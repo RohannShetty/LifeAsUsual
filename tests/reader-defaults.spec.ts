@@ -41,7 +41,7 @@ test.describe('reader defaults', () => {
     expect(state.token).toBe('17.5px');
   });
 
-  test('reading progress and saved settings survive a reload at the shipped size', async ({ page }) => {
+  test('a saved text size and theme survive a reload', async ({ page }) => {
     await page.goto('/');
     await page.evaluate(
       ({ key, value }) => localStorage.setItem(key, JSON.stringify(value)),
@@ -49,8 +49,12 @@ test.describe('reader defaults', () => {
     );
     await page.reload();
     await page.waitForLoadState('load');
-    const size = await page.evaluate(() => getComputedStyle(document.body).fontSize);
-    expect(size, 'a saved Large choice must still apply').toBe('19.5px');
+    const applied = await page.evaluate(() => ({
+      size: getComputedStyle(document.body).fontSize,
+      theme: document.documentElement.getAttribute('data-theme'),
+    }));
+    expect(applied.size, 'a saved Large choice must still apply').toBe('19.5px');
+    expect(applied.theme).toBe('dark');
     await page.evaluate((key) => localStorage.removeItem(key), SETTINGS_KEY);
   });
 });
@@ -61,9 +65,9 @@ test.describe('heading order', () => {
       await page.goto(route);
       await page.waitForLoadState('load');
       const levels = await page.evaluate(() =>
-        [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')]
-          .filter((h) => (h as HTMLElement).getClientRects().length > 0)
-          .map((h) => Number(h.tagName[1]))
+        // Every heading in document order, including those inside
+        // content-visibility subtrees, which report no client rects.
+        [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => Number(h.tagName[1]))
       );
       const skips: string[] = [];
       let previous = 0;

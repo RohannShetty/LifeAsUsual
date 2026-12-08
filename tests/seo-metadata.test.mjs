@@ -70,13 +70,20 @@ test('the declared social card image exists in the build', () => {
 });
 
 test('no title is long enough to be cut in a result', () => {
-  // 65 characters is the practical cut. The brand suffix is dropped first, so a
-  // page name longer than that on its own is the only way to fail this.
+  // The rule has two halves, and both are checked:
+  //   1. No title passes 65 characters, the practical cut.
+  //   2. Any title past 60 characters carries no brand suffix, because
+  //      src/lib/seo.ts drops the suffix first and keeps the page name whole.
   const decode = (s) => s.replaceAll('&amp;', '&').replaceAll('&#39;', "'").replaceAll('&quot;', '"').replaceAll('&mdash;', '\u2014').replaceAll('&ndash;', '\u2013');
-  const overlong = pages
-    .map(({ route, html }) => ({ route, title: decode(html.match(/<title>([^<]*)<\/title>/i)?.[1] ?? '') }))
-    .filter((p) => p.title.length > 65);
-  assert.deepEqual(overlong, []);
+  const failures = [];
+  for (const { route, html } of pages) {
+    const title = decode(html.match(/<title>([^<]*)<\/title>/i)?.[1] ?? '');
+    if (title.length > 65) failures.push(`${route}: ${title.length} characters, "${title}"`);
+    if (title.length > 60 && title.includes(' - How To Live Better')) {
+      failures.push(`${route}: ${title.length} characters and still carries the brand suffix`);
+    }
+  }
+  assert.deepEqual(failures, []);
 });
 
 test('the home page declares one valid WebSite entity', () => {
