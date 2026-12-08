@@ -42,6 +42,7 @@ jobs:
         run: >-
           npm run verify:actions
           && node --test tests/verify-actions-pinned.test.mjs
+          && node --test tests/workflow-structure.test.mjs
 
       - name: Validate India manifest and chapter data
         run: npm run verify:india
