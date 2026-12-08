@@ -1,0 +1,51 @@
+{
+  "$comment": "Resolves the source identifiers that claim records cite. Each URL was opened and its content checked on checkedOn; an identifier with no entry here is an unresolvable citation. Add an entry only after reading the document.",
+  "schema": "india-first-source-registry/v1",
+  "sources": {
+    "i4c-ncrp": {
+      "title": "National Cyber Crime Reporting Portal (NCRP)",
+      "issuer": "Ministry of Home Affairs, Government of India",
+      "reference": "Public complaint portal for cybercrime. The landing page names the Ministry of Home Affairs and the 1930 helpline. It does not name I4C.",
+      "jurisdiction": "IN",
+      "url": "https://cybercrime.gov.in/",
+      "locator": "Landing page header and the Report Cyber Crime section",
+      "checkedOn": "2026-12-08"
+    },
+    "pib-2022": {
+      "title": "Prevention of Cyber Crimes (Press Release, PIB Delhi)",
+      "issuer": "Press Information Bureau, Ministry of Electronics & IT",
+      "reference": "Posted 27 July 2022",
+      "jurisdiction": "IN",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1845321",
+      "locator": "Body text on reporting cyber crime, which names the 1930 helpline and cybercrime.gov.in",
+      "checkedOn": "2026-12-08"
+    },
+    "rbi-2017": {
+      "title": "Customer Protection - Limiting Liability of Customers in Unauthorised Electronic Banking Transactions",
+      "issuer": "Reserve Bank of India",
+      "reference": "DBR.No.Leg.BC.78/09.07.005/2017-18, dated 6 July 2017",
+      "jurisdiction": "IN",
+      "url": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/NOTI1506072017.PDF",
+      "locator": "Circular header, the liability paragraphs and the customer-liability table",
+      "checkedOn": "2026-12-08"
+    },
+    "rbi-2026-directions": {
+      "title": "Reserve Bank of India (Local Area Banks - Responsible Business Conduct) Third Amendment Directions, 2026",
+      "issuer": "Reserve Bank of India",
+      "reference": "Amendment Directions read on 8 December 2026. The same family covers commercial banks at Id=13543 through rural co-operative banks at Id=13549.",
+      "jurisdiction": "IN",
+      "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13546&Mode=0",
+      "locator": "Definition 4(15A), applicability clause (2), and section AA.5 with annexes AAI and ABI",
+      "checkedOn": "2026-12-08"
+    },
+    "rbi-2026-press": {
+      "title": "RBI issues Amendment Directions on Responsible Business Conduct (Press Release 2026-2027/533)",
+      "issuer": "Reserve Bank of India",
+      "reference": "Press release dated 24 June 2026, which announces an effective date of 1 January 2027",
+      "jurisdiction": "IN",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63011",
+      "locator": "Paragraph 1, which describes the draft proposals, and paragraph 2 with the linked Amendment Directions",
+      "checkedOn": "2026-12-08"
+    }
+  }
+}
