@@ -83,17 +83,14 @@ test.describe('this engine renders and responds', () => {
   test('a tip card opens its notes fold', async ({ page, browserName }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/chapters/01-do-not-die-early/');
-    // 765 tip cards are behind content-visibility, so walk down to the first one.
-    await page.evaluate(async () => {
-      const step = Math.max(320, window.innerHeight - 120);
-      for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
-        window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
-        await new Promise((r) => requestAnimationFrame(() => r(null)));
-      }
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    });
-    const toggle = page.locator('.notes-toggle').first();
-    await expect(toggle, `${browserName} notes toggle`).toBeVisible();
+    // Tip cards sit behind content-visibility. Scrolling the inner toggle into
+    // view does not work in WebKit because the subtree is not rendered yet, so
+    // scroll the card that owns the toggle.
+    const card = page.locator('.tip-card').first();
+    await card.scrollIntoViewIfNeeded();
+    const toggle = card.locator('.notes-toggle').first();
+    await expect(toggle, `${browserName} notes toggle in the DOM`).toBeAttached();
+    await expect(toggle, `${browserName} notes toggle`).toBeVisible({ timeout: 45000 });
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');

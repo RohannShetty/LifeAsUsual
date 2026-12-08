@@ -85,7 +85,8 @@ const jsonLd = structuredData ?? (pageType === 'home'
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={shareImageUrl} />
     {jsonLd && (
-      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+      // Escaping `<` keeps a title or description from closing the script tag.
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
     )}
 
     <!-- Apply saved theme before first paint (no flash) -->
