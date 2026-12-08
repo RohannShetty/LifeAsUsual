@@ -10,9 +10,3 @@ rules:
   comments:
     min-spaces-from-content: 1
   comments-indentation: false
-  # All five workflows put a step sequence at the same indent as its `steps:`
-  # key. The layout is valid YAML and has been reviewed in five separate pull
-  # requests. Reindenting it would touch every line of files that carry pinned
-  # action SHAs, so the convention is declared here instead of rewritten.
-  indentation:
-    indent-sequences: false

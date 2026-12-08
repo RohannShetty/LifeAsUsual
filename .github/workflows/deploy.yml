@@ -2,13 +2,11 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [ master ]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
@@ -46,6 +44,11 @@ jobs:
 
   deploy:
     if: github.ref == 'refs/heads/master'
+    # Only the deploy job needs these. Granting them workflow-wide would give
+    # the build job write access to Pages it never uses.
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
