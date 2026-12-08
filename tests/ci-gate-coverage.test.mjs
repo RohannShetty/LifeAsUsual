@@ -47,8 +47,20 @@ test('every fail-closed gate declared by precheck runs in CI', () => {
 test('every node:test file is executed by CI', () => {
   const files = fs.readdirSync(path.join(root, 'tests')).filter((name) => name.endsWith('.test.mjs'));
   assert.ok(files.length > 0, 'no node:test files found; the guard cannot work');
-  const missing = files.filter((name) => !executedInCi.includes('tests/' + name));
+  const missing = files.filter((name) => !referencesTestFile(executedInCi, name));
   assert.deepEqual(missing, [], 'node:test files no workflow executes');
+});
+
+// A trailing-suffix lookalike such as tests/x.test.mjs.bak is a different file.
+function referencesTestFile(text, name) {
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp('tests/' + escaped + '(?![\\w.-])').test(text);
+}
+
+test('a lookalike test file name is not counted as executed', () => {
+  assert.equal(referencesTestFile('node --test tests/a.test.mjs', 'a.test.mjs'), true);
+  assert.equal(referencesTestFile('node --test tests/a.test.mjs.bak', 'a.test.mjs'), false);
+  assert.equal(referencesTestFile('node --test tests/ba.test.mjs', 'a.test.mjs'), false);
 });
 
 // A gate that runs but may not fail is not fail-closed.

@@ -3,8 +3,7 @@
 // silently reports editorial acceptance that never happened.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeInventory } from '../scripts/india-first-audit.mjs';
-
+import { asCsv, makeInventory } from '../scripts/india-first-audit.mjs';
 const original = [{ chapter: 7, slug: 'living-with-no-money', title: 'Legacy', tips: [{ id: '7-1', tip: 1, title: 'Old' }] }];
 const current = [{ chapter: 7, slug: 'living-with-no-money', title: 'India edition', tips: [{ id: '7-1', tip: 1, title: 'India has no national unemployment insurance', tags: { scope: 'Money', audience: [] }, sources: 'ESIC <https://esic.gov.in/>', reviewStatus: 'source-checked', evidenceGrade: 'A' }] }];
 const manifest = { chapters: { 7: { tier: 'A', humanReview: 'pending', verifiedAt: '2026-10-21' } } };
@@ -42,4 +41,21 @@ test('a proposed disposition cannot carry an approver', () => {
 
 test('a proposed disposition still requires a rationale and an author', () => {
   assert.throws(() => decide({ disposition: 'PROPOSED_KEEP', author: 'R. Editor' }), /rationale/);
+});
+
+test('an unassessed tip cannot carry an owner approver', () => {
+  assert.throws(
+    () => decide({ disposition: 'UNASSESSED', approvedBy: 'A. Human' }),
+    /Unassessed tip must not record an owner approver/,
+  );
+});
+
+test('the CSV records the owner approver for an approved disposition', () => {
+  const report = makeInventory(original, current, manifest, {
+    '7-1': { disposition: 'KEEP', rationale: 'Looks fine.', author: 'R. Editor', approvedBy: 'A. Human' },
+  });
+  assert.equal(report.rows[0].owner_approver, 'A. Human');
+  const header = asCsv(report).split('\n')[0].split(',');
+  assert.ok(header.includes('owner_approver'));
+  assert.match(asCsv(report), /,A\. Human,/);
 });
