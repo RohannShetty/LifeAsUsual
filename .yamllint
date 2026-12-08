@@ -1,0 +1,12 @@
+# Workflow files pin every third-party action to a 40-character commit SHA and
+# keep a human-readable version comment on the same line, because
+# scripts/verify-actions-pinned.mjs requires both in one line. That line alone
+# reaches 82 columns, so the 80-column default cannot hold here.
+extends: default
+
+rules:
+  line-length:
+    max: 100
+  comments:
+    min-spaces-from-content: 1
+  comments-indentation: false
