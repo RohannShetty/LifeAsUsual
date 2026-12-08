@@ -31,3 +31,17 @@ Keep inherited source IDs, public anchors, attribution, reading progress and the
 - The approved target also includes usable problem journeys, all 36 state/UT coverage statuses, selective offline PWA, audio, checklists, corrections, accessible mobile UX, a researched new identity and independent funding. A schema, draft or green build alone does not complete those gates.
 
 When older BRIEF/PLAN/editor rules conflict with the approved India-first roadmap, document and reconcile the conflict rather than reverting to the old English-only translation product.
+
+## Writing standard
+
+All text in this repository and all chat replies use ASD-STE100 Simplified Technical English. Load the `asd-ste100` skill before writing or editing prose.
+
+- Use **Strict** mode for instructions, error messages, gate output, safety text, and inter-agent briefs.
+- Use **STE-flavored** mode for plans, ledgers, PR bodies, commit messages, and explanatory prose.
+- Keep sentences under 20 words in instructions and under 25 words in descriptions. Write one instruction per sentence.
+- Write in active voice and simple tenses. Do not use semicolons. Do not use marketing adjectives.
+- Use one term for one thing across a document. Do not rotate synonyms for the same action.
+- Keep every hedge and scope qualifier. A shorter sentence that turns a hedge into a fact is a new claim, not an edit.
+- Run the structural rule linter: `python ~/.agents/skills/asd-ste100/scripts/ste-lint.py <file>`. Treat lexical rules as direction, not proof, because the skill does not ship the ASD dictionary.
+
+Quote the standard only where it changes the text. Do not claim dictionary compliance that the linter cannot verify.

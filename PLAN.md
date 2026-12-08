@@ -1,7 +1,7 @@
 # LifeAsUsual — India-First Product Completion Plan (P0–P9)
 
 > **Status:** ACTIVE DELIVERY PLAN, not a claim of completion  
-> **Plan revision:** 2026-12-01 · baseline refreshed after Phase 2E/2F trust, locale and source-provenance integration; refresh at each agent run  
+> **Plan revision:** 2026-12-03 · baseline refreshed after exact-claim pipeline integration; refresh at each agent run  
 > **Repository:** https://github.com/RohannShetty/LifeAsUsual  
 > **Canonical goal:** https://github.com/RohannShetty/LifeAsUsual/issues/4  
 > **Approved roadmap:** `docs/india-first-roadmap.md`  
@@ -144,6 +144,26 @@ Where earlier wording in this file conflicts with these, this block wins: P0's p
 - **Product (this cycle, unmerged):** selective offline content packs — `data/offline-packs.json` (2 packs, existing routes only), pack-aware `public/sw.js` (on-demand `CACHE_PACK`, quota/partial-failure honesty, pack-after-shell ordering), pack UI on `/offline/` with build-time stale warnings, `src/lib/offline-packs.ts` pure manifest/staleness logic, Playwright + node-test coverage. Performance baseline re-measured under matching conditions (localhost variance noted, no budgets claimed).
 - **PR74/75:** #74 head `48d5376`, merge-base `4dd52d7` — does not include master, needs rebase + qualified finance/legal review; stays draft. #75 CONFLICTING (base `53f616b`); conflict analysis recorded (branch tip 13-13 vs master's equivalent rewrite; CSV/tests regenerate from reconciled data), untouched pending qualified medical review. Stray ch5 branch untouched.
 - **Release status:** unchanged — no P0–P9 gate closed, epic open, public promotion not authorized.
+
+### 0.2j Integration snapshot — 5 December 2026 (Phase 2F integration after #129; refresh before changing checkboxes)
+
+- **Current master:** `e55fa6eb3a8bdfee4e52bbb16fc2532bd21e59df` (`e55fa6e`), created by merging PR #129. Its parent `6876c0f` merged PR #128.
+- **PR #128:** exact PR head `6f24267` passed India verification [47535016976](https://github.com/RohannShetty/LifeAsUsual/actions/runs/47535016976) and was squash-merged as `6876c0f`. It runs the `verify-review-integrity` and fragment-anchor gate regression tests in CI and adds `tests/ci-gate-coverage.test.mjs`, which resolves workflow steps through npm's `pre<name>` chain and script bodies, then asserts that every `precheck` gate is reached, that every `node:test` file is executed, and that no gate is made non-blocking. The gates themselves already ran in CI through `npm run check` → `precheck`; it was their tests that ran nowhere.
+- **PR #129:** exact PR head `ee69dcf` passed India verification [47537824652](https://github.com/RohannShetty/LifeAsUsual/actions/runs/47537824652) and the inventory workflow [47537824636](https://github.com/RohannShetty/LifeAsUsual/actions/runs/47537824636), and was squash-merged as `e55fa6e`. `scripts/india-first-audit.mjs` now refuses a disposition outside `PROPOSED_*` unless a human is acting, because `editorialProgressSummary` derives owner approval as `total - unassessed - proposed`. All 92 decisions carried `author: "editorial source audit (agent), owner sign-off pending"`, so changing a prefix from `PROPOSED_KEEP` to `KEEP` would have reported owner-approved editorial acceptance no human gave. `reviewer_identity` and `reviewer_approval` keep their meaning (qualified review), so editorial acceptance and qualified review stay separate axes.
+- **Post-merge master checks (`e55fa6e`):** India verification [47538616675](https://github.com/RohannShetty/LifeAsUsual/actions/runs/47538616675), Pages deployment [47538616685](https://github.com/RohannShetty/LifeAsUsual/actions/runs/47538616685) and the editorial inventory workflow [47538616723](https://github.com/RohannShetty/LifeAsUsual/actions/runs/47538616723) all succeeded. Production `/`, `/chapters/`, `/guides/` and `/offline/` returned HTTP 200.
+- **Earlier master checks (`e7facc9`):** the runs that were unresolved at the previous snapshot finished successfully — India verification [46955501245](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46955501245) and Pages deployment [46955501480](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46955501480). This supersedes the earlier instruction to re-check them.
+- **Dependency audit:** no newer run than [46713323920](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46713323920) on `9985996`. #128 and #129 changed no dependency manifest, lockfile, audit script or workflow dependency, so the dependency tree is unchanged. Do not describe it as a fresh audit on `e55fa6e`.
+- **Merged since the previous Phase 2F start:** #119 (`6167957`), #120 (`b54f1da`), #121 (`e418d01`), #122 (`68b6e87`), #123 (`53bc848`), #124 (`9985996`), #125 (`8f4d669`), #127 (`e7facc9`), #128 (`6876c0f`) and #129 (`e55fa6e`).
+- **Editorial inventory:** 765 inherited IDs; 673 UNASSESSED; 92 proposed dispositions (73 `PROPOSED_REWRITE`, 8 `PROPOSED_KEEP`, 11 `PROPOSED_HOLD`); 0 owner-approved. Chapter 5 has 0 unassessed tips after batch 06, but its 30 dispositions remain proposals, not approvals. The new audit control stops automation approving a disposition; it does not turn any existing proposal into an approval.
+- **Evidence:** Chapter 14 account-security (14-1/14-2) remains 7/7 HELD. No new retrieval or challenge run has been produced. c5's reader-facing phrase “on their first try” is not validated merely by correcting its locator: the abstract says 52% of legitimate users failed to sign in, while Table 7 separates same-session and within-one-week outcomes. Challenge and editorial adjudication must resolve the exact metric before any wording or status change. The study is Google data, not India-population evidence.
+- **Next evidence task:** run only the seven exact account-security claim IDs through extraction, locator-aware retrieval and adversarial challenge. Inspect every passage, locator, hash, source relationship and challenge result; keep unsupported claims HELD. Do not rerun batches 03/04 until their source candidate sets are materially improved.
+- **Documentation refresh:** this snapshot supersedes the 3 December one and records the state after #129. Every run it cites has a terminal conclusion. `tests/delivery-snapshot.test.mjs` now fails if a newly committed snapshot describes a check as still running.
+- **Locales:** en-IN is the source bundle; hi-IN and mr-IN are machine-drafted and unreviewed. The UI bundle has 25 keys (17 used, 7 orphaned); 0/34 chapters and 0/765 tips are translated; audio tracks: 0.
+- **Offline/checklists:** all three shipped packs remain ineligible for download; the checklist registry is empty. Offline asset and service-worker suites run in CI, but no real-device acceptance exists. Every Android device row remains pending.
+- **Open high-risk drafts:** PR #74 remains draft on an older base pending qualified independent financial/legal review. PR #75 remains draft and divergent; leave it untouched pending safe conflict resolution and qualified medical review.
+- **Release:** no P0–P9 acceptance gate is closed. Epic #4 remains OPEN; public promotion is not authorized.
+
+**Snapshot semantics:** this records the master after #129 integration. Do not close checkboxes from this snapshot; only update them when their full acceptance evidence exists.
 
 ### 0.3 How this file was integrated
 
@@ -633,26 +653,45 @@ Also use script-specific unit tests, source checks, performance/accessibility to
 
 **Preferred immediate sequence:**
 
-1. Keep the exact master baseline current from §0.2i. Reconfirm the merged SHA's India verification and deployment; the latest known master is `b54f1da`, Pages deployment [46704943949](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46704943949) is green, and the post-merge India Playwright verification [46704943976](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46704943976) was still in progress at the snapshot.
-2. Preserve draft PR #74 despite its green exact-head inventory and Playwright checks. Do not merge it while the high-risk EPF/EPS content lacks qualified independent financial/legal review and the statutory text remains available only through third-party PDF mirrors; preserve `PROPOSED_REWRITE`, `reviewer_approval: NONE` and `HOLD`.
-3. Continue the P1 severity queue and the Chapter 7 job-loss journey. Recheck every benefit against current scheme text and effective dates; distinguish Board approval from an operative notification.
-4. Continue P0.3 real-device touch/visual QA, P0.4 security residual hardening and P0.5 qualified review preparation without blocking unrelated work.
-5. Reconcile the upstream source delta and Chapter 4 D1–D7 owner decisions; keep recommendations separate from decisions and do not reask settled product questions.
-6. Continue P2–P9: claim-level publication gates, equal first-class discovery, verified jurisdiction pilots, reviewed locale journeys, selective offline packs/checklists/audio, correction operations and release evidence.
+1. Re-check post-merge India verification [46955501245](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46955501245) and Pages deployment [46955501480](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46955501480) for exact master `e7facc9`. Fix any actual failure before using the new baseline. The parent `8f4d669` passed both checks; the new merge must be verified independently.
+2. Run the seven exact Chapter 14 account-security claims through the now-merged extraction, locator-aware retrieval and adversarial challenge pipeline. Do not run broad batches or use the older slice driver. The exact command and acceptance checks are in §4.
+3. Inspect the seven results claim by claim: exact source URL, registered page/section, extracted passage, content hash, source relationship, jurisdiction/scope and adversarial outcome. An abstract, HTTP 200, candidate relationship or keyword match is not passage verification. Keep all unsupported/uncertain claims HELD; do not change wording or publish from retrieval alone.
+4. Keep [PR #126](https://github.com/RohannShetty/LifeAsUsual/pull/126) draft until its rebased exact head passes CI and the plan/ledger are checked against the then-current master. It is documentation only and does not block the account-security evidence run.
+5. Do not repeat batch 03/04 retrieval until source-register enrichment materially changes their candidate sets. Do not rerun Chapter 5 or the travel slice simply to increase processed counts.
+6. Keep [PR #74](https://github.com/RohannShetty/LifeAsUsual/pull/74) draft pending qualified independent financial/legal review. Keep [PR #75](https://github.com/RohannShetty/LifeAsUsual/pull/75) untouched while its conflict remains unresolved and qualified medical review is absent.
+7. Continue unblocked P1 editorial and product work without changing the status of the unsubmitted Chapter 5 batch-05 branch, specialist dependencies, locale review, checklist approval or physical-device evidence.
+8. Keep P0–P9 open until each complete acceptance gate is evidenced. No branch/CI result substitutes for professional review, owner approval or real-device observation.
 
 **Checkpoint after each PR:** produce concise `Completed | Verified SHAs/CI | Risks | Blockers (owner vs external) | Next unblocked task`. Where an agent session ends, leave the exact next branch, issue, command and blocker as a durable handoff. **Do not claim background or continuous work that the current harness cannot actually perform.**
 
 ## 4. First executable task for the next agent session
 
-**Task:** continue from current master `b54f1da5128e4ff32327c65efd6e91b8220fb420`; do not assume the previous snapshot or re-ask already-approved product decisions.
+**Task:** complete the seven-claim Chapter 14 account-security evidence slice from master `e7facc9`. Do not re-ask approved product decisions or rerun unrelated batches.
 
-1. The post-merge India edition verification [46704943976](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46704943976) for `b54f1da` concluded successfully and the GitHub Pages deployment [46704943949](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46704943949) is green; `b54f1da` is the verified baseline. Re-check both before relying on this snapshot.
-2. Merge this plan/ledger refresh (#119) only after its exact-head India verification passes; it is documentation and changes no gate. #117, #118 and #120 are merged and were verified at their exact heads (#117 [46675021240](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46675021240), #118 [46674873544](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46674873544), #120 [46703125746](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46703125746)).
-3. Keep PR #74 draft pending qualified independent financial/legal review; PR #75 stays draft until the medical-source conflict is resolved safely and qualified medical review exists. Green CI does not satisfy either professional-review gate.
-4. Continue Chapter 14 evidence work only through the repository retrieval/artifact/challenge pipeline. Retrieval now enforces a registered HTML section path and a registered PDF page as hard locators, so a matching paragraph elsewhere on the page cannot satisfy a locator; keep 14-1/14-2 at 7/7 HELD until exact passage artifacts, challenge/adjudication and the required review rules are satisfied. Do not manufacture retrieval artifacts or verdicts from manual notes.
-5. Perform physical Android touch, offline, quota/revocation and eligible low/medium-risk pack acceptance. The high-risk fraud guide is not a valid successful-download test while it remains specialist-held. No device gate has verified evidence yet; `reports/product/real-device-acceptance.md` is a plan with unfilled sign-off cells.
-6. Phase 2F queue, in this order unless master breaks: chapter-5 disposition batches (30 tips were undecided at the start of this run), wire the existing `tests/sw-offline-assets.test.mjs` pack-cache suite into CI plus a pack-manifest completeness test, Hindi/Marathi coverage inventory, and the qualified-review sourcing brief. A triage row, a green build or a new test does not close an editorial or release gate.
-7. Continue unblocked P0–P9 work without closing any gate early. Domain/brand selection, payments authorization, qualified professional review and real-device evidence remain owner/external actions. Record exact SHAs, run URLs and unresolved risks in this plan and issue #23.
+### Preconditions
+
+1. Confirm `origin/master` is `e7facc9e239c4366407654a6352bd532684816f7` or a later verified descendant.
+2. Confirm India verification [46955501245](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46955501245) and Pages deployment [46955501480](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46955501480) succeeded on `e7facc9`. If either failed, fix the actual failure first.
+3. Confirm PR #127's merged locator record is present: c5 uses the abstract on PDF page 1; c6 uses Table 7 on PDF page 10. Both remain `qualification-candidate`, not verified support.
+4. Use a repository-capable runner with a clean checkout. The GitHub connector alone can inspect and manage GitHub resources but does not provide a local repository shell or arbitrary workflow-dispatch action; if no repo-capable runner is attached, stop without manufacturing artifacts and record that exact blocker.
+
+### Exact run
+
+```bash
+npm run evidence:extract
+npm run evidence:retrieve -- --claim-ids=14-1:india:118735b7:c1,14-1:india:118735b7:c2,14-1:india:118735b7:c3,14-1:india:118735b7:c4,14-1:india:118735b7:c5,14-1:india:118735b7:c6,14-2:india:04035c6d:c1
+npm run evidence:challenge -- --claim-ids=14-1:india:118735b7:c1,14-1:india:118735b7:c2,14-1:india:118735b7:c3,14-1:india:118735b7:c4,14-1:india:118735b7:c5,14-1:india:118735b7:c6,14-2:india:04035c6d:c1 --label=account-security-14
+```
+
+### Acceptance and safety checks
+
+- Exactly the seven requested claim IDs are processed once; no stale artifacts/attempts survive for a processed claim with zero results.
+- Inspect each artifact's URL, registered locator, exact passage, SHA-256, content type, source relationship, jurisdiction and applicability.
+- Inspect the independent challenge record and its source evidence for each claim. Do not infer a challenge pass from retrieval success.
+- Keep every claim HELD unless direct passage evidence, scope, freshness and the applicable challenge/review rules support a different status. The Google paper is an international Google cohort, not an India population estimate.
+- Specifically adjudicate whether c5's phrase “on their first try” matches the paper's defined measure. Do not silently rewrite it or use the locator fix as approval.
+- Do not publish a route, checklist, offline pack or reader-facing wording from this run. Record the result and remaining holds in the evidence report and epic.
+- Do not rerun batch 03/04 until the enrichment register changes the relevant candidates.
 
 **STOP CONDITIONS:** actual owner authorization/credentials are required, a required qualified reviewer is unavailable, source passages cannot be verified, or all acceptance evidence is complete. One blocked content item is not a reason to stop unrelated safe engineering or research.
 
