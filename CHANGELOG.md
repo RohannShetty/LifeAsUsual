@@ -69,8 +69,9 @@ Nothing a reader opens moved, and no URL, legacy id, saved progress or attributi
 ### Fixed
 
 - Every page reflowed after first paint. Measured with Chromium at 1280x900 on the deployed site:
-  the fraud guide moved from CLS 0.328 to 0.138, `/checklists/` from 0.071 to 0.002, `/progress/`
-  from 0.044 to 0.048 and `/` stayed at 0.027 (#142).
+  the fraud guide moved from CLS 0.328 to a spread of 0.137, 0.204 and 0.204 across three runs.
+  `/checklists/` moved from 0.071 to 0.002, `/progress/` from 0.044 to 0.048 and `/` stayed at 0.027
+  (#142). The remaining shift is tracked in #149.
 - `/picks/` rendered `<h1>` then `<h3>`, which skips a level (#142).
 - The bubble dismiss button measured 16x12 CSS px. It is 24x24 now (#142).
 - The fraud guide checklist control measured 22x22. It is 24x24 now (#142).
@@ -113,9 +114,11 @@ npx playwright test                  1260 pass, plus 57 cross-engine
 crawl of 56 deployed routes          56 x HTTP 200, 0 console errors, 0 failed requests
 ```
 
-Known residual: the fraud guide keeps CLS 0.138 from a one-line difference between the Georgia
-stand-in and Literata. `/explore/` takes about 8 seconds to DOMContentLoaded in Firefox, against
-about 1 second in Chromium.
+Known residual: the fraud guide keeps CLS between 0.137 and 0.204 across three runs, from a one-line
+difference between the Georgia stand-in and Literata. Chapter 08 of the law and property chapter is
+bimodal, at 0.000, 0.231 and 0.241, and shifts the whole article when it does shift. Both stay above
+the 0.1 good threshold and are tracked in #149. `/explore/` takes about 8 seconds to DOMContentLoaded
+in Firefox, against about 1 second in Chromium.
 
 ---
 

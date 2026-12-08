@@ -50,18 +50,19 @@ deployed crawl, 56 routes           56 x 200, 0 console errors, 0 failed request
 npm audit --omit=dev                0 vulnerabilities
 ```
 
-Measured Core Web Vitals after the change, Chromium at 1280x900, local preview of the release build:
+Measured Core Web Vitals after the change, Chromium at 1280x900. The three CLS figures below come from three runs each against the deployed release, because one run is not enough: the spread is the signal.
 
-| Route | LCP | CLS |
+| Route | LCP | CLS across three runs |
 | --- | ---: | ---: |
 | `/` | 1.3 s cold, 0.6 s warm | 0.027 |
-| `/help/report-financial-cyber-fraud/` | 0.62 s | 0.138 |
+| `/help/report-financial-cyber-fraud/` | 0.62 s | 0.137, 0.204, 0.204 |
+| `/chapters/08-law-and-property-safety/` | 0.89 s | 0.000, 0.231, 0.241 |
 | `/checklists/` | 0.55 s | 0.002 |
 | `/progress/` | 0.93 s | 0.048 |
 
 ## Known limitations
 
-- The fraud guide keeps CLS 0.138 from a one-line difference between the Georgia stand-in and Literata. Removing it needs either `font-display: optional`, which drops the reading typeface on a first visit, or a preloaded 85 KB serif face, which blocks the critical path. Both cost more than the residual.
+- The fraud guide keeps CLS between 0.137 and 0.204 from a one-line difference between the Georgia stand-in and Literata. Chapter 08 is bimodal: no shift, or about 0.23 on the whole article. Both stay above the 0.1 good threshold. Removing them needs either `font-display: optional`, which drops the reading typeface on a first visit, or a preloaded 85 KB serif face, which blocks the critical path. Both cost more than the residual, so the gap is tracked as issue #149 instead of being closed here.
 - `/explore/` takes about 8 seconds to DOMContentLoaded in Firefox, against about 1 second in Chromium. It parses 765 cards. This release records the figure and does not fix it.
 - Zero of 34 chapters and zero of 765 tips are translated. Hindi and Marathi remain unreviewed machine drafts.
 - 661 of 765 tips have no editorial decision. 43 published routes carry a dated exemption instead of a claim-level assessment.
