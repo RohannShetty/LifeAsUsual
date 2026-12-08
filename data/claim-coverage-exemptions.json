@@ -1,0 +1,265 @@
+{
+  "$comment": "Frozen inventory of published routes that carry no claim-level assessment. Every entry states why. The count is frozen so growth needs a deliberate edit. qualifiedReview stays false until a qualified independent reviewer covers the route.",
+  "schema": "india-first-claim-coverage/v1",
+  "expectedExemptions": 43,
+  "exemptions": [
+    {
+      "route": "/chapters/01-do-not-die-early/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/02-do-not-die-slowly/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/03-do-not-waste-energy/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/04-do-not-waste-time/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/05-do-not-waste-money/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/06-the-negative-list/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/07-living-with-no-money/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/08-law-and-property-safety/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/09-everyday-legal-red-lines/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/10-dating-and-marriage/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/11-red-lines-for-developers/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/12-starting-a-business/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/13-emergencies-what-to-do-first/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/14-accounts-and-information-security/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/15-renting-and-buying-housing/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/16-living-with-chronic-disease/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/17-elderly-at-home/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/18-is-having-kids-worth-it/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/19-employment-and-work-injury/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/20-newborn-care/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/21-travel-and-abroad-safety/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/22-how-to-relax/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/23-which-skills-to-learn/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/24-navigating-healthcare/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/25-after-someone-dies/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/26-building-a-website-or-platform/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/27-pregnancy-and-childbirth/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/28-do-not-ruin-health-for-looks/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/29-after-a-major-blow/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/30-school-age-kids/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/31-paths-after-eighteen/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/32-studying-abroad/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/33-living-with-disability/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/chapters/34-safe-home-medications/",
+      "reason": "AI-labelled draft. No claim-level assessment record exists for this inherited route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/guides/what-to-do-first-after-being-laid-off/",
+      "reason": "Inherited guide published unverified. No claim-level assessment record exists for this route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/guides/after-chronic-illness-diagnosis/",
+      "reason": "Inherited guide published unverified. No claim-level assessment record exists for this route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/guides/checklist-before-and-after-childbirth/",
+      "reason": "Inherited guide published unverified. No claim-level assessment record exists for this route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/guides/home-emergency-equipment-checklist/",
+      "reason": "Inherited guide published unverified. No claim-level assessment record exists for this route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/guides/before-changing-jobs-or-cities/",
+      "reason": "Inherited guide published unverified. No claim-level assessment record exists for this route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/guides/circadian-rhythm-and-night-shifts/",
+      "reason": "Inherited guide published unverified. No claim-level assessment record exists for this route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/guides/is-marriage-worth-it/",
+      "reason": "Inherited guide published unverified. No claim-level assessment record exists for this route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/guides/licenses-for-building-a-platform/",
+      "reason": "Inherited guide published unverified. No claim-level assessment record exists for this route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    },
+    {
+      "route": "/guides/should-you-stop-for-a-stranger-in-trouble/",
+      "reason": "Inherited guide published unverified. No claim-level assessment record exists for this route yet.",
+      "recordedOn": "2026-12-08",
+      "qualifiedReview": false
+    }
+  ]
+}
