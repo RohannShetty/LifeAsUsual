@@ -1,7 +1,7 @@
 {
   "name": "howtolivebetter",
   "type": "module",
-  "version": "2.8.1",
+  "version": "3.0.0",
   "scripts": {
     "precheck": "tsx scripts/build-india-data.ts && tsx scripts/verify-india.ts && npm run verify:actions && npm run verify:instructions && npm run verify:review-integrity && npm run verify:checklists && npm run verify:audio && npm run verify:locales -- --check",
     "predev": "tsx scripts/build-india-data.ts && tsx scripts/verify-india.ts",
