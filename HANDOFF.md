@@ -1,5 +1,9 @@
 # HANDOFF — 2026-10-31 · v2.7.0 "Monsoon Ornaments"
 
+> **Newest handoff: 2026-12-08**, at [`docs/delivery/handoff-2026-12-08.md`](docs/delivery/handoff-2026-12-08.md).
+> It records the Phase 2F trust controls, the current master, the known issues and the learnings.
+> Read it before this file.
+
 > **Latest release: v2.8.0 (2026-11-17), "One door, memory loop, reading shell"** — see
 > `CHANGELOG.md` [2.8.0] and PR #22 (merged as `6544d16`). The body below describes the v2.7.0 state; its
 > "unpushed" and "open" notes are historical.
