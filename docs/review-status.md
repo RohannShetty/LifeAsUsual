@@ -31,6 +31,13 @@ professional approval.
   a large source count never changes a review status. Only
   `scripts/india-mark-verified.ts` moves a chapter to `source-checked`, and it
   refuses to run without a PASS verdict in the chapter report.
+- CI runs the gates and their regression tests. `india-verify.yml` runs
+  `npm run check`, which triggers npm's `precheck` lifecycle, so every gate in
+  `precheck` executes. It also runs `tests/verify-review-integrity.test.mjs`,
+  `tests/verify-anchors.test.mjs` and `tests/ci-gate-coverage.test.mjs`. That
+  last guard fails when a `precheck` gate is unreachable from any workflow, when
+  a `node:test` file is executed by none of them, or when a gate is made
+  non-blocking with `continue-on-error` or a trailing `|| true`.
 
 ## Migration
 
