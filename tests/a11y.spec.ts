@@ -9,6 +9,7 @@ const PAGES = [
   { name: 'guide detail', path: '/guides/what-to-do-first-after-being-laid-off/' },
   { name: 'cyber-fraud guide', path: '/help/report-financial-cyber-fraud/' },
   { name: 'progress', path: '/progress/' },
+  { name: 'picks', path: '/picks/' },
   { name: 'india status', path: '/india/' },
 ];
 

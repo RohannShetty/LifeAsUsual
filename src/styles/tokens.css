@@ -44,13 +44,18 @@
   --glass-sat-card: 118%;
 
   /* Typography */
-  --font-serif: "Literata", Georgia, serif;
-  --font-sans: "Mukta", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  /* --font-serif-default is the reading stack the settings script restores;
+     it exists so the script cannot drift from this declaration. */
+  --font-serif-default: "Literata", "Literata Fallback", Georgia, serif;
+  --font-serif: var(--font-serif-default);
+  --font-sans: "Mukta", "Mukta Fallback", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-comic: "Lilita One", cursive, sans-serif;
   --font-display: var(--font-sans);
   --font-body: var(--font-serif);
 
-  --text-body-size: 17px;
+  /* Must equal the "Standard" value in SettingsSheet: a mismatch reflows every
+     page after the settings script runs. tests/reader-defaults.spec.ts pins it. */
+  --text-body-size: 17.5px;
   --text-body-lh: 1.7;
   --text-measure: 62ch;
 
