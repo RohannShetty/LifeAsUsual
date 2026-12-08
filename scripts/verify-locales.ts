@@ -115,6 +115,23 @@ export function summarizeUsage(keys: string[], usage: KeyUsage): UsageSummary {
   return { swapped, directOnly, orphaned };
 }
 
+/**
+ * Keys that src/ references but the registry does not define.
+ *
+ * The DOM swap skips an undefined key without a word, so a typo in
+ * data-locale-key leaves English text in a translated UI and nothing fails.
+ */
+export function unknownReferencedKeys(keys: string[], usage: KeyUsage): string[] {
+  const known = new Set(keys);
+  const referenced = new Set<string>([
+    ...usage.dom.keys(),
+    ...usage.aria.keys(),
+    ...usage.nav,
+    ...usage.direct.keys(),
+  ]);
+  return [...referenced].filter((key) => !known.has(key)).sort();
+}
+
 export function countCorpus(dir: string): CorpusCount {
   if (!fs.existsSync(dir)) return { chapters: 0, tips: 0 };
   let chapters = 0;
@@ -251,6 +268,15 @@ function main(): void {
     process.exitCode = 1;
     return;
   }
+  const keys = Object.keys(registry.locales[SOURCE_LOCALE].strings);
+  const usage = collectKeyUsage();
+  const unknown = unknownReferencedKeys(keys, usage);
+  if (unknown.length > 0) {
+    console.error("Locale UI references keys that the registry does not define:");
+    for (const key of unknown) console.error(" - " + key);
+    process.exitCode = 1;
+    return;
+  }
   const report = buildCoverageReport(registry);
   if (process.argv.includes("--check")) {
     const committed = fs.existsSync(REPORT_PATH) ? fs.readFileSync(REPORT_PATH, "utf8").replace(/\r\n/g, "\n") : null;
@@ -269,13 +295,12 @@ function main(): void {
   }
   fs.mkdirSync(path.dirname(REPORT_PATH), { recursive: true });
   fs.writeFileSync(REPORT_PATH, report, "utf8");
-  const keys = Object.keys(registry.locales[SOURCE_LOCALE].strings);
   console.log("Locale registry verified: " + SUPPORTED_LOCALES.length + " locales, " + keys.length + " keys each");
   for (const locale of SUPPORTED_LOCALES) {
     const review = registry.locales[locale].review;
     console.log(" - " + locale + ": " + review.status + " (reviewedBy " + (review.reviewedBy ?? "none") + ", reviewedAt " + (review.reviewedAt ?? "none") + ")");
   }
-  const summary = summarizeUsage(keys, collectKeyUsage());
+  const summary = summarizeUsage(keys, usage);
   console.log(
     "UI keys: " + String(keys.length) +
       " total, " + String(summary.swapped.length) + " swapped by the DOM locale layer," +

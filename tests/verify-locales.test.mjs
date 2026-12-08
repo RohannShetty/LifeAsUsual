@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateLocaleRegistry } from "../src/lib/locales.ts";
-import { buildCoverageReport, countCorpus, countTranslatedCorpora } from "../scripts/verify-locales.ts";
+import { buildCoverageReport, countCorpus, countTranslatedCorpora, unknownReferencedKeys } from "../scripts/verify-locales.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SHIPPED = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "locales", "ui-strings.json"), "utf8"));
@@ -148,4 +148,20 @@ test("coverage report proves translation counts from chapter files", () => {
   const orphaned = /Orphaned registry keys[^\n]*\*\*(\d+)\*\*/.exec(report);
   assert.ok(consumed && orphaned, "report must state consumed and orphaned key counts");
   assert.equal(Number(consumed[1]) + Number(orphaned[1]), Number(consumed[2]), "consumed plus orphaned keys must equal the registry size");
+});
+
+test("a key referenced in src/ but absent from the registry is reported", () => {
+  // The DOM swap skips an undefined key silently, so this is the only signal.
+  const keys = ["navHome", "draftNotice"];
+  const usage = {
+    dom: new Map([["navHome", ["src/a.astro"]], ["ghostKey", ["src/b.astro"]]]),
+    aria: new Map([["typoKey", ["src/c.astro"]]]),
+    nav: ["navIndia"],
+    direct: new Map([["draftNotice", ["src/d.ts"]]]),
+  };
+  assert.deepEqual(unknownReferencedKeys(keys, usage), ["ghostKey", "navIndia", "typoKey"]);
+  assert.deepEqual(
+    unknownReferencedKeys(keys, { dom: new Map(), aria: new Map(), nav: [], direct: new Map() }),
+    [],
+  );
 });
