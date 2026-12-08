@@ -74,6 +74,9 @@ jobs:
     - name: Verify sitemap and robots generation
       run: node --test tests/build-sitemap.test.mjs
 
+    - name: Verify social and search metadata on every built page
+      run: node --test tests/seo-metadata.test.mjs
+
     - name: Check fragment links and duplicate anchor ids
       run: npm run check:anchors && node --test tests/verify-anchors.test.mjs
 
