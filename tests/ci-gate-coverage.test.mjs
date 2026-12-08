@@ -52,12 +52,23 @@ test('every node:test file is executed by CI', () => {
 });
 
 // A gate that runs but may not fail is not fail-closed.
+function nonBlockingGateCommands(text, gates) {
+  return text
+    .split('\n')
+    .filter((line) => gates.some((gate) => line.includes('npm run ' + gate)))
+    .filter((line) => /\|\|\s*(true|exit 0)\s*$/.test(line.trim()))
+    .map((line) => line.trim());
+}
+
 test('no workflow can pass while a fail-closed gate fails', () => {
   const gates = npmRuns(pkg.scripts.precheck);
   assert.ok(!/continue-on-error:\s*true/.test(workflowText), 'a workflow step is allowed to fail');
-  const swallowed = workflowText
-    .split('\n')
-    .filter((line) => gates.some((gate) => line.includes('npm run ' + gate)))
-    .filter((line) => /\|\|\s*(true|exit 0)\s*$/.test(line.trim()));
-  assert.deepEqual(swallowed, [], 'gate commands that cannot fail');
+  assert.deepEqual(nonBlockingGateCommands(workflowText, gates), [], 'gate commands that cannot fail');
+});
+
+test('a gate swallowed inside a multi-line run block is still detected', () => {
+  // Line-based scanning covers `run: |` block scalars, not only inline `run:`.
+  const fixture = ['      - name: Verify', '        run: |', '          npm ci', '          npm run verify:india || true'].join('\n');
+  assert.deepEqual(nonBlockingGateCommands(fixture, ['verify:india']), ['npm run verify:india || true']);
+  assert.deepEqual(nonBlockingGateCommands('        run: npm run verify:india', ['verify:india']), []);
 });
