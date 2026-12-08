@@ -61,6 +61,10 @@ export interface OfflinePackAssetManifestEntry {
   eligible: boolean;
   urls: string[];
   assets: string[];
+  /** Asset path to SHA-256 hex digest, written by scripts/build-offline-packs.ts. */
+  integrity?: Record<string, string>;
+  /** One SHA-256 hex digest over the sorted asset/digest pairs. */
+  packHash?: string;
   totalBytes: number;
 }
 

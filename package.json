@@ -26,7 +26,7 @@
     "check:links": "node scripts/check-links.mjs",
     "check:anchors": "node scripts/verify-anchors.mjs",
     "test:india": "playwright test tests/india-rewrite.spec.ts",
-    "test:sw": "node --test tests/sw-offline-assets.test.mjs tests/offline-pack-manifest.test.mjs",
+    "test:sw": "node --experimental-strip-types --test tests/sw-offline-assets.test.mjs tests/offline-pack-manifest.test.mjs tests/offline-pack-integrity.test.mjs",
     "verify:inventory": "tsx scripts/verify-inventory.ts",
     "verify:locales": "node --experimental-strip-types scripts/verify-locales.ts",
     "verify:review-integrity": "node scripts/verify-review-integrity.mjs",

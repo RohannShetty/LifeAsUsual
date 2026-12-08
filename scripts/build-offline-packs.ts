@@ -6,6 +6,7 @@ import {
   type OfflinePackAssetManifestEntry
 } from '../src/lib/offline-packs';
 import { loadPackTrustSummary } from '../src/lib/offline-pack-trust';
+import { computePackIntegrity } from './offline-pack-integrity';
 
 const DIST_DIR = path.resolve('dist');
 const MANIFEST_PATH = path.resolve('data/offline-packs.json');
@@ -164,6 +165,11 @@ function main() {
       totalBytes += fs.statSync(assetPath).size;
     }
 
+    // Record what each asset contained, so a stale or corrupt cache is detectable.
+    const { integrity, packHash } = computePackIntegrity(assets, (asset) =>
+      fs.readFileSync(path.join(DIST_DIR, asset))
+    );
+
     entries.push({
       id: pack.id,
       contentRevision: pack.contentRevision,
@@ -172,6 +178,8 @@ function main() {
       eligible: pack.eligibility === 'eligible',
       urls: pack.urls,
       assets,
+      integrity,
+      packHash,
       totalBytes
     });
   }
