@@ -165,6 +165,22 @@ Where earlier wording in this file conflicts with these, this block wins: P0's p
 
 **Snapshot semantics:** this records the master after #129 integration. Do not close checkboxes from this snapshot; only update them when their full acceptance evidence exists.
 
+### 0.2k Release snapshot — 8 December 2026 (v3.0.0 major release; refresh before changing checkboxes)
+
+- **Release:** `v3.0.0`, tagged on `master`. Notes at `docs/release-notes-3.0.0.md`, section in `CHANGELOG.md`. The major number follows one contract change: an approval now needs an Ed25519 signature, and a published route now needs a claim record or a dated exemption. No URL, legacy id, saved progress or attribution changed.
+- **Merged in this cycle:** #141 (the 2026-12-08 handoff reached master; it had been left on a branch with its check green), #142 (reader text-size default, metric-matched font fallbacks, pick heading level, two pointer targets) and #143 (share card, `WebSite` entity, title cap, SEO metadata gate).
+- **Audit basis:** a Chromium crawl of all 56 deployed routes on 8 December 2026. Every route returned 200 with no console error and no failed request. No route scrolled sideways at 320, 360, 390, 430, 768, 1024, 1280 or 1440.
+- **Reader defects fixed:** every page reflowed once per load because `tokens.css` said 17px and the settings sheet wrote 17.5px. The fraud guide measured CLS 0.328 and now measures 0.138. `/picks/` skipped a heading level. The bubble dismiss button measured 16x12 and the fraud checklist control 22x22.
+- **Search and social:** all 56 routes now declare an absolute `og:image` with its dimensions and a `summary_large_image` card. The home page declares one `WebSite` entity and no other. Ten titles moved under 65 characters.
+- **Test coverage added:** `tests/reader-defaults.spec.ts`, `tests/cross-browser.spec.ts` (eight widths, Chromium, Firefox and WebKit) and `tests/seo-metadata.test.mjs` (all 56 built pages, run in CI after the build).
+- **Local evidence on the release head:** `precheck` pass, `prebuild` pass, 56 pages built, `astro check` 0 errors, 2385 internal links resolve, term scan pass on 56 pages, 1260 Playwright checks pass, 57 cross-engine checks pass, `npm audit` reports 0 vulnerabilities in both the production and the full tree.
+- **Repository:** `README.md` and `docs/maintenance.md` now exist. `docs/release-validation.md` carries the current commands and counts.
+- **Still open, and unchanged by this release:** 0 of 34 chapters and 0 of 765 tips translated, 661 tips with no editorial decision, 43 routes holding a dated claim-coverage exemption, 0 approved checklist records, 0 approved audio tracks, 0 signed approvals because no key is registered, and no real-device or real-Safari acceptance.
+- **Known residuals:** the fraud guide keeps CLS 0.138 from the Georgia stand-in line break. `/explore/` needs about 8 s to DOMContentLoaded in Firefox against about 1 s in Chromium.
+- **Release status:** no P0–P9 acceptance gate is closed. Epic #4 remains open. Public promotion is still not authorized.
+
+**Snapshot semantics:** this records the released tree. Do not close checkboxes from this snapshot. Only update a checkbox when its full acceptance evidence exists.
+
 ### 0.3 How this file was integrated
 
 - **Master:** `3bca72018298fc7bac88851f6ea048ba5c381ea4`. Post-merge India verification/Playwright [45688747404](https://github.com/RohannShetty/LifeAsUsual/actions/runs/45688747404) and Pages deployment [45688743949](https://github.com/RohannShetty/LifeAsUsual/actions/runs/45688743949) both passed on this exact master.

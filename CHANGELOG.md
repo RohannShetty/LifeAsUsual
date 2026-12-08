@@ -8,10 +8,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-Trust and delivery controls after the Phase 2F integration. No reader-facing content was approved,
-and no P0-P9 acceptance gate is closed.
+No entry. The next change adds one.
+
+---
+
+## [3.0.0] - 2026-12-08
+
+Trust controls, reader fixes and a verified production release. No reader-facing content was
+approved, and no P0-P9 acceptance gate is closed. The site states its own coverage on the pages
+that depend on it.
+
+A major version is correct here for one reason: the editorial contract changed. An approval now
+requires an Ed25519 signature, and a published route now needs a claim record or a dated exemption.
+Nothing a reader opens moved, and no URL, legacy id, saved progress or attribution changed.
 
 ### Added
+
 - Offline pack content integrity. Each pack asset gets a SHA-256 hash, and one pack hash covers the
   routes and the assets, so a stale, truncated or swapped cache is detectable (#130, #131).
 - A claim-coverage gate that fails closed when a published chapter or guide route has neither a
@@ -23,26 +35,87 @@ and no P0-P9 acceptance gate is closed.
   (#126).
 - CI now runs the fail-closed gate regression tests. A coverage guard stops a gate, or a gate test,
   from silently going unexecuted or non-blocking (#128, #136).
+- A 1200x630 share card on all 56 routes, with absolute `og:image` and `twitter:image` URLs, and one
+  `WebSite` entity on the home page. `scripts/build-og-image.mjs` regenerates the card from the
+  self-hosted fonts (#143).
+- Eight-width browser checks at 320, 360, 390, 430, 768, 1024, 1280 and 1440, in Chromium, Firefox
+  and WebKit. `tests/cross-browser.spec.ts` owns them and CI installs three engines.
+- `tests/seo-metadata.test.mjs` reads all 56 built pages and fails on a missing, relative or
+  off-origin share image, a wrong card dimension, a title past 65 characters, or a malformed home
+  entity. CI runs it after the build (#143).
+- `tests/reader-defaults.spec.ts` pins the body size, the heading order and two pointer targets
+  (#142).
+- `README.md`, `docs/maintenance.md` and `docs/release-notes-3.0.0.md`. The repository had no README
+  until this release.
 
 ### Changed
+
+- Body text ships at 17.5px. The stylesheet said 17px while the settings sheet always treated
+  17.5px as Standard, so every page reflowed once per load (#142).
+- Literata and Mukta gain metric-matched stand-in faces. Literata is 5.76% wider than Georgia and
+  Mukta is 6.28% narrower than Segoe UI. The stand-in is scaled, so the final rendering is unchanged
+  (#142).
+- The settings script restores `var(--font-serif-default)` instead of a second, copied serif stack
+  (#142).
+- A chapter or guide title drops the brand suffix when the result would pass 60 characters, so the
+  page name stays whole. Ten titles moved (#143).
+- The Twitter card is `summary_large_image` instead of `summary` (#143).
 - The locale verifier fails when `src/` references a UI key that the registry does not define
   (#135).
-- The inventory CSV records `owner_approver`, and an `UNASSESSED` entry that carries one is
-  rejected (#138).
+- The inventory CSV records `owner_approver`, and an `UNASSESSED` entry that carries one is rejected
+  (#138).
 - All repository text follows ASD-STE100 Simplified Technical English.
 
 ### Fixed
+
+- Every page reflowed after first paint. Measured with Chromium at 1280x900 on the deployed site:
+  the fraud guide moved from CLS 0.328 to 0.138, `/checklists/` from 0.071 to 0.002, `/progress/`
+  from 0.044 to 0.048 and `/` stayed at 0.027 (#142).
+- `/picks/` rendered `<h1>` then `<h3>`, which skips a level (#142).
+- The bubble dismiss button measured 16x12 CSS px. It is 24x24 now (#142).
+- The fraud guide checklist control measured 22x22. It is 24x24 now (#142).
 - An approved disposition could be authored by automation, because owner approval was derived
   arithmetically from the `PROPOSED_*` prefix (#129).
 - Two offline packs shared a pack hash although they serve different routes (#131).
+- `tests/discovery.spec.ts` pinned the old Twitter card value (#143).
 
 ### Security
-- Every third-party action stays pinned to a full commit SHA.
+
+- Every third-party action stays pinned to a full commit SHA. `npm run verify:actions` reports 6
+  immutable references across 5 workflows.
+- `npm audit --omit=dev --audit-level=high` reports 0 vulnerabilities. The full audit, including dev
+  dependencies, also reports 0.
+- No credential, token or private key is present in the tree. The approval key list is empty.
 
 ### Not yet shipped
-- No tip rewrite, translation or high-risk claim was approved. hi-IN and mr-IN remain machine
-  drafts with no human review. The inventory has 661 unassessed tips and 0 owner-approved
-  dispositions.
+
+- No tip rewrite, translation or high-risk claim was approved. hi-IN and mr-IN remain machine drafts
+  with no human review. The inventory has 661 unassessed tips and 0 owner-approved dispositions.
+- 43 published routes carry a dated claim-coverage exemption, not a claim-level assessment.
+- No approved checklist record and no approved audio track exists. Both routes say so.
+- No approval key is registered, so `verify:approvals` reports 0 approved dispositions.
+- Cross-engine coverage is Chromium, Firefox and Playwright's WebKit build. It is not a real Safari
+  or Edge installation and not an Android device.
+
+### Evidence
+
+Measured on `master` `4081f34` and its two successors, on 2026-12-08.
+
+```text
+npm run precheck                     pass
+npm run prebuild                     pass
+npm run build                        56 pages
+npm run check                        0 errors, 0 warnings, 11 hints
+npm run check:links                  56 pages, 2385 links, all resolve
+npm run scan:terms -- --final        pass, 56 pages
+node --test tests/seo-metadata      6 pass
+npx playwright test                  1260 pass, plus 57 cross-engine
+crawl of 56 deployed routes          56 x HTTP 200, 0 console errors, 0 failed requests
+```
+
+Known residual: the fraud guide keeps CLS 0.138 from a one-line difference between the Georgia
+stand-in and Literata. `/explore/` takes about 8 seconds to DOMContentLoaded in Firefox, against
+about 1 second in Chromium.
 
 ---
 
