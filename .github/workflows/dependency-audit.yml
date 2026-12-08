@@ -28,8 +28,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      with:
-        persist-credentials: false
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
@@ -46,7 +46,9 @@ jobs:
           npm audit --omit=dev --json > audit-evidence/production.json || true
 
       - name: Summarize full and production dependency advisories
-        run: node scripts/summarize-npm-audit.mjs audit-evidence/full.json audit-evidence/production.json
+        run: >-
+          node scripts/summarize-npm-audit.mjs
+          audit-evidence/full.json audit-evidence/production.json
 
       - name: Upload raw audit evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
