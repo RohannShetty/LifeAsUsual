@@ -6,6 +6,7 @@ import currency from '../../data/currency.json';
 import manifest from '../../data/en-in/manifest.json';
 import allChapters from '../../data/en/all-chapters.json';
 import { resolvePath } from '../utils/paths';
+import { pageTitle } from '../lib/seo';
 import jurisdictionData from '../../data/india-jurisdictions.json';
 import localeData from '../../data/locales/ui-strings.json';
 import { localeReviewLabel, type UiStringsRegistry } from '../lib/locales';
@@ -40,7 +41,7 @@ const queuedRows = manifestRows
 ---
 
 <BaseLayout
-  title="India Edition — Rewrite Status and Helplines - How To Live Better"
+  title={pageTitle('India Edition — Rewrite Status and Helplines')}
   description="What is rewritten for India, what is still queued, Indian helplines and the official sources used."
 >
   <article class="india-page">
