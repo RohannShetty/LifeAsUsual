@@ -6,7 +6,7 @@
 - Present in current India edition: **765**
 - Missing from edition (requiring mapping): **0**
 - New India-only IDs (outside inherited corpus): **0**
-- Editorial decisions pending: **673**
+- Editorial decisions pending: **661**
 - Tips flagged for further inspection by keyword triage: **562** (not verified defects)
 
 ## Chapter queue
@@ -14,7 +14,7 @@
 | Chapter | Current title | Inherited IDs | Flagged candidates | Unassessed |
 |---|---|---:|---:|---:|
 | 1 | Do Not Die Early | 48 | 48 | 37 |
-| 2 | Do Not Die Slowly | 47 | 25 | 47 |
+| 2 | Do Not Die Slowly | 47 | 25 | 35 |
 | 3 | Do Not Waste Energy | 27 | 4 | 27 |
 | 4 | Do Not Waste Time | 18 | 2 | 13 |
 | 5 | Do Not Waste Money | 50 | 50 | 0 |

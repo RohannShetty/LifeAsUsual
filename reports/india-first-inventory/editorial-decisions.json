@@ -462,6 +462,66 @@
       "disposition": "PROPOSED_REWRITE",
       "author": "editorial source audit (agent), owner sign-off pending",
       "rationale": "Chapter 5 batch 06 triage. The operator-liability argument is a Consumer Protection Act, 2019 deficient-service claim and the body states it reasonably, but tourism.gov.in, consumeraffairs and consumerhelpline are home pages and no CPA passage was read. The old 'refund within 30 days, agency must advance it' detail is already gone, correctly. Rewrite should cite the CPA provisions and the tour contract, and keep the honest limit that the overseas shop is outside Indian jurisdiction."
+    },
+    "2-1": {
+      "disposition": "PROPOSED_KEEP",
+      "rationale": "Lifestyle advice with A-grade sources and honest caveats. The mortality figures come from a US cohort, so India-specific tobacco mortality remains a later addition, not a reason to hold.",
+      "author": "editorial source audit (agent), owner sign-off pending"
+    },
+    "2-2": {
+      "disposition": "PROPOSED_KEEP",
+      "rationale": "Secondhand-smoke guidance is A-grade and cites a global burden study. Advice is behavioural, with no dose or procedure that could harm a reader if wrong.",
+      "author": "editorial source audit (agent), owner sign-off pending"
+    },
+    "2-3": {
+      "disposition": "PROPOSED_HOLD",
+      "rationale": "Medication guidance for varenicline, bupropion and nicotine replacement. The psychiatric-history caveat is present, but a qualified medical reviewer must confirm the dosing and safety framing before publication.",
+      "author": "editorial source audit (agent), owner sign-off pending"
+    },
+    "2-4": {
+      "disposition": "PROPOSED_KEEP",
+      "rationale": "A single RCT with a balanced caveat that the earlier Cochrane review was withdrawn. The recommendation is behavioural and low-harm.",
+      "author": "editorial source audit (agent), owner sign-off pending"
+    },
+    "2-5": {
+      "disposition": "PROPOSED_REWRITE",
+      "rationale": "The quitline number 1800-11-2356 and the NPCDCS clinic availability are time-sensitive service details. Verify them against official sources, and state what to do when a clinic does not exist.",
+      "author": "editorial source audit (agent), owner sign-off pending"
+    },
+    "2-6": {
+      "disposition": "PROPOSED_HOLD",
+      "rationale": "E-cigarette evidence is weighed against an India-wide prohibition and an illicit market. The legal and safety framing is high-consequence and needs qualified review.",
+      "author": "editorial source audit (agent), owner sign-off pending"
+    },
+    "2-7": {
+      "disposition": "PROPOSED_REWRITE",
+      "rationale": "The title states a non-action (\"Not drinking sugary drinks\") instead of an action. Rewrite it as an instruction, and keep the existing reverse-causality caveat on sugar-free drinks.",
+      "author": "editorial source audit (agent), owner sign-off pending"
+    },
+    "2-8": {
+      "disposition": "PROPOSED_KEEP",
+      "rationale": "Clear behavioural advice with a meta-analysis source and a cancer-risk caveat. No actionable harm if a reader follows it.",
+      "author": "editorial source audit (agent), owner sign-off pending"
+    },
+    "2-9": {
+      "disposition": "PROPOSED_HOLD",
+      "rationale": "A salt substitute raises potassium. The caveat covers kidney impairment and potassium-sparing drugs, but a qualified reviewer must confirm that the warning is sufficient before publication.",
+      "author": "editorial source audit (agent), owner sign-off pending"
+    },
+    "2-10": {
+      "disposition": "PROPOSED_KEEP",
+      "rationale": "Dental-hygiene advice is observational and B-grade, and the text says so. Cost is low and the action is harmless.",
+      "author": "editorial source audit (agent), owner sign-off pending"
+    },
+    "2-11": {
+      "disposition": "PROPOSED_KEEP",
+      "rationale": "A-grade meta-analysis with the reverse-causation caveat stated. Advice is behavioural and low-harm.",
+      "author": "editorial source audit (agent), owner sign-off pending"
+    },
+    "2-12": {
+      "disposition": "PROPOSED_HOLD",
+      "rationale": "Medication adherence and screening schedules, plus a policy statement about free check-ups. A qualified reviewer must check the clinical claims and the current screening policy.",
+      "author": "editorial source audit (agent), owner sign-off pending"
     }
   }
 }
