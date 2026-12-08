@@ -7,6 +7,7 @@ import Character from '../../cast/Character.astro';
 import Bubble from '../../cast/Bubble.astro';
 import IndiaNotice from '../../components/IndiaNotice.astro';
 import calmChapters from '../../../data/calm-chapters.json';
+import { pageTitle } from '../../lib/seo';
 import manifest from '../../../data/en-in/manifest.json';
 import type { EnglishChapter } from '../../../scripts/ingest-parveen';
 import { resolvePath } from '../../utils/paths';
@@ -71,7 +72,7 @@ const sealTicks = Array.from({ length: 12 }, (_, index) => {
 ---
 
 <BaseLayout 
-  title={`Chapter ${chapter.chapter}: ${chapter.title} - How To Live Better`}
+  title={pageTitle(`Chapter ${chapter.chapter}: ${chapter.title}`)}
   description={`Read Chapter ${chapter.chapter}: ${chapter.title}. ${chapter.tips.length} ${isIndiaRewrite ? 'India-rewritten draft' : 'verified'} life recommendations.`}
 >
   <div data-calm-chapter={isCalm ? "true" : "false"} class="chapter-page-root">
