@@ -8,7 +8,10 @@ test.describe('search-engine discovery signals', () => {
     expect(canonical).toMatch(/^https?:\/\//);
     expect(await page.locator('meta[property="og:title"]').getAttribute('content')).toBeTruthy();
     expect(await page.locator('meta[property="og:description"]').getAttribute('content')).toBeTruthy();
-    expect(await page.locator('meta[name="twitter:card"]').getAttribute('content')).toBe('summary');
+    expect(await page.locator('meta[name="twitter:card"]').getAttribute('content')).toBe('summary_large_image');
+    const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+    expect(image).toMatch(/^https?:\/\//);
+    expect(image).toContain('/og/og-default.png');
   });
 
   test('sitemap.xml and robots.txt are published and well formed', async ({ request, baseURL }) => {
