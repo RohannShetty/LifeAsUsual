@@ -35,6 +35,7 @@ test('ignores repository-local composite actions', () => {
 });
 
 test('Pages deployment is restricted to the master branch', () => {
-  const workflow = readFileSync('.github/workflows/deploy.yml', 'utf8');
+  // A Windows checkout with core.autocrlf=true reads CRLF, so normalise first.
+  const workflow = readFileSync('.github/workflows/deploy.yml', 'utf8').replaceAll('\r\n', '\n');
   assert.match(workflow, /^  deploy:\n    if: github\.ref == 'refs\/heads\/master'$/m);
 });
