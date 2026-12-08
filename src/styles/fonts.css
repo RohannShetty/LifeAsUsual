@@ -4,6 +4,24 @@
    the platform UI font declared after Mukta in --font-sans; no extra webfont is
    shipped or fetched for it. */
 
+/* Metric-matched fallbacks. Every face below swaps in after first paint, and a
+   swap that changes line count shifts everything under it. Literata is 5.76%
+   wider than Georgia and Mukta is 6.28% narrower than Segoe UI, measured on a
+   200-character sample at 17.5px. The disclosure block on the fraud guide moved
+   39px (CLS 0.200) before these rows existed. The final rendering is unchanged:
+   size-adjust scales only the stand-in face. */
+@font-face {
+  font-family: 'Literata Fallback';
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 105.76%;
+}
+
+@font-face {
+  font-family: 'Mukta Fallback';
+  src: local('Segoe UI'), local('Arial');
+  size-adjust: 93.72%;
+}
+
 @font-face {
   font-family: 'Lilita One';
   font-style: normal;

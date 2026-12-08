@@ -523,7 +523,7 @@ import currency from '../../data/currency.json';
 
     root.setAttribute('data-theme', mode);
     root.setAttribute('data-palette', palette);
-    root.style.setProperty('--font-serif', s.font === 'sans' ? 'var(--font-sans)' : '"Literata", Georgia, serif');
+    root.style.setProperty('--font-serif', s.font === 'sans' ? 'var(--font-sans)' : 'var(--font-serif-default)');
     root.style.setProperty('--text-body-size', s.textSize);
     root.setAttribute('data-comic-effects', s.comicEffects ? 'on' : 'off');
     root.setAttribute('data-reduce-transparency', s.reduceTransparency ? 'true' : 'false');

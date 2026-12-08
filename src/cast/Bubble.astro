@@ -120,10 +120,16 @@ const speakerColor = speaker === 'Plus' ? 'var(--color-jade)' : 'var(--color-amb
   .bubble-close-btn {
     background: none;
     border: none;
+    /* WCAG 2.5.8: the glyph is 0.75rem, so the target is padded to 24x24. */
+    min-width: 24px;
+    min-height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-size: 0.75rem;
     color: var(--color-ink-muted);
     cursor: pointer;
-    padding: 0 0.2rem;
+    padding: 0;
     line-height: 1;
   }
 
