@@ -4,15 +4,17 @@ import { createHash } from 'node:crypto';
  * Content integrity for an offline pack.
  *
  * The build already fails when a referenced asset is missing. It does not record
- * what the asset contained, so a stale cache, a truncated download or a swapped
- * file stays invisible until the page renders broken on the device. These hashes
- * make that detectable, and they let a cache revision change when content
- * changes even though the URL does not.
+ * what the pack contained, so a stale cache, a truncated download or a swapped
+ * file stays invisible until the page renders broken on the device.
+ *
+ * A pack is its routes plus its assets. Hashing only the assets would give two
+ * packs that serve different pages the same identity whenever they share a shell,
+ * so both parts feed the pack hash.
  */
 export interface PackIntegrity {
   /** Asset path relative to dist/ mapped to its SHA-256 hex digest. */
   integrity: Record<string, string>;
-  /** One hash over every sorted path/digest pair, for whole-pack comparison. */
+  /** One hash over the routes and the sorted asset/digest pairs. */
   packHash: string;
 }
 
@@ -26,22 +28,23 @@ function compareStrings(a: string, b: string): number {
   return 0;
 }
 
-/** One hash over the sorted path/digest pairs, for whole-pack comparison. */
-function packHashOf(integrity: Record<string, string>): string {
-  const manifest = Object.entries(integrity)
-    .sort(([a], [b]) => compareStrings(a, b))
-    .map(([assetPath, digest]) => assetPath + '\u0000' + digest)
-    .join('\n');
-  return sha256Hex(new TextEncoder().encode(manifest));
+/** One hash over the routes and the sorted path/digest pairs. */
+function packHashOf(urls: string[], integrity: Record<string, string>): string {
+  const lines = [...urls].sort(compareStrings).map((url) => 'url\u0000' + url);
+  for (const [assetPath, digest] of Object.entries(integrity).sort(([a], [b]) => compareStrings(a, b))) {
+    lines.push('asset\u0000' + assetPath + '\u0000' + digest);
+  }
+  return sha256Hex(new TextEncoder().encode(lines.join('\n')));
 }
 
 /**
- * Hash every asset and derive one pack hash over the sorted pairs.
+ * Hash every asset and derive one pack hash over the routes and sorted pairs.
  *
  * Throws when `read` throws, so an unreadable asset fails the build instead of
  * producing a pack with a hole in it.
  */
 export function computePackIntegrity(
+  urls: string[],
   assetPaths: string[],
   read: (assetPath: string) => Uint8Array
 ): PackIntegrity {
@@ -50,12 +53,18 @@ export function computePackIntegrity(
     if (assetPath in integrity) continue;
     integrity[assetPath] = sha256Hex(read(assetPath));
   }
-  return { integrity, packHash: packHashOf(integrity) };
+  return { integrity, packHash: packHashOf(urls, integrity) };
 }
 
 /** Report every way a stored pack entry disagrees with the bytes on disk. */
 export function verifyPackIntegrity(
-  entry: { id: string; assets: string[]; integrity?: Record<string, string>; packHash?: string },
+  entry: {
+    id: string;
+    urls?: string[];
+    assets: string[];
+    integrity?: Record<string, string>;
+    packHash?: string;
+  },
   read: (assetPath: string) => Uint8Array
 ): string[] {
   const problems: string[] = [];
@@ -89,8 +98,8 @@ export function verifyPackIntegrity(
   }
   // Compare the pack hash only when every asset was readable, because a missing
   // digest would otherwise report a hash mismatch on top of the real problem.
-  if (everyAssetReadable && entry.packHash !== packHashOf(digests)) {
-    problems.push(entry.id + ': packHash does not match the listed assets');
+  if (everyAssetReadable && entry.packHash !== packHashOf(entry.urls ?? [], digests)) {
+    problems.push(entry.id + ': packHash does not match the recorded pack');
   }
   return problems;
 }

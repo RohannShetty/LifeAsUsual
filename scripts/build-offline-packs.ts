@@ -166,7 +166,7 @@ function main() {
     }
 
     // Record what each asset contained, so a stale or corrupt cache is detectable.
-    const { integrity, packHash } = computePackIntegrity(assets, (asset) =>
+    const { integrity, packHash } = computePackIntegrity(pack.urls, assets, (asset) =>
       fs.readFileSync(path.join(DIST_DIR, asset))
     );
 
