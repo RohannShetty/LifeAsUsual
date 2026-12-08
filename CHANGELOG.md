@@ -6,6 +6,46 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [Unreleased]
+
+Trust and delivery controls after the Phase 2F integration. No reader-facing content was approved,
+and no P0-P9 acceptance gate is closed.
+
+### Added
+- Offline pack content integrity. Each pack asset gets a SHA-256 hash, and one pack hash covers the
+  routes and the assets, so a stale, truncated or swapped cache is detectable (#130, #131).
+- A claim-coverage gate that fails closed when a published chapter or guide route has neither a
+  claim-level record nor a dated exemption (#132).
+- A source registry that resolves each cited source identifier to a document someone opened (#139).
+- Signed editorial approvals. An approval is an Ed25519 signature over the tip, the decision, the
+  commit and the content hash, so a typed name no longer counts (#140).
+- A delivery-snapshot guard that fails when the newest snapshot says a CI check is still running
+  (#126).
+- CI now runs the fail-closed gate regression tests. A coverage guard stops a gate, or a gate test,
+  from silently going unexecuted or non-blocking (#128, #136).
+
+### Changed
+- The locale verifier fails when `src/` references a UI key that the registry does not define
+  (#135).
+- The inventory CSV records `owner_approver`, and an `UNASSESSED` entry that carries one is
+  rejected (#138).
+- All repository text follows ASD-STE100 Simplified Technical English.
+
+### Fixed
+- An approved disposition could be authored by automation, because owner approval was derived
+  arithmetically from the `PROPOSED_*` prefix (#129).
+- Two offline packs shared a pack hash although they serve different routes (#131).
+
+### Security
+- Every third-party action stays pinned to a full commit SHA.
+
+### Not yet shipped
+- No tip rewrite, translation or high-risk claim was approved. hi-IN and mr-IN remain machine
+  drafts with no human review. The inventory has 661 unassessed tips and 0 owner-approved
+  dispositions.
+
+---
+
 ## [2.8.1] - 2026-11-17
 
 India-first editorial foundation. This release makes the complete inherited edition auditable before
