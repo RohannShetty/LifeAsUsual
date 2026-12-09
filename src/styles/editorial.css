@@ -29,8 +29,8 @@
   line-height: 1.55;
 }
 
-[data-page-type='chapter'] .chapter-content .tips-stream {
-  max-width: 66ch;
+[data-page-type='chapter'] .chapter-content :is(.tips-stream, .chapter-pagination) {
+  max-width: var(--measure-stream);
   margin-inline: auto;
 }
 
@@ -51,12 +51,6 @@
   line-height: 1.7;
 }
 
-/* A quiet reading measure for the pagination that closes each chapter. */
-[data-page-type='chapter'] .chapter-content .chapter-pagination {
-  max-width: 66ch;
-  margin-inline: auto;
-}
-
 /* ---- Collection: the same voice, one step quieter ---- */
 
 [data-page-type='collection'] .page-title {
@@ -64,7 +58,7 @@
 }
 
 [data-page-type='collection'] .page-lead {
-  max-width: 62ch;
+  max-width: var(--text-measure);
 }
 
 /* ---- Print: the article, nothing else ---- */

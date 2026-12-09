@@ -46,10 +46,10 @@
   /* Typography */
   /* --font-serif-default is the reading stack the settings script restores;
      it exists so the script cannot drift from this declaration. */
-  --font-serif-default: "Literata", "Literata Fallback", Georgia, serif;
+  --font-serif-default: "Literata", "Literata Fallback", "Literata Fallback Serif", Georgia, serif;
   --font-serif: var(--font-serif-default);
-  --font-sans: "Mukta", "Mukta Fallback", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-comic: "Lilita One", cursive, sans-serif;
+  --font-sans: "Mukta", "Mukta Fallback", "Mukta Fallback Sans", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-comic: "Lilita One", "Lilita Fallback", cursive, sans-serif;
   --font-display: var(--font-sans);
   --font-body: var(--font-serif);
 
@@ -57,7 +57,10 @@
      page after the settings script runs. tests/reader-defaults.spec.ts pins it. */
   --text-body-size: 17.5px;
   --text-body-lh: 1.7;
-  --text-measure: 62ch;
+  /* Em measures match Literata 62ch, Literata 66ch, and Mukta 52ch without shifting on font swap. */
+  --text-measure: 35.96em;
+  --measure-stream: 38.28em;
+  --measure-meta: 30em;
 
   /* Motion & Easing Tokens (Section 9) */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
