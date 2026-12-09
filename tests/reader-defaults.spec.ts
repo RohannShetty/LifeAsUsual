@@ -90,7 +90,9 @@ test.describe('pointer target floor (WCAG 2.5.8)', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/picks/');
     await page.waitForLoadState('load');
-   
+    await page.evaluate(() =>
+      Promise.all((document.querySelector('[data-bubble]')?.getAnimations() ?? []).map((a) => a.finished))
+    );
     const box = await page.locator('.bubble-close-btn').first().boundingBox();
     expect(box, 'the picks page must render a dismissible bubble').not.toBeNull();
     expect(box!.width).toBeGreaterThanOrEqual(24);
