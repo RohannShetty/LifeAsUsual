@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LiquidGlassAboutLink from '../components/LiquidGlassAboutLink';
 import { resolvePath } from '../utils/paths';
 import manifest from '../../data/en-in/manifest.json';
 import { readEditionStats } from '../lib/edition';
@@ -99,7 +100,8 @@ const awaitingHumanReview = chapterStatuses.filter((chapter) => chapter.tier ===
     </section>
 
     <div class="cta-row">
-      <a href={resolvePath('/start/')} class="action-btn-secondary">Start Reading Guide</a>
+      <a href={resolvePath('/start/')} class="action-btn-secondary" id="liquid-glass-about-fallback">Start Reading Guide</a>
+      <LiquidGlassAboutLink client:only="react" href={resolvePath('/start/')} fallbackId="liquid-glass-about-fallback" />
       <a href={resolvePath('/chapters/')} class="action-btn-primary">Browse Chapters →</a>
     </div>
   </article>

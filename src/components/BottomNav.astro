@@ -48,7 +48,8 @@ const navItems = [
 
 <nav class="bottom-nav-container" aria-label="Mobile navigation" data-bottom-nav>
   <div class="nav-scrim" aria-hidden="true"></div>
-  <div class="liquid-glass nav-capsule">
+  <div class="liquid-glass liquid-glass-surface nav-capsule">
+    <div class="liquid-glass-mount" data-liquid-glass-mount data-liquid-glass-max-width="1023" data-glass-host aria-hidden="true"></div>
     {navItems.map(item => {
       const isActive = currentPath === item.href || (item.path !== '/' && currentPath.includes(item.path));
       return (
@@ -130,6 +131,7 @@ const navItems = [
   }
 
   .nav-capsule {
+    position: relative;
     display: flex;
     align-items: center;
     width: 100%;
@@ -145,6 +147,11 @@ const navItems = [
 
   :global([data-theme="light"]) .nav-capsule {
     background-color: color-mix(in srgb, #ffffff 80%, transparent);
+  }
+
+  .nav-capsule > :not(.liquid-glass-mount) {
+    position: relative;
+    z-index: 1;
   }
 
   .nav-link {

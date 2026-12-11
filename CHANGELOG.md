@@ -8,7 +8,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-No entry. The next change adds one.
+### Added
+
+- Add one shared WebGL2 liquid-glass engine for chrome surfaces. The bottom nav capsule, the left rail, the sticky chapter header, and the About call to action render through it by default.
+- Keep the plain CSS look under each surface. A capability gate unmounts the engine for no JavaScript, no WebGL2, reduced motion, reduced transparency, forced colours, and the in-app Reduce Transparency setting.
+- Add ADR-013, a rewritten BRIEF section 8, and a rewritten liquid-glass spec. The WebGL system now governs chrome glass.
+- Record the approved runtime exception. The engine uses bundled code and sends no third-party request.
+
+### Evidence
+
+- `npm run precheck` passed. `npm run prebuild` passed.
+- `npm run verify:publication` passed for 1 help, 34 chapter, and 9 guide routes.
+- `npm run check:links` passed for 56 pages and 2,441 links.
+- `npm run check` reported 0 errors, 0 warnings, and 11 hints in 206 files.
+- Playwright liquid-glass tests passed 44 tests. Four tests skipped by design at viewports where the surface does not render.
+- The full Playwright suite passed 1,383 tests on the first run. Two tests failed. Targeted reruns then passed both files: engine-webkit cross-browser 19 tests and ornament desktop 9 tests. The full rerun runs in CI on the pull request.
+- `npm audit --omit=dev --audit-level=high` found 0 vulnerabilities. The full audit reported 4 moderate findings and no high or critical findings.
+- No Lighthouse run occurred. No per-palette contrast measurement occurred for the enhanced button.
+
 
 ---
 

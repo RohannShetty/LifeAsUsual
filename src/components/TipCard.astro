@@ -1054,6 +1054,7 @@ if (isIndiaTip) {
 
   .sources-drawer {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 0fr;
     transition: grid-template-rows var(--dur-settle) var(--ease-out);
   }
@@ -1084,9 +1085,17 @@ if (isIndiaTip) {
     color: var(--color-steel-text);
   }
 
+  /* A long citation URL must not force the row past the viewport.
+     min-width: 0 lets the flex item shrink. overflow-wrap breaks the URL. */
+  .source-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   :global(.citation-link) {
     display: inline-flex;
     align-items: center;
+    max-width: 100%;
     min-height: 44px;
     color: var(--color-steel-text);
     text-decoration: underline;

@@ -76,7 +76,7 @@ Playwright serves `dist/`. It does not build it. If a route returns 404 in a tes
 
 ## Architecture
 
-Astro 7 static output. No server, no database, no accounts, no analytics, no third-party scripts at runtime.
+Astro 7 static output. No server, database, accounts, or analytics. Chrome surfaces can run bundled React and WebGL2 glass code after a capability gate passes. The CSS look remains the fallback. The code sends no third-party request.
 
 ```text
 src/pages/        routes; chapter and guide routes read their data files

@@ -1,0 +1,37 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./liquid-glass/**/*.tsx";
+@source "./LiquidGlassAboutLink.tsx";
+@source "./LiquidGlassMount.tsx";
+
+@media (forced-colors: active) {
+  .liquid-glass-filter-enhanced:focus-visible {
+    outline: 2px solid ButtonText;
+    outline-offset: 2px;
+  }
+
+  .liquid-glass-mount {
+    display: none;
+  }
+}
+
+/* Host for a container surface. The mount fills its parent surface.
+   The engine canvas sits inside the mount and follows the host rect. */
+.liquid-glass-mount {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  contain: layout style;
+}
+
+/* When the engine draws, the canvas owns the surface look.
+   Drop the CSS background, blur, border, and shadow that sit below it. */
+.liquid-glass-surface:has(> .liquid-glass-mount[data-glass-ready]) {
+  background-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-color: transparent;
+  box-shadow: none;
+}
