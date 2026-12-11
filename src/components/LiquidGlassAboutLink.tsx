@@ -47,6 +47,11 @@ export default function LiquidGlassAboutLink({
       document.querySelector<HTMLAnchorElement>('.liquid-glass-enhanced-link')?.focus({ preventScroll: true });
     }
     return () => {
+      // Why: gate close unmounts the enhanced link. Focus must land on the plain link first (ADR-013).
+      const active = document.activeElement;
+      if (active instanceof HTMLAnchorElement && active.classList.contains('liquid-glass-enhanced-link')) {
+        fallback.focus({ preventScroll: true });
+      }
       fallback.hidden = false;
     };
   }, [available, fallbackId]);
@@ -54,7 +59,7 @@ export default function LiquidGlassAboutLink({
   if (!available) return null;
 
   return (
-    <GlassButton asChild material="tinted" className="liquid-glass-enhanced-link bg-white/20" size="lg">
+    <GlassButton asChild material="tinted" className="liquid-glass-enhanced-link" size="lg">
       <a href={href} className="action-btn-secondary">Start Reading Guide</a>
     </GlassButton>
   );
