@@ -25,6 +25,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - Return focus to the plain About link when the liquid glass gate closes at runtime. ADR-013 requires the focus move. Remove the `bg-white/20` utility so the enhanced button uses site tokens only.
+- Restore the CSS glass look when the WebGL engine draws no frame within four seconds. The armed class no longer leaves a chrome surface transparent after a failed engine start.
+- Record the 2026-12-11 local checks. Lighthouse ran twice on the preview build. Each run scored performance 68. Accessibility, best-practices, and SEO scored 100 on the home page and the About page. The limiter is main-thread JavaScript in headless software WebGL. Per-palette contrast passed at 12.32 or higher across midnight, monsoon, pearl, and ivory.
 
 ### Evidence
 

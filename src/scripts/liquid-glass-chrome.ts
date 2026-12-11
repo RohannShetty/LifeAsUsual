@@ -13,6 +13,7 @@ import {
 type RootHandle = { unmount: () => void };
 
 const roots = new Map<Element, RootHandle>();
+const armedTimers = new Map<Element, ReturnType<typeof setTimeout>>();
 let loading = false;
 
 function withinWidthGate(el: Element): boolean {
@@ -25,11 +26,34 @@ function withinWidthGate(el: Element): boolean {
 }
 
 function unmountAll(): void {
+  for (const timer of armedTimers.values()) clearTimeout(timer);
+  armedTimers.clear();
   for (const root of roots.values()) root.unmount();
   roots.clear();
   for (const el of document.querySelectorAll('.liquid-glass-armed')) {
     el.classList.remove('liquid-glass-armed');
   }
+}
+
+// The armed class drops the CSS background so the engine can read the page
+// colour. If no frame lands, the surface stays transparent. Restore it.
+function watchForGlassReady(el: Element): void {
+  const surface = el.parentElement;
+  if (!surface) return;
+  const observer = new MutationObserver(() => {
+    if (el.querySelector('[data-glass-ready]')) {
+      clearTimeout(armedTimers.get(el));
+      armedTimers.delete(el);
+      observer.disconnect();
+    }
+  });
+  observer.observe(el, { attributes: true, subtree: true, attributeFilter: ['data-glass-ready'] });
+  const timer = setTimeout(() => {
+    armedTimers.delete(el);
+    observer.disconnect();
+    if (roots.has(el)) surface.classList.remove('liquid-glass-armed');
+  }, 4000);
+  armedTimers.set(el, timer);
 }
 
 async function mountAll(): Promise<void> {
@@ -58,6 +82,7 @@ async function mountAll(): Promise<void> {
           light: dataset.liquidGlassLight ? Number(dataset.liquidGlassLight) : undefined,
         })
       );
+      watchForGlassReady(el);
     }
   } finally {
     loading = false;
