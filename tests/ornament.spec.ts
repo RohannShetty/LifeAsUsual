@@ -46,6 +46,9 @@ async function overflowX(page: Page) {
 
 test.describe('Brass ornament layer', () => {
   test('1. Ornament cap holds across the display matrix', async ({ page }) => {
+    // Eight display combinations with two navigations each. The WebGL
+    // chrome engine adds page load time on every navigation.
+    test.setTimeout(180000);
     await page.goto('/');
 
     for (const combo of combos) {

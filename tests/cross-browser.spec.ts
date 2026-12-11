@@ -22,7 +22,10 @@ test.describe('reflow across the width matrix', () => {
       const failures: string[] = [];
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 800 });
-        await page.goto(route, { waitUntil: 'domcontentloaded' });
+        // Measure after the load event. At domcontentloaded WebKit can report
+        // layout from before the page stylesheets apply. That layout is not
+        // the rendered page this check exists to verify.
+        await page.goto(route, { waitUntil: 'load' });
         const metrics = await page.evaluate(() => ({
           // innerWidth includes a classic scrollbar; clientWidth does not, which
           // makes a healthy page look 15px wide in Firefox and WebKit.

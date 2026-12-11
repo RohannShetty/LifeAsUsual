@@ -113,14 +113,15 @@ Before coding, write a compact design plan: the named hex colours, type roles, a
 - **Reading column:** calm. Tip cards stay fake glass with no ink outline, no halftone and no characters; only the chips and badges inside them take the sticker styling.
 - **Home hero:** a comic splash page: a framed panel with a halftone burst, the Daily quick win in a glass speech bubble held by Plus, and Minus raising an eyebrow beside it.
 
-**Apple-style glass (Liquid Glass look)** wherever glass appears (nav bar, sheets, hero, bubbles, modals):
+**WebGL liquid glass (Liquid Glass look)** on chrome surfaces. ADR-013 governs this material. The bottom nav capsule, the left rail, the sticky chapter header, and interactive buttons use one shared WebGL2 engine. Sheets keep the CSS look until a fixed host wrapper exists. Tip cards and the reading column keep the CSS materials from ADR-010.
 
-- Fill `color-mix(in srgb, white 10%, transparent)` in dark and about white 55% in light, tuned per theme; `backdrop-filter: blur(24px) saturate(180%) brightness(1.06)` plus the `-webkit-` prefix.
-- A 1 px rim light (white at about 35% on the top-left edge fading to 6% at the bottom-right), an inner top highlight, a soft specular sheen (135deg gradient from 25% to 0%), and a long soft shadow (`0 12px 40px rgb(0 0 0 / .28)`). Optional faint noise (3% at most) only to prevent banding.
-- Concentric radii (inner radius = outer radius minus padding); capsule shapes for the nav bar and controls; vary radius, blur and opacity by hierarchy rather than one rounded card everywhere.
-- Behaviour: press = scale .98 with a brighter sheen; sheets and the nav bar morph through View Transitions; tint follows the page-level theme variables, not per-element JS.
-- Optional enhancement, Chromium only: an SVG displacement filter for edge refraction on the nav bar. Never on Safari or Firefox, never on text-heavy surfaces.
-- Keep the v1 glass rules: reading surfaces at least 80% opaque with body contrast at least 7:1 in both themes; real blur only on a few large or sticky surfaces (no more than 3 on screen); fake glass on tip cards; fallbacks for `@supports not (backdrop-filter: blur(1px))`, `prefers-reduced-transparency`, forced-colors and the Reduce transparency switch.
+- One shared WebGL2 context draws every chrome surface on the page. The engine pauses a surface when the surface leaves the viewport.
+- The CSS look stays under each surface as the fallback. The engine takes over after the first drawn frame. The fallback returns when the gate closes.
+- The gate closes for no JavaScript, no WebGL2, `prefers-reduced-motion`, `prefers-reduced-transparency`, forced colours, and the in-app Reduce Transparency setting. A closed gate shows one plain control for keyboard and screen reader users.
+- Buttons swell on hover, grow on press, and pull toward the pointer. Container surfaces stay still. Targets stay at 44 px or taller.
+- Concentric radii (inner radius = outer radius minus padding); capsule shapes for the nav bar and controls; vary radius and tint by hierarchy rather than one rounded card everywhere.
+- Tint follows the page theme variables and the palette. No new hue enters the palette. The focus ring uses jade.
+- Keep the reading rules: reading surfaces at least 80% opaque with body contrast at least 7:1 in both themes; fake glass on tip cards; the CSS blur budget on reading cards stays in force.
 
 **Wow, spent in three places:** (1) the Home splash sequence (section 9); (2) the chapter-complete splash: a TA-DA burst, both characters cheering, that chapter's beads lighting up in a wave (calm chapters get the quiet glow instead); (3) the Reading map, where each glass bead lights up with a small halftone pop when its tip is read. Everything else stays quiet.
 

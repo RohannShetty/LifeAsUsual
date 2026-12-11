@@ -1,0 +1,53 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./liquid-glass/**/*.tsx";
+@source "./LiquidGlassAboutLink.tsx";
+@source "./LiquidGlassMount.tsx";
+
+@media (forced-colors: active) {
+  .liquid-glass-filter-enhanced:focus-visible {
+    outline: 2px solid ButtonText;
+    outline-offset: 2px;
+  }
+
+  .liquid-glass-mount {
+    display: none;
+  }
+}
+
+/* Host for a container surface. The mount fills its parent surface.
+   The engine canvas sits inside the mount and follows the host rect. */
+.liquid-glass-mount {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  contain: layout style;
+}
+
+/* The chrome script adds this class before it mounts the engine.
+   The engine reads the first painted ancestor colour as its surface colour.
+   A translucent white CSS tint would read as a light surface on a dark page.
+   Transparent here lets the walk reach the page colour scheme instead.
+   The sheen gradients and the border stay, so the fallback look barely moves. */
+.liquid-glass-surface.liquid-glass-armed {
+  background-color: transparent;
+}
+
+/* When the engine draws, the canvas owns the surface look.
+   Drop the CSS background, blur, border, and shadow that sit below it. */
+/* The enhanced About link replaces the scoped plain link.
+   The scoped text-decoration rule cannot reach the React-rendered anchor. */
+.liquid-glass-enhanced-link {
+  text-decoration: none;
+  color: var(--theme-text);
+}
+
+.liquid-glass-surface:has(> .liquid-glass-mount[data-glass-ready]) {
+  background-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-color: transparent;
+  box-shadow: none;
+}

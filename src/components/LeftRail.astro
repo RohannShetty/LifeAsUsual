@@ -71,7 +71,8 @@ const allItems = [
 const navItems = allItems.filter((item) => item.path !== '/start/' && item.path !== '/india/');
 ---
 
-<aside class="left-rail-container" aria-label="Desktop Sidebar Navigation">
+<aside class="left-rail-container liquid-glass-surface" aria-label="Desktop Sidebar Navigation">
+  <div class="liquid-glass-mount" data-liquid-glass-mount data-liquid-glass-min-width="1024" data-liquid-glass-except=".rail-header,.rail-nav,.rail-footer" data-liquid-glass-rim="0.1" data-liquid-glass-light="0.35" data-glass-host aria-hidden="true"></div>
   <div class="rail-header">
     <a href={resolvePath('/')} class="rail-logo">
       <span class="logo-text">Live Better</span>
@@ -135,6 +136,11 @@ const navItems = allItems.filter((item) => item.path !== '/start/' && item.path 
     .left-rail-container {
       display: flex;
     }
+  }
+
+  .left-rail-container > :not(.liquid-glass-mount) {
+    position: relative;
+    z-index: 1;
   }
 
   .rail-header {
