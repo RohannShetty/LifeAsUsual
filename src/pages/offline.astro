@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { resolvePath } from '../utils/paths';
-import { offlinePackViews } from '../lib/offline-packs';
+import { offlinePackViews, PACK_CACHE_PREFIX, PACK_STAGING_PREFIX } from '../lib/offline-packs';
 import { loadPackTrustSummary } from '../lib/offline-pack-trust';
 import manifest from '../../data/offline-packs.json';
 
@@ -78,7 +78,7 @@ const manifestUrl = resolvePath('offline-packs-manifest.json');
   </section>
 </BaseLayout>
 
-<script>
+<script define:vars={{ packCachePrefix: PACK_CACHE_PREFIX, packStagingPrefix: PACK_STAGING_PREFIX }}>
   interface AssetManifestEntry {
     id: string;
     contentRevision: string;
@@ -234,7 +234,7 @@ const manifestUrl = resolvePath('offline-packs-manifest.json');
     let needsReconcile = false;
     for (const pack of packs) {
       const matching = keys.filter(
-        (key) => key === 'lasu-pack-' + pack.id || key.startsWith(pack.cachePrefix)
+        (key) => key === packCachePrefix + pack.id || key.startsWith(pack.cachePrefix)
       );
       if (pack.eligibility !== 'eligible') {
         if (matching.length > 0) needsReconcile = true;
@@ -258,11 +258,11 @@ const manifestUrl = resolvePath('offline-packs-manifest.json');
 
     // Reconcile orphaned or newly-ineligible/withdrawn caches with the SW
     const knownPrefixes = packs.map((p) => p.cachePrefix);
-    const knownExact = new Set(packs.map((p) => 'lasu-pack-' + p.id));
+    const knownExact = new Set(packs.map((p) => packCachePrefix + p.id));
     const hasOrphan = keys.some(
       (k) =>
-        k.startsWith('lasu-pack-') &&
-        !k.startsWith('lasu-pack-staging-') &&
+        k.startsWith(packCachePrefix) &&
+        !k.startsWith(packStagingPrefix) &&
         !knownExact.has(k) &&
         !knownPrefixes.some((prefix) => k.startsWith(prefix))
     );

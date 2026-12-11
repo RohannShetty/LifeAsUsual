@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   offlinePackViews,
+  PACK_CACHE_PREFIX,
+  PACK_STAGING_PREFIX,
   readOfflinePacks,
   type OfflinePackAssetManifestEntry
 } from '../src/lib/offline-packs';
@@ -193,6 +195,20 @@ function main() {
 
   fs.writeFileSync(OUTPUT_PATH, JSON.stringify(output, null, 2) + '\n', 'utf8');
   console.log(`Offline pack asset manifest written to ${OUTPUT_PATH} (${entries.length} pack(s)).`);
+
+  syncServiceWorkerPrefixes();
+}
+
+// The service worker is a static public file, so the build writes the pack
+// cache-name prefixes into dist/sw.js from the offline pack module.
+function syncServiceWorkerPrefixes(): void {
+  const swPath = path.join(DIST_DIR, 'sw.js');
+  if (!fs.existsSync(swPath)) return;
+  const source = fs.readFileSync(swPath, 'utf8');
+  const updated = source
+    .replace(/const PACK_PREFIX = '[^']*';/, `const PACK_PREFIX = ${JSON.stringify(PACK_CACHE_PREFIX)};`)
+    .replace(/const STAGING_PREFIX = '[^']*';/, `const STAGING_PREFIX = ${JSON.stringify(PACK_STAGING_PREFIX)};`);
+  if (updated !== source) fs.writeFileSync(swPath, updated, 'utf8');
 }
 
 main();

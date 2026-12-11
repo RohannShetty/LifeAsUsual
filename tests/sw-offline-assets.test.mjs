@@ -2,9 +2,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import test from 'node:test';
+import { PACK_CACHE_PREFIX, PACK_STAGING_PREFIX } from '../src/lib/offline-packs.ts';
 
 const SCOPE = 'https://example.test/LifeAsUsual/';
 const workerSource = fs.readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
+
+test('service worker pack prefixes match the offline pack module', () => {
+  assert.ok(workerSource.includes(`const PACK_PREFIX = '${PACK_CACHE_PREFIX}';`));
+  assert.ok(workerSource.includes(`const STAGING_PREFIX = '${PACK_STAGING_PREFIX}';`));
+});
 
 function createWorker({ stores, cacheKeys = ['lasu-v0'], network, failPackAddAll } = {}) {
   const listeners = new Map();
