@@ -8,6 +8,8 @@
  * is revoked.
  */
 
+import { normalizeRoute } from './route-set.ts';
+
 export type PackState = 'unverified' | 'ai-reviewed-draft' | 'human-reviewed' | 'withdrawn';
 export type PackEligibility = 'eligible' | 'awaiting-review' | 'unavailable' | 'withdrawn';
 
@@ -96,8 +98,7 @@ function isValidDate(value: string): boolean {
 }
 
 export function normalizePackRoute(url: string): string {
-  const trimmed = url.replace(/^\/+|\/+$/g, '');
-  return trimmed ? '/' + trimmed + '/' : '/';
+  return normalizeRoute(url);
 }
 
 function readPack(raw: unknown): OfflinePack | null {

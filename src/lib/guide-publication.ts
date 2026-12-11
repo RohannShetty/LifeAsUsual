@@ -1,3 +1,5 @@
+import { normalizeRoute } from './route-set.ts';
+
 export const GUIDE_PUBLICATION_STATES = ['inherited-unverified', 'reviewed', 'withheld'] as const;
 export type GuidePublicationState = (typeof GUIDE_PUBLICATION_STATES)[number];
 
@@ -20,8 +22,7 @@ export const GUIDE_DISCLOSURE_MARKERS = [
 ];
 
 export function normalizeGuideRoute(route: string): string {
-  const trimmed = route.split('#')[0].split('?')[0];
-  return trimmed.endsWith('/') ? trimmed : trimmed + '/';
+  return normalizeRoute(route);
 }
 
 /**
