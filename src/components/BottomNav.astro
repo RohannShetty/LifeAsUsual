@@ -49,7 +49,7 @@ const navItems = [
 <nav class="bottom-nav-container" aria-label="Mobile navigation" data-bottom-nav>
   <div class="nav-scrim" aria-hidden="true"></div>
   <div class="liquid-glass liquid-glass-surface nav-capsule">
-    <div class="liquid-glass-mount" data-liquid-glass-mount data-liquid-glass-max-width="1023" data-glass-host aria-hidden="true"></div>
+    <div class="liquid-glass-mount" data-liquid-glass-mount data-liquid-glass-max-width="1023" data-liquid-glass-except=".nav-link,.nav-divider,.nav-settings" data-glass-host aria-hidden="true"></div>
     {navItems.map(item => {
       const isActive = currentPath === item.href || (item.path !== '/' && currentPath.includes(item.path));
       return (

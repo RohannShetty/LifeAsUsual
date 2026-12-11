@@ -27,6 +27,9 @@ function withinWidthGate(el: Element): boolean {
 function unmountAll(): void {
   for (const root of roots.values()) root.unmount();
   roots.clear();
+  for (const el of document.querySelectorAll('.liquid-glass-armed')) {
+    el.classList.remove('liquid-glass-armed');
+  }
 }
 
 async function mountAll(): Promise<void> {
@@ -44,9 +47,17 @@ async function mountAll(): Promise<void> {
     if (liquidGlassDisabled()) return;
     for (const el of mounts) {
       if (!el.isConnected || roots.has(el)) continue;
+      el.parentElement?.classList.add('liquid-glass-armed');
       const root = createRoot(el);
       roots.set(el, root);
-      root.render(createElement(mountModule.default));
+      const dataset = (el as HTMLElement).dataset;
+      root.render(
+        createElement(mountModule.default, {
+          except: dataset.liquidGlassExcept,
+          rim: dataset.liquidGlassRim ? Number(dataset.liquidGlassRim) : undefined,
+          light: dataset.liquidGlassLight ? Number(dataset.liquidGlassLight) : undefined,
+        })
+      );
     }
   } finally {
     loading = false;

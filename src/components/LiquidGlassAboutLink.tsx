@@ -54,7 +54,7 @@ export default function LiquidGlassAboutLink({
   if (!available) return null;
 
   return (
-    <GlassButton asChild className="liquid-glass-enhanced-link" size="lg">
+    <GlassButton asChild material="tinted" className="liquid-glass-enhanced-link bg-white/20" size="lg">
       <a href={href} className="action-btn-secondary">Start Reading Guide</a>
     </GlassButton>
   );

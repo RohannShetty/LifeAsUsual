@@ -16,6 +16,7 @@ Date: 2026-12-11
 - A capability gate guards every surface. The gate closes for no JavaScript, no WebGL2, reduced motion, reduced transparency, forced colours, and the in-app Reduce Transparency setting.
 - The CSS look stays under each surface. The engine replaces it only after the first drawn frame.
 - Container surfaces set swell and pull off. Buttons keep swell and pull. Button targets measure at least 44 px.
+- Surface mounts exclude their content from the backdrop snapshot. The mount script arms each surface before mounting. The About button uses tinted glass.
 - The library files carry the MIT license. One line differs from the registry copy. The focus ring uses the site jade colour.
 - The settings sheet and the TOC sheet keep CSS glass. A canvas drifts inside a scroll container. A fixed host wrapper must land first.
 - The feature does not change content, data, trust records, or gate logic. The bundled code sends no third-party request.

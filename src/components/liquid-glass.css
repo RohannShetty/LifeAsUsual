@@ -26,8 +26,24 @@
   contain: layout style;
 }
 
+/* The chrome script adds this class before it mounts the engine.
+   The engine reads the first painted ancestor colour as its surface colour.
+   A translucent white CSS tint would read as a light surface on a dark page.
+   Transparent here lets the walk reach the page colour scheme instead.
+   The sheen gradients and the border stay, so the fallback look barely moves. */
+.liquid-glass-surface.liquid-glass-armed {
+  background-color: transparent;
+}
+
 /* When the engine draws, the canvas owns the surface look.
    Drop the CSS background, blur, border, and shadow that sit below it. */
+/* The enhanced About link replaces the scoped plain link.
+   The scoped text-decoration rule cannot reach the React-rendered anchor. */
+.liquid-glass-enhanced-link {
+  text-decoration: none;
+  color: var(--theme-text);
+}
+
 .liquid-glass-surface:has(> .liquid-glass-mount[data-glass-ready]) {
   background-color: transparent;
   -webkit-backdrop-filter: none;

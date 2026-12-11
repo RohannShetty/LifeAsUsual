@@ -78,7 +78,7 @@ const sealTicks = Array.from({ length: 12 }, (_, index) => {
   <div data-calm-chapter={isCalm ? "true" : "false"} class="chapter-page-root">
   <!-- Slim Sticky Chapter Header -->
   <aside class="sticky-chapter-header liquid-glass liquid-glass-surface" aria-label="Chapter progress">
-    <div class="liquid-glass-mount" data-liquid-glass-mount data-glass-host aria-hidden="true"></div>
+    <div class="liquid-glass-mount" data-liquid-glass-mount data-liquid-glass-except=".header-inner,.chapter-progress-track" data-glass-host aria-hidden="true"></div>
     <div class="header-inner">
       <div class="header-titles">
         <span class="chapter-badge">Ch {chapter.chapter}</span>
