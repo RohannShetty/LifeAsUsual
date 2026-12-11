@@ -19,7 +19,7 @@ const manifestUrl = resolvePath('offline-packs-manifest.json');
     <p class="muted">Reading progress is stored on this device only and is not affected by being offline.</p>
   </div>
 
-  <section class="pack-section" aria-labelledby="packs-title" data-manifest-url={manifestUrl}>
+  <section class="pack-section" aria-labelledby="packs-title" data-manifest-url={manifestUrl} data-pack-cache-prefix={PACK_CACHE_PREFIX} data-pack-staging-prefix={PACK_STAGING_PREFIX}>
     <h2 id="packs-title">Save pages for offline reading</h2>
     <p class="pack-lead">
       Download approved guides you may need without a connection. Only the packs you download are saved on this device; updates are manual, and withdrawn or unverified packs are never downloadable.
@@ -78,7 +78,7 @@ const manifestUrl = resolvePath('offline-packs-manifest.json');
   </section>
 </BaseLayout>
 
-<script define:vars={{ packCachePrefix: PACK_CACHE_PREFIX, packStagingPrefix: PACK_STAGING_PREFIX }}>
+<script>
   interface AssetManifestEntry {
     id: string;
     contentRevision: string;
@@ -96,6 +96,8 @@ const manifestUrl = resolvePath('offline-packs-manifest.json');
 
   const section = document.querySelector<HTMLElement>('.pack-section');
   const manifestUrl = section?.dataset.manifestUrl ?? '';
+  const packCachePrefix = section?.dataset.packCachePrefix ?? '';
+  const packStagingPrefix = section?.dataset.packStagingPrefix ?? '';
 
   const packs = Array.from(document.querySelectorAll<HTMLElement>('[data-pack]')).map((element) => ({
     id: element.dataset.pack ?? '',
