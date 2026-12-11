@@ -1,4 +1,4 @@
-import { assessLesson, type CanonicalLesson } from './content-trust';
+import { assessLesson, hasQualifiedReviewForClaims, type CanonicalLesson } from './content-trust';
 import { normalizePackRoute, type TrustSummary } from './offline-packs';
 import { deriveGuideOfflineTrust } from './guide-offline-trust';
 import publications from '../../data/india-publications.json';
@@ -37,17 +37,7 @@ export function loadPackTrustSummary(): TrustSummary {
     const highRiskClaimIds = record.lesson.claims
       .filter((claim) => claim.risk === 'high' || claim.risk === 'critical')
       .map((claim) => claim.id);
-    const hasQualifiedReview = highRiskClaimIds.length === 0 ||
-      (record.lesson.humanApproval?.independent === true &&
-        Boolean(record.lesson.humanApproval.qualification.trim()) &&
-        record.lesson.verification?.some((event) =>
-          event.method === 'qualified-human' &&
-          event.verdict === 'pass' &&
-          event.lessonRevision === record.lesson!.revision &&
-          event.reviewer.trim() &&
-          event.reportPath.trim() &&
-          highRiskClaimIds.every((claimId) => event.claimIds.includes(claimId))
-        ));
+    const hasQualifiedReview = hasQualifiedReviewForClaims(record.lesson, highRiskClaimIds);
 
     if (!hasQualifiedReview) specialistReviewRequiredHelpRoutes.add(route);
   }

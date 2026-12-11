@@ -9,6 +9,8 @@
  * record, or a sensitive route whose notice disappeared all fail closed.
  */
 
+import { normalizeRoute } from './route-set.ts';
+
 export const INHERITED_PUBLICATION_STATES = ['ai-draft-labelled', 'reviewed', 'withheld'] as const;
 export type InheritedPublicationState = (typeof INHERITED_PUBLICATION_STATES)[number];
 
@@ -38,8 +40,7 @@ export const AI_DRAFT_NOTICE_MARKERS = [
 ] as const;
 
 export function normalizeInheritedRoute(route: string): string {
-  const parts = route.split('/').filter(Boolean);
-  return '/' + parts.join('/') + '/';
+  return normalizeRoute(route);
 }
 
 export function inheritedPublicationErrors(input: InheritedPublicationInput): string[] {

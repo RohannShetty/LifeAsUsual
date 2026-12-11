@@ -1,4 +1,5 @@
 import { assessLesson, type CanonicalLesson } from './content-trust';
+import { normalizeRoute } from './route-set.ts';
 
 export interface IndiaPublicationRecord {
   route: string;
@@ -6,8 +7,7 @@ export interface IndiaPublicationRecord {
 }
 
 export function normalizePublicationRoute(route: string): string {
-  const parts = route.split('/').filter(Boolean);
-  return parts.length === 0 ? '/' : '/' + parts.join('/') + '/';
+  return normalizeRoute(route);
 }
 
 /**

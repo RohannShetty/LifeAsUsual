@@ -39,7 +39,7 @@ jobs:
         run: node --test tests/inventory-approval.test.mjs
       - name: Test inventory progress summary
         run: node --experimental-strip-types --test tests/verify-inventory.test.mjs
-      - name: Check deterministic full inventory
-        run: node scripts/india-first-audit.mjs --check
+      - name: Generate deterministic full inventory
+        run: node scripts/india-first-audit.mjs
       - name: Verify inventory coverage and review queue
         run: node --experimental-strip-types scripts/verify-inventory.ts

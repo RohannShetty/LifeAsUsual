@@ -12,11 +12,18 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const root = path.resolve(".");
 const inventoryPath = path.join(root, "reports/india-first-inventory/legacy-inventory.csv");
 const indiaDir = path.join(root, "data/en-in/chapters");
 const outPath = path.join(root, "reports/india-first-inventory/coverage.md");
+
+// The csv is generated, not committed. Generate it before the first read so
+// a fresh checkout does not fail with ENOENT (tests import this module).
+if (!fs.existsSync(inventoryPath)) {
+  execFileSync(process.execPath, [path.join(root, "scripts/india-first-audit.mjs")], { cwd: root, stdio: "inherit" });
+}
 
 const ALLOWED_DISPOSITIONS = new Set(["UNASSESSED", "KEEP", "REWRITE", "REPLACE", "COMBINE", "RETIRE", "HOLD",
   "PROPOSED_KEEP", "PROPOSED_REWRITE", "PROPOSED_REPLACE", "PROPOSED_COMBINE", "PROPOSED_RETIRE", "PROPOSED_HOLD"]);

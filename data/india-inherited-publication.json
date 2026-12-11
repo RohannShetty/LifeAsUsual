@@ -1,6 +1,6 @@
 {
-  "$comment": "Declared publication policy for inherited chapter routes. Derived from reports/india-first-inventory/legacy-inventory.csv risk_triage_signals; state ai-draft-labelled means the page shows the AI-reviewed draft notice and does not claim verification. scripts/verify-published-lessons.ts fails closed on undeclared or stale routes, on reviewed routes without a trust record, and on sensitive routes whose template lost the draft notice.",
-  "source": "reports/india-first-inventory/legacy-inventory.csv",
+  "$comment": "Declared publication policy for inherited chapter routes. Derived from the generated legacy-inventory.csv risk_triage_signals (node scripts/india-first-audit.mjs); state ai-draft-labelled means the page shows the AI-reviewed draft notice and does not claim verification. scripts/verify-published-lessons.ts fails closed on undeclared or stale routes, on reviewed routes without a trust record, and on sensitive routes whose template lost the draft notice.",
+  "source": "generated:reports/india-first-inventory/legacy-inventory.csv",
   "routes": [
     {
       "route": "/chapters/01-do-not-die-early/",

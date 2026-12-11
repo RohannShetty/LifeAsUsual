@@ -1,4 +1,4 @@
-import { assessLesson, type CanonicalLesson } from './content-trust';
+import { assessLesson, hasQualifiedReviewForClaims, type CanonicalLesson } from './content-trust';
 import { normalizePackRoute } from './offline-packs';
 
 export interface GuidePublicationPolicyEntry {
@@ -14,21 +14,6 @@ export interface GuideCanonicalPublication {
 export interface GuideOfflineTrustSummary {
   reviewedGuideRoutes: Set<string>;
   specialistReviewRequiredGuideRoutes: Set<string>;
-}
-
-function hasQualifiedCurrentReview(lesson: CanonicalLesson, claimIds: string[]): boolean {
-  if (claimIds.length === 0) return true;
-  if (lesson.humanApproval?.independent !== true ||
-      !lesson.humanApproval.qualification.trim()) return false;
-
-  return Boolean(lesson.verification?.some((event) =>
-    event.method === 'qualified-human' &&
-    event.verdict === 'pass' &&
-    event.lessonRevision === lesson.revision &&
-    event.reviewer.trim() &&
-    event.reportPath.trim() &&
-    claimIds.every((claimId) => event.claimIds.includes(claimId))
-  ));
 }
 
 /**
@@ -67,7 +52,7 @@ export function deriveGuideOfflineTrust(
     const highRiskClaimIds = lesson.claims
       .filter((claim) => claim.risk === 'high' || claim.risk === 'critical')
       .map((claim) => claim.id);
-    if (!hasQualifiedCurrentReview(lesson, highRiskClaimIds)) {
+    if (!hasQualifiedReviewForClaims(lesson, highRiskClaimIds)) {
       specialistReviewRequiredGuideRoutes.add(route);
     }
   }

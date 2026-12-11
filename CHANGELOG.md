@@ -15,8 +15,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Add ADR-013, a rewritten BRIEF section 8, and a rewritten liquid-glass spec. The WebGL system now governs chrome glass.
 - Record the approved runtime exception. The engine uses bundled code and sends no third-party request.
 
+### Changed
+
+- Generate the inventory reports instead of committing them. The audit script writes `legacy-inventory.csv` and `summary.md`, and `verify-inventory.ts` writes `coverage.md`. The inventory workflow generates both files in CI. `editorial-decisions.json` keys stay sorted so branches do not collide at the file tail.
+- Use one route normalisation module (`src/lib/route-set.ts`) for the publication gate, the inherited publication gate, the guide gate, claim coverage, and offline packs. Each module keeps its exported name.
+- Use one qualified-review predicate (`hasQualifiedReviewForClaims`) in the content-trust module. Guide offline trust, offline pack trust, and evidence assessment call that one predicate.
+- Generate the service worker pack cache-name prefixes in `dist/sw.js` at build time from the offline pack module. The offline page reads the prefixes from a dataset attribute instead of string literals.
+
+### Fixed
+
+- Return focus to the plain About link when the liquid glass gate closes at runtime. ADR-013 requires the focus move. Remove the `bg-white/20` utility so the enhanced button uses site tokens only.
+
 ### Evidence
 
+- Architecture deepening branch: `npm run check` passed with 0 errors. `npm run prebuild` passed. `npm run build` passed, and `dist/sw.js` carries the generated pack prefixes.
+- Node tests passed: 31 offline and service worker tests, 14 inventory audit tests, and 3 verify-inventory tests. A new Playwright test covers gate-close focus return. No local browser run occurred for that test.
 - `npm run precheck` passed. `npm run prebuild` passed.
 - `npm run verify:publication` passed for 1 help, 34 chapter, and 9 guide routes.
 - `npm run check:links` passed for 56 pages and 2,441 links.

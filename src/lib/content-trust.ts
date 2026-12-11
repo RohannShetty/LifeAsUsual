@@ -127,6 +127,26 @@ export function validateJurisdiction(value: string): boolean {
   return normalized === 'IN' || EXPECTED_INDIA_JURISDICTION_CODES.has(normalized);
 }
 
+/**
+ * True when an independent qualified reviewer passed the current revision
+ * for every named claim. Callers pass the claim subset they gate on:
+ * offline packs pass high-risk claims only.
+ */
+export function hasQualifiedReviewForClaims(lesson: CanonicalLesson, claimIds: string[]): boolean {
+  if (claimIds.length === 0) return true;
+  if (lesson.humanApproval?.independent !== true) return false;
+  if (!lesson.humanApproval.qualification.trim()) return false;
+  return Boolean(lesson.verification?.some((event) =>
+    event.method === 'qualified-human' &&
+    event.verdict === 'pass' &&
+    event.lessonRevision === lesson.revision &&
+    validPastDate(event.reviewedAt) &&
+    event.reviewer.trim() &&
+    event.reportPath.trim() &&
+    claimIds.every((claimId) => event.claimIds.includes(claimId))
+  ));
+}
+
 export function assessLesson(lesson: CanonicalLesson): TrustAssessment {
   const errors: string[] = [];
   const warnings: string[] = [];

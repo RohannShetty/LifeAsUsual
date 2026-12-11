@@ -10,6 +10,8 @@
  * cannot grow without an intentional edit.
  */
 
+import { normalizeRoute } from './route-set.ts';
+
 export const CLAIM_COVERAGE_SCHEMA = 'india-first-claim-coverage/v1';
 
 export interface ClaimCoverageExemption {
@@ -40,8 +42,7 @@ export interface ClaimCoverageInput {
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 export function normalizeClaimRoute(route: string): string {
-  const parts = String(route ?? '').split('/').filter(Boolean);
-  return parts.length === 0 ? '/' : '/' + parts.join('/') + '/';
+  return normalizeRoute(route);
 }
 
 export function claimCoverageErrors(input: ClaimCoverageInput): string[] {

@@ -23,6 +23,13 @@ export default function LiquidGlassAboutLink({
     let cancelled = false;
     const updateAvailability = () => {
       if (liquidGlassDisabled() || !hasWebGL2()) {
+        // Why: unmount drops focus to the body. Move focus to the plain link before unmount (ADR-013).
+        const fallback = document.getElementById(fallbackId);
+        const active = document.activeElement;
+        if (fallback instanceof HTMLAnchorElement && active instanceof HTMLAnchorElement && active.classList.contains('liquid-glass-enhanced-link')) {
+          fallback.hidden = false;
+          fallback.focus({ preventScroll: true });
+        }
         setAvailable(false);
         return;
       }
@@ -47,14 +54,20 @@ export default function LiquidGlassAboutLink({
       document.querySelector<HTMLAnchorElement>('.liquid-glass-enhanced-link')?.focus({ preventScroll: true });
     }
     return () => {
+      // Why: gate close unmounts the enhanced link. Unhide first, then move focus to the plain link (ADR-013).
+      const active = document.activeElement;
+      const hadEnhancedFocus = active instanceof HTMLAnchorElement && active.classList.contains('liquid-glass-enhanced-link');
       fallback.hidden = false;
+      if (hadEnhancedFocus) {
+        fallback.focus({ preventScroll: true });
+      }
     };
   }, [available, fallbackId]);
 
   if (!available) return null;
 
   return (
-    <GlassButton asChild material="tinted" className="liquid-glass-enhanced-link bg-white/20" size="lg">
+    <GlassButton asChild material="tinted" className="liquid-glass-enhanced-link" size="lg">
       <a href={href} className="action-btn-secondary">Start Reading Guide</a>
     </GlassButton>
   );

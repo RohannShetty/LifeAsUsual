@@ -187,7 +187,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (process.argv.includes('--check')) {
     for (const [name, content] of Object.entries(files)) {
       if (!fs.existsSync(path.join(out,name)) || fs.readFileSync(path.join(out,name),'utf8') !== content)
-        throw new Error('Editorial inventory drift: ' + name + '. Run node scripts/india-first-audit.mjs and commit the refreshed report.');
+        throw new Error('Editorial inventory drift: ' + name + '. Run node scripts/india-first-audit.mjs to regenerate the inventory reports.');
     }
   } else {
     fs.mkdirSync(out,{recursive:true});

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { IndiaPublicationRecord } from '../src/lib/publication-gate';
-import type { CanonicalLesson } from '../src/lib/content-trust';
+import { hasQualifiedReviewForClaims, type CanonicalLesson } from '../src/lib/content-trust';
 import { assessChapter, scoreClaim, type ClaimConfidence, type EvidenceArtifact } from '../src/lib/confidence-scoring';
 import type { ClaimRisk } from '../src/lib/content-trust';
 
@@ -84,14 +84,7 @@ function jurisdictionFitFor(claimJurisdiction: string, sources: { jurisdiction: 
 
 function qualifiedReviewFor(lesson: CanonicalLesson, claimId: string): boolean {
   if (lesson.reviewStatus !== 'human-reviewed') return false;
-  if (lesson.humanApproval?.independent !== true) return false;
-  return (lesson.verification ?? []).some(
-    (event) =>
-      event.method === 'qualified-human' &&
-      event.verdict === 'pass' &&
-      event.lessonRevision === lesson.revision &&
-      event.claimIds.includes(claimId),
-  );
+  return hasQualifiedReviewForClaims(lesson, [claimId]);
 }
 
 function scoreLesson(

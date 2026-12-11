@@ -36,12 +36,12 @@ Use the reader flow: **What happened? → Urgency → Eligibility → Documents 
 ## Content inventory and review
 
 Run the deterministic inventory command: node scripts/india-first-audit.mjs
-Check the committed baseline: node scripts/india-first-audit.mjs --check
 Run safety tests: node --test tests/india-first-audit.test.mjs
 
-Outputs:
+Outputs (generated, not committed):
 - reports/india-first-inventory/legacy-inventory.csv (all inherited IDs with unchanged anchors and editorial fields)
 - reports/india-first-inventory/summary.md (chapter counts and candidate triage counts)
+- reports/india-first-inventory/coverage.md (written by scripts/verify-inventory.ts)
 
 Every row begins **UNASSESSED**, with NO claim-level source verification performed by the audit and NONE as reviewer approval. Screening flags are *candidates*, not defect verdicts. Human-reviewed status must never be inferred from an AI review label, evidence grade or passing test.
 

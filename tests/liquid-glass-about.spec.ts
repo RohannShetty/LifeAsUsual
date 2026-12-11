@@ -62,6 +62,28 @@ test.describe('Liquid Glass About link enhancement', () => {
     await expect(page.locator(enhanced)).toHaveCount(0);
   });
 
+  test('returns focus to the plain link when the gate closes at runtime', async ({ page }) => {
+    const supportsWebGL2 = await page.evaluate(() => {
+      const context = document.createElement('canvas').getContext('webgl2');
+      context?.getExtension('WEBGL_lose_context')?.loseContext();
+      return context !== null;
+    });
+    test.skip(!supportsWebGL2, 'This browser does not provide WebGL2.');
+
+    await page.goto('/about/');
+    const glassLink = page.locator(enhanced);
+    await expect(glassLink).toBeVisible();
+    await glassLink.focus();
+    await expect(glassLink).toBeFocused();
+
+    await page.evaluate(() => {
+      document.documentElement.setAttribute('data-reduce-transparency', 'true');
+    });
+    await expect(page.locator(fallback)).toBeVisible();
+    await expect(page.locator(fallback)).toBeFocused();
+    await expect(page.locator(enhanced)).toHaveCount(0);
+  });
+
   test('loads no third-party resources', async ({ page }) => {
     const externalRequests: string[] = [];
     page.on('request', (request) => {

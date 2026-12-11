@@ -21,5 +21,10 @@ howtolivebetter-india-edition.zip
 data/en-in/all-chapters.json
 reports/lighthouse-*.json
 
+# Generated inventory reports (from editorial-decisions.json + chapter data)
+reports/india-first-inventory/legacy-inventory.csv
+reports/india-first-inventory/summary.md
+reports/india-first-inventory/coverage.md
+
 # Local visual audit output
 reports/visual/
