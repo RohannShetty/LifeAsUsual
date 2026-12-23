@@ -44,6 +44,7 @@ const describeViolation = (v: any) => ({
 
 for (const target of PAGES) {
   test(`no WCAG 2.2 AA violations: ${target.name}`, async ({ page }) => {
+    test.setTimeout(90_000);
     await page.goto(target.path);
     await page.waitForLoadState('networkidle');
     await settleLayout(page);

@@ -41,6 +41,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Disable bubble and popup animation when the reader requests reduced motion.
 - Update `README.md` and `docs/maintenance.md` to remove stale counts and release-version wording.
 - Ignore local skill copies, audit output, logs, and mission notes in `.gitignore`.
+- Give the accessibility layout scan and intent-fork navigation check longer CI timeouts.
 - Record the 2026-12-11 local checks. Lighthouse ran twice on the preview build. Each run scored performance 68. Accessibility, best-practices, and SEO scored 100 on the home page and the About page. The limiter is main-thread JavaScript in headless software WebGL. Per-palette contrast passed at 12.32 or higher across midnight, monsoon, pearl, and ivory.
 
 ### Evidence

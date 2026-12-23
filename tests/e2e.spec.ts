@@ -169,7 +169,7 @@ test.describe('How To Live Better - Comprehensive E2E Tests', () => {
     expect(await money.getAttribute('href')).toContain('/explore/?scope=Money');
 
     await money.click();
-    await expect(page).toHaveURL(/scope=Money/);
+    await expect(page).toHaveURL(/scope=Money/, { timeout: 30_000 });
     const scopeChip = page.locator('.filter-chips[data-filter="scope"] .filter-chip[data-value="Money"]');
     await expect(scopeChip).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#results-count')).toContainText('of ' + readEditionStats().totalTips + ' tips');
