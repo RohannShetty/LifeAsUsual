@@ -55,10 +55,14 @@ The inherited 34-chapter / 765-tip edition is a legacy corpus. It is not a size,
 - Run the smallest test set that covers the change. Run it on the final commit.
 - List every command you did not run. Do not mark a gate complete without evidence.
 - Do not merge unverified work or claim professional review without evidence.
-- Core commands: `npm run check`, `npm run build`, and scoped `npx playwright test`.
-- Dependency security gate: `npm audit --omit=dev --audit-level=high`.
-- Use the `jia-verify-change` skill for the command matrix by change type.
-- Use the `jia-release-ops` skill for release, rollback, and PWA withdrawal work.
+ - Core commands: `npm run check`, `npm run build`, and scoped `npx playwright test`.
+ - Dependency security gate: `npm audit --omit=dev --audit-level=high`.
+ - Use GitHub Actions for the full browser matrix. Run only the local commands that cover the change.
+ - Do not commit local audit output, logs, downloaded skill copies, or mission notes. Inspect `.gitignore` and `git status` before a commit.
+ - Push a release commit before you tag. Wait for `Verify India edition` on that commit. Then create the tag and GitHub release.
+ - Use the `jia-verify-change` skill for the command matrix by change type.
+ - Use the `jia-release-ops` skill for release, rollback, and PWA withdrawal work.
+ - Read `docs/lessons/2026-12-23-playwright-release.md` before browser test or release work. Read `docs/playwright-replacement-plan.md` before test-stack changes.
 
 ## Prose standard
 

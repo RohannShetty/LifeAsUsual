@@ -14,15 +14,18 @@ Follow `docs/maintenance.md` sections 5 to 7 for the full release, rollback, and
 ## Release constraints
 
 - Use SemVer. Tags use `vX.Y.Z`.
-- Check that the tree is clean and `master` is the commit you intend to release.
-- Run the full release sequence in `docs/maintenance.md` before you tag.
-- Update `CHANGELOG.md` with a dated section. Each statement must match merged code.
-- Create `docs/release-notes-X.Y.Z.md` from the dated changelog section.
-- Update `package.json`. Commit as `chore(release): vX.Y.Z`.
-- Do not deploy a commit whose required check is not green.
-- Pages deploys on every push to `master`. A direct push publishes.
-- Create a GitHub release with `gh release create`. Use `docs/release-notes-X.Y.Z.md`.
-- Record the commit, CI run, artifact, and production check.
+ - Check that the tree is clean and `master` is the commit you intend to release.
+ - Run the local release checks in `docs/maintenance.md` before you push. GitHub Actions runs the full Playwright suite.
+ - Update `CHANGELOG.md` with a dated section. Each statement must match merged code.
+ - Create `docs/release-notes-X.Y.Z.md` from the dated changelog section.
+ - Update `package.json` and `package-lock.json`. Commit as `chore(release): vX.Y.Z`.
+ - Check `git status --short` before the release commit. Keep local audit output, logs, skill copies, and mission notes out of the release.
+ - Push the release commit before you tag. Wait for `Verify India edition` on that commit to pass.
+ - Only then create and push the tag, then create the GitHub release with `gh release create`. Use `docs/release-notes-X.Y.Z.md`.
+ - Do not deploy a commit whose required check is not green.
+ - Pages deploys on every push to `master`. A direct push publishes.
+ - Do not use the full local Playwright suite as a release gate.
+ - Record the commit, CI run, artifact, and production check.
 
 ## Rollback
 

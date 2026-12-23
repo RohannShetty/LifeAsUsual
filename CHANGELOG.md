@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- Add `docs/playwright-replacement-plan.md` with the replacement and drop list for Playwright gates.
+- Add `docs/lessons/2026-12-23-playwright-release.md` with release, CI, and local browser-test lessons.
+
+### Changed
+
+- Make GitHub Actions the full browser-test gate. Require a green `Verify India edition` run before a tag.
+- Update `AGENTS.md`, `docs/maintenance.md`, and the verification and release skills with local-check and artifact rules.
+
+---
+
 ## [3.1.0] - 2026-12-23
 
 ### Added

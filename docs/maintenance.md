@@ -73,34 +73,48 @@ A machine cannot decide whether a colour is legible on a real handset. Record th
 Version numbers follow SemVer. Tags are `vX.Y.Z` and each one carries a GitHub release.
 
 1. Check that the tree is clean and `master` is the commit you intend to release.
-2. Run the full sequence:
+2. Run the local release checks:
 
    ```bash
    npm ci
    npm run check
    npm run build
    npm run check:links
+   npm run check:anchors
    npm run scan:terms -- --final
    node --test tests/seo-metadata.test.mjs
-   npx playwright test
+   npm run test:sw
+   npm audit --omit=dev --audit-level=high
    ```
-3. Check that the last Pages deployment succeeded on that commit:
+
+   GitHub Actions runs the full Playwright suite. Do not run the full suite locally. See `docs/lessons/2026-12-23-playwright-release.md`.
+
+3. Update `CHANGELOG.md` with a dated section. Each statement must match merged code.
+4. Create `docs/release-notes-X.Y.Z.md` from the dated changelog section.
+5. Update `package.json` and `package-lock.json`. Commit as `chore(release): vX.Y.Z`.
+6. Push `master`. Wait for `Verify India edition` on that commit to pass:
+
+   ```bash
+   gh run list --repo RohannShetty/LifeAsUsual --branch master --limit 5
+   gh run watch <run-id> --exit-status
+   ```
+
+   If it fails, read `gh run view <run-id> --log-failed`, push a focused fix, and wait again.
+
+7. Check that the Pages deployment succeeded on that commit:
 
    ```bash
    gh run list --repo RohannShetty/LifeAsUsual --branch master --limit 5
    gh api repos/RohannShetty/LifeAsUsual/pages --jq '{status,html_url}'
    ```
-4. Update `CHANGELOG.md` with a dated section. Each statement must match merged code.
-5. Create `docs/release-notes-X.Y.Z.md` from the dated changelog section.
-6. Update `package.json`. Commit as `chore(release): vX.Y.Z`.
-7. Tag and push:
+8. Tag and push:
 
    ```bash
    git tag -a vX.Y.Z -m "vX.Y.Z"
    git push origin vX.Y.Z
    gh release create vX.Y.Z --title "vX.Y.Z" --notes-file docs/release-notes-X.Y.Z.md
    ```
-8. Check production. Section 7 covers the steps.
+9. Check production. Section 7 covers the steps.
 
 Do not deploy a commit whose required check is not green. The Pages workflow runs on every push to `master`, so a direct push publishes.
 
