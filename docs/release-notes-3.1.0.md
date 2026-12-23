@@ -22,6 +22,7 @@ A feature and maintenance release. It adds WebGL liquid glass for chrome control
 - `.gitignore` excludes local audit output, logs, skill copies, and mission notes. The working tree stays clean.
 - `package.json` and `package-lock.json` move to `3.1.0`.
 - Slow CI runners get longer timeouts on the accessibility scroll scan and intent-fork navigation check.
+- Selected Mark Read and Save buttons switch to their high-contrast state without a transition.
 
 ## Compatibility
 
