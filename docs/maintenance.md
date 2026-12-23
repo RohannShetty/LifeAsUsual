@@ -2,7 +2,7 @@
 
 This is the operating guide for whoever maintains LifeAsUsual after the 3.0.0 release. It records what runs, what a person still has to do, and how to recover.
 
-Read `AGENTS.md` first. It holds the hard rules. This file holds the routine.
+Read `AGENTS.md` first. It holds the hard rules. This file holds the routine. The `jia-*` skills under `.agents/skills/` hold task-specific contracts.
 
 ## 1. Local setup
 
@@ -26,7 +26,7 @@ npm run check          # astro check: types and templates
 npx playwright test    # behaviour; build first, because Playwright serves dist/
 ```
 
-`npm run dev` runs `predev`, which regenerates `data/en-in/` and runs the India verification. If you edit `data/en/` or `data/en-in/overrides/`, run `npm run build` before you trust a page.
+`npm run dev` runs `predev`, which regenerates `data/en-in/` and runs the India verification. If you edit `data/en/all-chapters.json` or `data/en-in/chapters/`, run `npm run build` before you trust a page. `data/en-in/overrides/` feeds `scripts/build-india-chapter.ts`.
 
 ## 3. Gates and what they protect
 
@@ -43,16 +43,18 @@ Every gate fails closed. Do not add `|| true` and do not set `continue-on-error`
 | `verify:review-integrity` | Retired review labels, unearned verification wording |
 | `verify:inventory` | A non-reproducible 765-tip inventory |
 | `verify:actions` | A third-party action that is not pinned to a full SHA |
-| `check:labels`, `check:anchors` | A broken fragment or duplicate id |
+| `check:anchors` | A broken fragment or duplicate id |
 | `scan:terms -- --final` | Source-edition wording on a published page |
 
-Run `npm run precheck` and `npm run prebuild` before you push. CI runs both through the npm lifecycle.
+Run `npm run check` and `npm run build` before you push. The npm lifecycle runs `precheck` and `prebuild`. Use the `jia-verify-change` skill to pick the minimum checks for a change.
+
+For a GitHub Pages build, set `BASE=/LifeAsUsual/` before `npm run check:links` or `npm run check:anchors`.
 
 ## 4. Browser and accessibility checks
 
-`npx playwright test` runs 1260 checks at 360, 390, 768 and 1440.
+`npx playwright test` runs the four viewport projects and the three engine projects in `playwright.config.ts`.
 
-`tests/cross-browser.spec.ts` runs in Chromium, Firefox and WebKit and covers the eight widths in the release contract: 320, 360, 390, 430, 768, 1024, 1280, 1440. It asserts one column, one `h1`, no console error, a working settings sheet, a saved preference across reload and a working notes fold.
+`tests/cross-browser.spec.ts` runs in Chromium, Firefox, and WebKit. It covers the eight release widths: 320, 360, 390, 430, 768, 1024, 1280, 1440. It asserts one column, one `h1`, no console error, a working settings sheet, a saved preference across reload, and a working notes fold.
 
 `tests/a11y.spec.ts` runs axe with the WCAG 2.0, 2.1 and 2.2 AA tag sets on eight page types. `tests/reader-defaults.spec.ts` pins the body size, the heading order and two pointer targets.
 
@@ -61,8 +63,8 @@ Manual checks remain necessary. Before a release, do all of these by hand:
 1. Tab through `/` and one chapter. Check for a visible focus ring at every step.
 2. Open `/help/report-financial-cyber-fraud/` at 320 px and check the checklist is usable with one thumb.
 3. Turn on reduced motion, then reload. Check that no burst plays.
-4. Set text size to Large, then reload. Confirm the choice survives.
-5. Share one page link in a chat app. Confirm the card image appears.
+4. Set the text size to Large, then reload. Check the choice survives.
+5. Share one page link in a chat app. Check the card image appears.
 
 A machine cannot decide whether a colour is legible on a real handset. Record the phone, the OS and the result.
 
@@ -70,36 +72,35 @@ A machine cannot decide whether a colour is legible on a real handset. Record th
 
 Version numbers follow SemVer. Tags are `vX.Y.Z` and each one carries a GitHub release.
 
-1. Confirm the tree is clean and `master` is the commit you intend to release.
+1. Check that the tree is clean and `master` is the commit you intend to release.
 2. Run the full sequence:
 
    ```bash
    npm ci
-   npm run precheck
-   npm run prebuild
-   npm run build
    npm run check
+   npm run build
    npm run check:links
    npm run scan:terms -- --final
    node --test tests/seo-metadata.test.mjs
    npx playwright test
    ```
-3. Confirm the last Pages deployment succeeded on that commit:
+3. Check that the last Pages deployment succeeded on that commit:
 
    ```bash
    gh run list --repo RohannShetty/LifeAsUsual --branch master --limit 5
    gh api repos/RohannShetty/LifeAsUsual/pages --jq '{status,html_url}'
    ```
 4. Update `CHANGELOG.md` with a dated section. Each statement must match merged code.
-5. Bump `package.json`. Commit as `chore(release): vX.Y.Z`.
-6. Tag and push:
+5. Create `docs/release-notes-X.Y.Z.md` from the dated changelog section.
+6. Update `package.json`. Commit as `chore(release): vX.Y.Z`.
+7. Tag and push:
 
    ```bash
    git tag -a vX.Y.Z -m "vX.Y.Z"
    git push origin vX.Y.Z
    gh release create vX.Y.Z --title "vX.Y.Z" --notes-file docs/release-notes-X.Y.Z.md
    ```
-7. Check production. Section 7 covers the steps.
+8. Check production. Section 7 covers the steps.
 
 Do not deploy a commit whose required check is not green. The Pages workflow runs on every push to `master`, so a direct push publishes.
 
@@ -107,12 +108,12 @@ Do not deploy a commit whose required check is not green. The Pages workflow run
 
 The site is static, so a rollback is a revert.
 
-- A bad page: revert the commit on `master`, and the next push republishes.
-- A bad release: `gh release delete vX.Y.Z` and delete the tag, then revert the release commit.
-- A bad deploy: re-run the last known-good workflow from the Actions tab. Pages keeps the previous artifact.
-- Reader data: nothing to roll back. Progress and settings live on the device. A schema change must keep the existing keys and add a migration. `tests/e2e.spec.ts` and `tests/recall-ledger.spec.ts` cover the current shape.
+- If a page is bad, revert the commit on `master`. The next push republishes.
+- If a release is bad, run `gh release delete vX.Y.Z` and delete the tag. Then revert the release commit.
+- If a deploy is bad, re-run the last known-good workflow from the Actions tab. Pages keeps the previous artifact.
+- Reader data has no rollback. Progress and settings live on the device. A schema change must keep the existing keys and add a migration. `tests/e2e.spec.ts` and `tests/recall-ledger.spec.ts` cover the current shape.
 
-Never force-push `master` and never delete a tag that a reader could have installed as a PWA. A PWA keeps working from cache, so a withdrawal needs a new service-worker version and a content revocation record.
+Do not force-push `master`. Do not delete a tag that a PWA reader may have installed. A PWA continues to work from cache. A withdrawal needs a new service-worker version and a content revocation record.
 
 ## 7. Production smoke test
 
@@ -126,7 +127,7 @@ done
 curl -s "$BASE/robots.txt"
 ```
 
-Then open the site in a browser and confirm four things:
+Then open the site in a browser and check four things:
 
 1. The home page shows the intent fork and no console error.
 2. A chapter page opens its notes fold and records progress.
@@ -144,28 +145,31 @@ npm audit                                  # informational: dev dependencies
 npm run build && npx playwright test
 ```
 
-Astro is a build dependency. A static build has no production runtime dependency except what ships in `dist/`, so a dev-only advisory cannot reach a reader. Report it anyway, and record any accepted exception in `PLAN.md` with its reason.
+Astro is a build dependency. A static build has no production runtime dependency except what ships in `dist/`, so a dev-only advisory cannot reach a reader. Report the advisory anyway. Record any accepted exception in `PLAN.md` with its reason.
 
 Update one major at a time. Read the changelog, then rebuild and run the suite. `@playwright/test` and `astro` move together most often.
 
 ## 9. Security checks
 
 - Every third-party action stays pinned to a full 40-character SHA with its version in a trailing comment. `npm run verify:actions` enforces it.
-- No credential belongs in this repository. If you find one, rotate it first, then delete it from history with the owner's agreement.
+- If you find a credential, rotate it first. Then delete it from history with the owner's agreement.
 - Reader data never leaves the device. Do not add analytics, cookies, third-party fonts or any script from another origin without an approved privacy decision.
 - Do not add a `dangerouslySetInnerHTML` or `set:html` call on reader input. Chapter and guide bodies come from reviewed data files.
 
 ## 10. Content review and source verification
 
-The review-status vocabulary is closed. See `docs/review-status.md`. In short the values are `source`, `draft`, `source-checked` and `reviewed`. No other value exists.
+`docs/review-status.md` defines the inherited review labels: `source`, `draft`, `source-checked`, and `reviewed`. The chapter manifest in `data/en-in/manifest.json` uses its own status values: `queued`, `draft`, `checked`, and `reviewed`.
+
+The guided publication model in `src/lib/content-trust.ts` uses `unverified`, `ai-reviewed-draft`, `human-reviewed`, and `withdrawn`. Locale records in `src/lib/locales.ts` use `source`, `unverified`, `ai-reviewed-draft`, `human-reviewed`, and `withdrawn`. Keep each record on its own schema.
 
 To assess a tip:
 
 1. Extract the claim and its locator with `npm run evidence:extract`.
 2. Retrieve the cited passage with `npm run evidence:retrieve`.
-3. Challenge it with `npm run evidence:challenge`. A wall, a paywall or an empty shell is a failed retrieval, never a pass.
-4. Write the finding into `reports/` with the exact locator, the date and the jurisdiction.
-5. Move a chapter to `source-checked` only with `scripts/india-mark-verified.ts` and a PASS verdict in the chapter report.
+3. Challenge it with `npm run evidence:challenge`. A wall, a paywall, or an empty page is a failed retrieval, never a pass.
+4. Write the finding into `reports/` with the exact locator, the date, and the jurisdiction.
+5. Write the chapter report to `reports/verification/chapter-NN.md` with a PASS verdict.
+6. Run `npx tsx scripts/india-mark-verified.ts <chapter>` to move the chapter to `source-checked`. Then run `npm run india:data`.
 
 AI review is `source-checked`. It is never `reviewed`. Do not edit a review record to make a gate pass.
 
@@ -182,12 +186,12 @@ The repository currently holds no approval key, so the gate reports zero approve
 
 ## 12. Offline packs and the service worker
 
-Three packs exist in `dist/offline-packs-manifest.json`. None is eligible for download, and the page says so.
+`data/offline-packs.json` defines three packs. `scripts/build-offline-packs.ts` writes `dist/offline-packs-manifest.json`. At v3.0.0, no pack is eligible for download because required review evidence is absent. The page states this.
 
-- To change a pack, edit `data/` and rebuild. `scripts/build-offline-packs.ts` writes the manifest and the per-pack hashes.
-- Bump `VERSION` in `public/sw.js` when the precache list changes, so a reader receives the new shell.
-- `npm run test:sw` checks pack integrity. A stale, truncated or swapped cache must fail.
-- Revoking a pack means removing it from the manifest and bumping the shell version. A reader who already installed it keeps the copy until the next online visit. Record the withdrawal in `CHANGELOG.md`.
+- To change a pack, edit `data/offline-packs.json` and rebuild. `scripts/build-offline-packs.ts` writes the manifest and the per-pack hashes.
+- Update `VERSION` in `public/sw.js` when the precache list changes, so a reader receives the new shell.
+- `npm run test:sw` checks pack integrity. A stale, truncated, or swapped cache must fail.
+- To revoke a pack, delete it from the manifest and update the shell version. A reader who installed it keeps the copy until the next online visit. Record the withdrawal in `CHANGELOG.md`.
 
 ## 13. Issues and the tracker
 
@@ -199,7 +203,7 @@ Epic #4 is the acceptance tracker. Issues #5 to #8 own source and trust, journey
 
 ## 14. What automation does not do
 
-No job does any of the following. A person must.
+No job does any of the following tasks. A person must do each task.
 
 - Approve content.
 - Sign an editorial decision.

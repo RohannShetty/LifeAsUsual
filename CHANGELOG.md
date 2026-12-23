@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Add seven on-demand `jia-*` skills under `.agents/skills/` for editorial safety, legacy corpus work, localization, privacy and accessibility, verification, prose style, and release operations.
+- Add `tests/verify-instructions.test.mjs`. Expand `scripts/verify-instructions.mjs` to check skill links, YAML frontmatter, Cursor rule pointers, and instruction scope.
 - Add one shared WebGL2 liquid-glass engine for chrome surfaces. The bottom nav capsule, the left rail, the sticky chapter header, and the About call to action render through it by default.
 - Keep the plain CSS look under each surface. A capability gate unmounts the engine for no JavaScript, no WebGL2, reduced motion, reduced transparency, forced colours, and the in-app Reduce Transparency setting.
 - Add ADR-013, a rewritten BRIEF section 8, and a rewritten liquid-glass spec. The WebGL system now governs chrome glass.
@@ -21,11 +23,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Use one route normalisation module (`src/lib/route-set.ts`) for the publication gate, the inherited publication gate, the guide gate, claim coverage, and offline packs. Each module keeps its exported name.
 - Use one qualified-review predicate (`hasQualifiedReviewForClaims`) in the content-trust module. Guide offline trust, offline pack trust, and evidence assessment call that one predicate.
 - Generate the service worker pack cache-name prefixes in `dist/sw.js` at build time from the offline pack module. The offline page reads the prefixes from a dataset attribute instead of string literals.
+- Replace the root `AGENTS.md` contract with a shorter authority chain, a read-only `source/` boundary, an equal-prominence rule, a scoped STE standard, and a skill index. Reduce `.cursor/rules/project.mdc` to a pointer.
+- Move task-specific rules from `AGENTS.md` and `docs/maintenance.md` into the `jia-*` skills. Remove duplicate lifecycle commands and stale maintenance details.
 
 ### Fixed
 
 - Return focus to the plain About link when the liquid glass gate closes at runtime. ADR-013 requires the focus move. Remove the `bg-white/20` utility so the enhanced button uses site tokens only.
 - Restore the CSS glass look when the WebGL engine draws no frame within four seconds. The armed class no longer leaves a chrome surface transparent after a failed engine start.
+- Fix maintenance drift for review-status vocabularies, release notes, offline packs, `PROPOSED_*` dispositions, verification paths, and reader labels.
+- Fix STE wording and instruction drift guard gaps found in the review, including frontmatter checks and full skill-link checks.
 - Record the 2026-12-11 local checks. Lighthouse ran twice on the preview build. Each run scored performance 68. Accessibility, best-practices, and SEO scored 100 on the home page and the About page. The limiter is main-thread JavaScript in headless software WebGL. Per-palette contrast passed at 12.32 or higher across midnight, monsoon, pearl, and ivory.
 
 ### Evidence
@@ -40,6 +46,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The full Playwright suite passed 1,383 tests on the first run. Two tests failed. Targeted reruns then passed both files: engine-webkit cross-browser 19 tests and ornament desktop 9 tests. The full rerun runs in CI on the pull request.
 - `npm audit --omit=dev --audit-level=high` found 0 vulnerabilities. The full audit reported 4 moderate findings and no high or critical findings.
 - No Lighthouse run occurred. No per-palette contrast measurement occurred for the enhanced button.
+- Instruction cleanup: `npm run verify:instructions` passed. `node --test tests/verify-instructions.test.mjs tests/ci-gate-coverage.test.mjs tests/delivery-snapshot.test.mjs tests/workflow-structure.test.mjs` passed 19 tests. The STE linter reported 0 violations on the 10 changed instruction files. The full build and Playwright suite were not run for this docs-only change.
 
 
 ---

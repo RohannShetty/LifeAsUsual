@@ -61,6 +61,9 @@ jobs:
       - name: Test review-status integrity guard
         run: node --test tests/verify-review-integrity.test.mjs
 
+      - name: Test instruction drift guard
+        run: node --test tests/verify-instructions.test.mjs
+
       - name: Verify every gate and gate test actually runs in CI
         run: node --test tests/ci-gate-coverage.test.mjs
 
