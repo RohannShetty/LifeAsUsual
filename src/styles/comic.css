@@ -6,7 +6,7 @@
   background-size: 8px 8px;
 }
 
-[data-theme="light"] .comic-halftone {
+html[data-theme="light"] .comic-halftone {
   background-image: radial-gradient(rgba(4, 17, 15, 0.06) 1.5px, transparent 1.5px);
 }
 
@@ -145,6 +145,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sfx-popup {
+    animation: none;
+  }
+
   ::view-transition-old(reading-column),
   ::view-transition-new(reading-column) {
     animation-duration: 1ms;

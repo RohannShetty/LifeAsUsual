@@ -459,6 +459,7 @@ import currency from '../../data/currency.json';
   }
 
   const STORAGE_KEY = 'htlb_settings_v1';
+  let lastSettingsFocus: HTMLElement | null = null;
   const LIGHT_PALETTES = ['pearl', 'ivory'];
 
   const sheet = document.getElementById('settings-sheet');
@@ -583,6 +584,7 @@ import currency from '../../data/currency.json';
   }
 
   function openSheet() {
+    lastSettingsFocus = document.activeElement as HTMLElement | null;
     applySettings(currentSettings);
     syncUi(currentSettings);
     if (sheet) sheet.inert = false;
@@ -595,12 +597,14 @@ import currency from '../../data/currency.json';
   }
 
   function closeSheet() {
+    const wasOpen = sheet?.classList.contains('is-open') === true;
     sheet?.classList.remove('is-open');
     backdrop?.classList.remove('is-open');
     if (sheet) sheet.inert = true;
     sheet?.setAttribute('aria-hidden', 'true');
     backdrop?.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (wasOpen) lastSettingsFocus?.focus({ preventScroll: true });
   }
 
   openBtns.forEach(btn => btn?.addEventListener('click', openSheet));

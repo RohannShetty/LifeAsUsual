@@ -170,7 +170,7 @@ const KOLAM_PATH = (() => {
     padding: 0.75rem 0.85rem;
   }
 
-  :global([data-theme="light"]) .chapter-cluster {
+  :global(html[data-theme="light"]) .chapter-cluster {
     background: rgba(0, 0, 0, 0.03);
     border-color: rgba(4, 17, 15, 0.06);
   }
@@ -236,12 +236,12 @@ const KOLAM_PATH = (() => {
       inset 0 1px 1px rgba(255, 255, 255, 0.8);
   }
 
-  :global([data-theme="light"]) .map-bead {
+  :global(html[data-theme="light"]) .map-bead {
     background: rgba(4, 17, 15, 0.1);
     border-color: rgba(4, 17, 15, 0.2);
   }
 
-  :global([data-theme="light"]) .map-bead.is-read {
+  :global(html[data-theme="light"]) .map-bead.is-read {
     background: var(--color-jade);
     border-color: var(--color-ink);
   }

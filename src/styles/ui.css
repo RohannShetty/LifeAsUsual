@@ -192,7 +192,7 @@ a, button, input, select, textarea {
 .tip-card { scroll-margin-top: 92px; }
 
 /* Warm-paper glass adjustment for the Ivory palette. */
-[data-theme="light"][data-palette="ivory"] .liquid-glass {
+html[data-theme="light"][data-palette="ivory"] .liquid-glass {
   background: color-mix(in srgb, #fffaf1 62%, transparent);
   border-color: rgba(32, 26, 19, 0.1);
   box-shadow: 0 12px 30px rgba(65, 47, 26, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.85);

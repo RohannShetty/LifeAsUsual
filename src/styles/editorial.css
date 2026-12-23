@@ -11,7 +11,7 @@
 
 [data-page-type='chapter'] .chapter-content .chapter-hero {
   padding-bottom: 1.1rem;
-  border-bottom: 1px solid var(--glass-border, rgba(147, 163, 201, 0.25));
+  border-bottom: 1px solid var(--theme-hairline);
   margin-bottom: 1.4rem;
 }
 

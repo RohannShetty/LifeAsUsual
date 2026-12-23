@@ -93,7 +93,7 @@ const { checklist } = Astro.props;
 <style>
   .checklist-page { max-width: 760px; margin: 0 auto; padding: 1rem 0 3rem; }
   .checklist-breadcrumb { margin-bottom: 1rem; }
-  .back-link { color: var(--color-jade); text-decoration: none; }
+  .back-link { color: var(--color-jade-text); text-decoration: none; }
   .checklist-head { margin-bottom: 1.5rem; }
   .checklist-title { font-family: var(--font-display); font-size: clamp(1.8rem, 4.5vw, 2.4rem); margin: 0.6rem 0 0.5rem; color: var(--theme-text); }
   .checklist-meta { color: var(--color-ink-muted); font-size: 0.95rem; }
@@ -109,7 +109,7 @@ const { checklist } = Astro.props;
   .checklist-step.is-done .checklist-label { color: var(--color-ink-muted); text-decoration: line-through; }
   .checklist-check { inline-size: 1.5rem; block-size: 1.5rem; margin-top: 0.1rem; accent-color: var(--color-jade); }
   .checklist-label { line-height: 1.55; cursor: pointer; }
-  .checklist-status { color: var(--color-jade); font-size: 0.9rem; min-height: 1.2em; }
+  .checklist-status { color: var(--color-jade-text); font-size: 0.9rem; min-height: 1.2em; }
   .checklist-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
   .btn-action { padding: 0.5rem 0.9rem; border-radius: 10px; cursor: pointer; font: inherit; }
   .btn-outline { background: transparent; border: 1px solid color-mix(in srgb, var(--color-jade) 40%, var(--theme-hairline)); color: var(--theme-text); }

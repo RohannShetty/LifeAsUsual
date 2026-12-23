@@ -83,7 +83,7 @@
   --radius-sm: 10px;
 }
 
-[data-theme="light"] {
+html[data-theme="light"] {
   --theme-bg: #EFF2F4;
   --theme-surface: #E2E8EE;
   --theme-text: #0A1020;
@@ -127,7 +127,7 @@
 }
 
 /* Dark palette 2: Monsoon Ink — warm charcoal, same semantic accents. */
-[data-theme="dark"][data-palette="monsoon"] {
+html[data-theme="dark"][data-palette="monsoon"] {
   color-scheme: dark;
   --theme-bg: #12100e;
   --theme-surface: #211c17;
@@ -150,7 +150,7 @@
 }
 
 /* Light palette 1: Chandni — moonlit cool light. */
-[data-theme="light"] {
+html[data-theme="light"] {
   color-scheme: light;
   --theme-bg: #EFF2F4;
   --theme-surface: #E2E8EE;
@@ -176,7 +176,7 @@
 }
 
 /* Light palette 2: Kora — raw silk, warm and quiet. */
-[data-theme="light"][data-palette="ivory"] {
+html[data-theme="light"][data-palette="ivory"] {
   color-scheme: light;
   --theme-bg: #F7F3EA;
   --theme-surface: #EDE4D2;

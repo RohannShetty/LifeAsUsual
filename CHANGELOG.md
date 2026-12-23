@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
-## [Unreleased]
+## [3.1.0] - 2026-12-23
 
 ### Added
 
@@ -25,6 +25,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Generate the service worker pack cache-name prefixes in `dist/sw.js` at build time from the offline pack module. The offline page reads the prefixes from a dataset attribute instead of string literals.
 - Replace the root `AGENTS.md` contract with a shorter authority chain, a read-only `source/` boundary, an equal-prominence rule, a scoped STE standard, and a skill index. Reduce `.cursor/rules/project.mdc` to a pointer.
 - Move task-specific rules from `AGENTS.md` and `docs/maintenance.md` into the `jia-*` skills. Remove duplicate lifecycle commands and stale maintenance details.
+- Reconcile `PLAN.md` with `master` `ee67e01` and the 11 December review.
+- Update `skills-lock.json` to schema version 2.
+- Refresh the local performance baseline from the 2026-12-23 build.
 
 ### Fixed
 
@@ -32,6 +35,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Restore the CSS glass look when the WebGL engine draws no frame within four seconds. The armed class no longer leaves a chrome surface transparent after a failed engine start.
 - Fix maintenance drift for review-status vocabularies, release notes, offline packs, `PROPOSED_*` dispositions, verification paths, and reader labels.
 - Fix STE wording and instruction drift guard gaps found in the review, including frontmatter checks and full skill-link checks.
+- Apply theme text, muted, hairline, and card tokens to page chrome, so light palettes keep contrast.
+- Scope theme selectors to `html[...]`, so document-root theme attributes match each palette.
+- Make closed filter sheets and the start cast note inert. Return focus to the trigger when a sheet closes.
+- Disable bubble and popup animation when the reader requests reduced motion.
+- Update `README.md` and `docs/maintenance.md` to remove stale counts and release-version wording.
+- Ignore local skill copies, audit output, logs, and mission notes in `.gitignore`.
 - Record the 2026-12-11 local checks. Lighthouse ran twice on the preview build. Each run scored performance 68. Accessibility, best-practices, and SEO scored 100 on the home page and the About page. The limiter is main-thread JavaScript in headless software WebGL. Per-palette contrast passed at 12.32 or higher across midnight, monsoon, pearl, and ivory.
 
 ### Evidence
@@ -47,6 +56,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `npm audit --omit=dev --audit-level=high` found 0 vulnerabilities. The full audit reported 4 moderate findings and no high or critical findings.
 - No Lighthouse run occurred. No per-palette contrast measurement occurred for the enhanced button.
 - Instruction cleanup: `npm run verify:instructions` passed. `node --test tests/verify-instructions.test.mjs tests/ci-gate-coverage.test.mjs tests/delivery-snapshot.test.mjs tests/workflow-structure.test.mjs` passed 19 tests. The STE linter reported 0 violations on the 10 changed instruction files. The full build and Playwright suite were not run for this docs-only change.
+- Release 3.1.0 checks are recorded in `docs/release-notes-3.1.0.md`.
 
 
 ---

@@ -29,7 +29,7 @@
     inset 0 1px 2px rgba(255, 255, 255, 0.45);
 }
 
-[data-theme="light"] .liquid-glass {
+html[data-theme="light"] .liquid-glass {
   background: color-mix(in srgb, white 55%, transparent);
   border: 1px solid rgba(255, 255, 255, 0.65);
   border-top-color: rgba(255, 255, 255, 0.85);
@@ -51,7 +51,7 @@
   color: var(--theme-text);
 }
 
-[data-theme="light"] .fake-glass {
+html[data-theme="light"] .fake-glass {
   background: var(--theme-card-strong);
   border: 1px solid rgba(4, 17, 15, 0.08);
   border-top: 1px solid rgba(255, 255, 255, 0.9);
@@ -101,7 +101,7 @@
   border-color: rgba(255, 255, 255, 0.18) !important;
 }
 
-[data-theme="light"][data-reduce-transparency="true"] .liquid-glass {
+html[data-theme="light"][data-reduce-transparency="true"] .liquid-glass {
   background: #FFFFFF !important;
   border-color: rgba(4, 17, 15, 0.15) !important;
 }

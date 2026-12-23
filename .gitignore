@@ -28,3 +28,22 @@ reports/india-first-inventory/coverage.md
 
 # Local visual audit output
 reports/visual/
+
+# Local audit artifacts and logs
+.audit/
+debug.log
+reports/evidence/fetch-cache/
+
+# Local mission notes and handoffs
+LIFEASUSUAL-ISSUE-149-EXECUTION.md
+LIFEASUSUAL_AUTONOMOUS_DELIVERY_MISSION.md
+LifeAsUsual-Major-Release-Execution-Plan.md
+docs/LifeAsUsual_Autonomous_MVP_Completion_Plan.md
+docs/handoffs/2026-12-08-v3.0.0-release-handoff.md
+docs/handoffs/2026-12-09-issue-149-cls-handoff.md
+
+# Local skill installs and copies
+.agents/skills/modern-web-guidance/
+.claude/skills/modern-web-guidance/
+.claude/skills/frontend-design
+data/skills/frontend-design

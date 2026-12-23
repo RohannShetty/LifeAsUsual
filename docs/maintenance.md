@@ -1,6 +1,6 @@
 # Maintenance guide
 
-This is the operating guide for whoever maintains LifeAsUsual after the 3.0.0 release. It records what runs, what a person still has to do, and how to recover.
+This is the operating guide for whoever maintains LifeAsUsual after the 3.1.0 release. It records what runs, what a person still has to do, and how to recover.
 
 Read `AGENTS.md` first. It holds the hard rules. This file holds the routine. The `jia-*` skills under `.agents/skills/` hold task-specific contracts.
 
@@ -186,7 +186,7 @@ The repository currently holds no approval key, so the gate reports zero approve
 
 ## 12. Offline packs and the service worker
 
-`data/offline-packs.json` defines three packs. `scripts/build-offline-packs.ts` writes `dist/offline-packs-manifest.json`. At v3.0.0, no pack is eligible for download because required review evidence is absent. The page states this.
+`data/offline-packs.json` defines three packs. `scripts/build-offline-packs.ts` writes `dist/offline-packs-manifest.json`. At v3.1.0, no pack is eligible for download because required review evidence is absent. The page states this.
 
 - To change a pack, edit `data/offline-packs.json` and rebuild. `scripts/build-offline-packs.ts` writes the manifest and the per-pack hashes.
 - Update `VERSION` in `public/sw.js` when the precache list changes, so a reader receives the new shell.

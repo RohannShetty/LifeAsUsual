@@ -1,7 +1,7 @@
 # LifeAsUsual — India-First Product Completion Plan (P0–P9)
 
 > **Status:** ACTIVE DELIVERY PLAN, not a claim of completion  
-> **Plan revision:** 2026-12-03 · baseline refreshed after exact-claim pipeline integration; refresh at each agent run  
+> **Plan revision:** 2026-12-11 · reconciled against master `ee67e01` (#154) and the 11 December review
 > **Repository:** https://github.com/RohannShetty/LifeAsUsual  
 > **Canonical goal:** https://github.com/RohannShetty/LifeAsUsual/issues/4  
 > **Approved roadmap:** `docs/india-first-roadmap.md`  
@@ -22,7 +22,7 @@
 
 Where earlier wording in this file conflicts with these, this block wins: P0's publication gate must cover inherited chapter routes, not only `src/pages/help/**`; P4 must ship two equal first-class entry points; P9 is mandatory before any promotion or "finished platform" claim.
 
-**Authority precedence (when instructions disagree):** safety and law; explicit owner decisions; current GitHub epic #4 and verified issue acceptance; approved India-first roadmap; this plan; current implementation contracts/tests; historical `BRIEF.md`, old `PLAN.md`, legacy AGENTS/Cursor translation-era directions. Preserve historical documentation as historical material, but do not let obsolete English-only, fixed-765-public-output or RMB/faithful-translation rules control new Indian material. In the first documentation PR, reconcile the actual repo instructions so this precedence is explicit.
+**Authority precedence (when instructions disagree):** safety and law; explicit owner decisions; current GitHub epic #4 and verified issue acceptance; approved India-first roadmap; this plan; current implementation contracts/tests; historical `BRIEF.md`, old `PLAN.md`, legacy AGENTS/Cursor translation-era directions. Preserve historical documentation as historical material, but do not let obsolete English-only, fixed-765-public-output or RMB/faithful-translation rules control new Indian material. The instruction reconciliation is recorded in 0.3.
 
 **Operating rules:**
 
@@ -51,6 +51,7 @@ Where earlier wording in this file conflicts with these, this block wins: P0's p
 | **Acceptance gate complete** | User-observable behavior + tests + sources/review + verified release evidence all satisfy the gate |
 
 ### 0.2 Baseline snapshot revalidated on 28 November 2026 (delivery run 2): **refresh before changing checkboxes**
+> Snapshot order note: 0.2 to 0.2k are historical and are not in date order. 0.2l is current.
 
 - **Master:** `6d53b1447218a8199e1146e9cfdbb30b91c44a21`. This run merged #85, #84, #86, #87 and #88 on top of `8da359b`; each exact PR head passed its required checks before a squash merge, and post-merge master verification is recorded in the epic.
 - **Merged this cycle (28 November 2026):**
@@ -60,7 +61,7 @@ Where earlier wording in this file conflicts with these, this block wins: P0's p
   - **#87** delivers the P7.2 checklist interface: a checklists index with an honest empty state while no record is approved, an approved-only detail route (`getStaticPaths` from the validated registry), accessible checkboxes, device-local progress with clear/export/print, and an offline-safe runner. The registry remains intentionally empty; no checklist is published.
   - **#88** moves six high-consequence Chapter 5 money tips (`5-6`, `5-12`, `5-16`, `5-25`, `5-26`, `5-27`) from `UNASSESSED` to explicit `PROPOSED_HOLD`/`PROPOSED_REWRITE` with citation-specificity rationale. Proposals only; no source passage independently verified and no reviewer claimed.
 - **PR #83 exact-head evidence:** `392b37da32a3758e559731571f2704fdd48e0e63` passed [claim-level trust checks](https://github.com/RohannShetty/LifeAsUsual/actions/runs/45885407575) and [India verification/Playwright](https://github.com/RohannShetty/LifeAsUsual/actions/runs/45885407675). The dependency audit did not trigger because the workflow is path-filtered and no dependency manifest, lockfile or audit script changed; the unchanged dependency tree passed on base master in [run 45885105135](https://github.com/RohannShetty/LifeAsUsual/actions/runs/45885105135).
-- **PR #85 / claim and source jurisdiction validation:** open draft, head `01c5eafb3c3513912e012776bfece7c1d27224bd`. It extends the canonical 36-code check into `assessLesson()`, so unknown India-scoped claim/source jurisdictions such as `IN-XX` fail, while `IN-MH` claims may use national `IN` sources. Exact-head trust and India/Playwright workflows are running; do not treat this as verified or merged yet.
+- **PR #85 (historical):** the claim and source jurisdiction validation merged on 28 November 2026. See the entry above. Do not use this older draft note.
 - **Post-merge master verification:** [India edition verification](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46056417966) and [Pages deployment](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46056417940) were still running at the time this snapshot was prepared. The verification job had completed immutable-action verification, manifest validation, type-check, build, anchor validation and source-term scan; Playwright browser installation was still running. Pages build had passed; deploy was still running. Do not call either workflow complete until GitHub reports success.
 - **PR #82 / checklist publication gate:** merged as `02e28ab`. Exact-head India verification/Playwright [45690163815](https://github.com/RohannShetty/LifeAsUsual/actions/runs/45690163815), content-trust checks [45690163613](https://github.com/RohannShetty/LifeAsUsual/actions/runs/45690163613), and dependency audit [45690163559](https://github.com/RohannShetty/LifeAsUsual/actions/runs/45690163559) passed. The validator binds checklist/action/claim IDs to an exact lesson revision, jurisdiction, content hash and independent-review evidence. `data/india-checklists.json` intentionally contains zero approved records; there is no published checklist route or action advice. It cannot authenticate reviewer identity or credentials. P7.2 remains open.
 - **PR #79 / checklist progress storage:** merged as `4c7ddbe`. It provides local progress storage and migration only; no approved checklist content, interface, offline completion or device acceptance.
@@ -158,7 +159,7 @@ Where earlier wording in this file conflicts with these, this block wins: P0's p
 - **Evidence:** Chapter 14 account-security (14-1/14-2) remains 7/7 HELD. No new retrieval or challenge run has been produced. c5's reader-facing phrase “on their first try” is not validated merely by correcting its locator: the abstract says 52% of legitimate users failed to sign in, while Table 7 separates same-session and within-one-week outcomes. Challenge and editorial adjudication must resolve the exact metric before any wording or status change. The study is Google data, not India-population evidence.
 - **Next evidence task:** run only the seven exact account-security claim IDs through extraction, locator-aware retrieval and adversarial challenge. Inspect every passage, locator, hash, source relationship and challenge result; keep unsupported claims HELD. Do not rerun batches 03/04 until their source candidate sets are materially improved.
 - **Documentation refresh:** this snapshot supersedes the 3 December one and records the state after #129. Every run it cites has a terminal conclusion. `tests/delivery-snapshot.test.mjs` now fails if a newly committed snapshot describes a check as still running.
-- **Locales:** en-IN is the source bundle; hi-IN and mr-IN are machine-drafted and unreviewed. The UI bundle has 25 keys (17 used, 7 orphaned); 0/34 chapters and 0/765 tips are translated; audio tracks: 0.
+- **Locales:** en-IN is the source bundle; hi-IN and mr-IN are machine-drafted and unreviewed. The UI bundle has 25 keys (18 used, 7 orphaned); 0/34 chapters and 0/765 tips are translated; audio tracks: 0.
 - **Offline/checklists:** all three shipped packs remain ineligible for download; the checklist registry is empty. Offline asset and service-worker suites run in CI, but no real-device acceptance exists. Every Android device row remains pending.
 - **Open high-risk drafts:** PR #74 remains draft on an older base pending qualified independent financial/legal review. PR #75 remains draft and divergent; leave it untouched pending safe conflict resolution and qualified medical review.
 - **Release:** no P0–P9 acceptance gate is closed. Epic #4 remains OPEN; public promotion is not authorized.
@@ -180,8 +181,23 @@ Where earlier wording in this file conflicts with these, this block wins: P0's p
 - **Release status:** no P0–P9 acceptance gate is closed. Epic #4 remains open. Public promotion is still not authorized.
 
 **Snapshot semantics:** this records the released tree. Do not close checkboxes from this snapshot. Only update a checkbox when its full acceptance evidence exists.
+### 0.2l Current reconciliation snapshot - 11 December 2026
 
-### 0.3 How this file was integrated
+- **Master:** `ee67e01` (#154) on 11 December 2026.
+- **Merged after 0.2k:** #133, #137 and #144 to #154. This set includes the v3.0.0 release (#146), three-engine eight-width tests (#145), WebGL liquid glass (#152), font calibration (#151), the CLS spread statement (#150) and the CSS glass fallback (#154).
+- **Editorial inventory:** 765 IDs. 661 are `UNASSESSED`. 104 are `PROPOSED_*` (75 rewrite, 14 keep, 15 hold). 0 are owner-approved.
+- **Signed approvals:** `data/approval-keys.json` has 0 keys. No disposition can be owner-approved yet.
+- **Claim-coverage exemptions:** 43 dated exemptions are recorded.
+- **Locales:** 25 UI keys. 18 are used and 7 are orphaned. 0 of 34 chapters and 0 of 765 tips are translated. Audio has 0 tracks.
+- **Jurisdictions:** `IN-MH` is `draft`. Other states and UTs stay unsupported unless a separate review exists.
+- **Offline packs:** the `cyber-fraud-help` record says `human-reviewed`. The trust gate still blocks download because independent qualified review is absent. Do not read the record as download eligibility.
+- **Open owner actions:** register an Ed25519 approval key, resolve `fg-2027` or RBI instrument `Id=13543` before 1 January 2027, decide on branch `content/ch5-triage-batch-05-20261129` and PRs #74/#75, select two state pilots, name `hi-IN`/`mr-IN` reviewers, and decide the #149 CLS trade-off. Section 2.4 lists them.
+- **Release status:** no P0-P9 acceptance gate is closed. Epic #4 remains open. Public promotion is not authorized.
+- **Review disposition:** this snapshot applies the factual corrections from the 11 December review. A full ASD-STE100 rewrite of this file and the owner decisions stay open.
+
+**Snapshot semantics:** this records the current master. Do not close checkboxes from this snapshot.
+
+### 0.4 Historical integration snapshot - 28 November 2026 (superseded)
 
 - **Master:** `3bca72018298fc7bac88851f6ea048ba5c381ea4`. Post-merge India verification/Playwright [45688747404](https://github.com/RohannShetty/LifeAsUsual/actions/runs/45688747404) and Pages deployment [45688743949](https://github.com/RohannShetty/LifeAsUsual/actions/runs/45688743949) both passed on this exact master.
 - **PR #81:** merged as `3bca720` after exact-head India verification [45687161067](https://github.com/RohannShetty/LifeAsUsual/actions/runs/45687161067) passed. It refreshes the delivery baseline and risk register; it does not close any P0–P9 acceptance gate.
@@ -216,10 +232,10 @@ Do not reopen the completed PR #26/28/31/32 migration work unless a new concrete
 
 ### 1.1 One source of progress truth
 
-- Epic #4 is the public **acceptance tracker**. Issue #23 owns the editorial inventory/rebuild. #5 owns source/trust, #6 journeys/states, #7 languages/offline/audio, #8 identity/release, #3 mobile pointer, #25 security.
+- Epic #4 is the public **acceptance tracker**. Issue #23 owns the editorial inventory/rebuild. #5 owns source/trust, #6 journeys/states, #7 languages/offline/audio, #8 identity/release, #3 mobile pointer, #149 reader and UI defects.
 - Keep each GitHub issue checkbox synchronized with *verified evidence*, not estimates. Avoid parallel conflicting checklists that drift out of sync.
 - This file contains an **implementation queue**. Its `[x]` items are prior observed facts only. Do not check pending P0–P9 tasks without exact evidence.
-- In GitHub issue comments or `reports/delivery/STATUS.md`, record each package: `task ID | branch/PR | head SHA | CI URLs | artifact/reviewer evidence | merged SHA | production verification | remaining risk`.
+- In GitHub issue comments or `docs/delivery/execution-ledger.md`, record each package: `task ID | branch/PR | head SHA | CI URLs | artifact/reviewer evidence | merged SHA | production verification | remaining risk`.
 - Always compare linked issue text to actual PR state. Update incorrect historical wording (especially #15) without claiming unrelated gates are done.
 
 ### 1.2 PR standard
@@ -247,19 +263,21 @@ Each scoped PR must include: problem, affected acceptance tasks, changed files a
 | PR-M | Identity, accessibility, legal, privacy and correction operations | #8 | Research + owner approval for external changes |
 | PR-N | Release evidence and production validation | #4 / #8 | All mandatory gates |
 
+PR-A, PR-B and PR-C are complete. See P0.2, 0.3 and P0.4.
+
 Open smaller PRs when necessary; not all slices must run sequentially. The workflow must adapt to actual repository state, not manufacture PRs for already-complete work.
 
 ### 1.3 Evidence and review artifacts
 
 Use versioned, machine-readable JSON/CSV plus human-readable reports where appropriate. Suggested locations, created only when useful:
 
-- `reports/delivery/status.md`, `reports/delivery/risk-register.md`, `reports/delivery/release-evidence.md`
-- `reports/editorial/legacy-dispositions.csv` (or existing committed inventory extended, never duplicated)
-- `reports/editorial/claim-source-checks/<journey>.md`
-- `reports/editorial/reviewer-events/<lesson-revision>.md` (actual reviewers only)
-- `reports/migration/legacy-progress-fixtures/`
-- `reports/qa/mobile-device-matrix.md`, `reports/qa/offline-test-matrix.md`
-- `reports/security/dependency-reachability.md`
+- Current records: `docs/delivery/execution-ledger.md`, `docs/delivery/handoff-2026-12-08.md` and `docs/release-validation.md`.
+- `reports/india-first-inventory/legacy-inventory.csv` and `editorial-decisions.json` (extend these, never duplicate them).
+- `reports/evidence/` claim, source and challenge records.
+- Reserve for real reviewer events: `reports/editorial/reviewer-events/<lesson-revision>.md` (not present yet).
+- Reserve for migration fixtures: `reports/migration/legacy-progress-fixtures/` (not present yet).
+- `reports/product/real-device-acceptance.md` and the QA matrix when it is created.
+- `reports/security-risk-register.md`.
 
 ### 1.4 Definition of a real blocker
 
@@ -288,7 +306,7 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 **Goal:** establish a repeatable, trustworthy build and remove immediately actionable failures before expanding live high-risk advice. **Trackers:** #4, #3, #25, #23. **Parallelism:** CI engineering + dependency/security + editorial safety.
 
 ### P0.1 — Establish current truth
-- [x] Revalidated current master SHA, open PRs, issue states and recent Actions on 22 November 2026; see baseline 0.2.
+- [x] Master SHA revalidated on 11 December 2026 at `ee67e01` (#154). Open PR and issue states need a fresh check before release work.
 - [x] Identified stale claims about PR #26, issue #25 and the owner-confirmed fraud-guide self-review; correct these in the canonical epic and plan rather than repeating the old audit.
 - [ ] Verify the deployed origin against the tested SHA and capture a current production smoke/performance/accessibility baseline.
 - [x] Keep legacy behavior defects separate from India-first editorial gaps; prioritize high-risk user harms.
@@ -311,7 +329,7 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 - [x] No `pull_request_target` workflow was found; deploy write scope is isolated to the master Pages workflow.
 - [x] Pin all 13 third-party GitHub Actions references across five workflows to full 40-character commit SHAs matching their official release tags; add the fail-closed `verify:actions` verifier and regression tests, and restrict Pages deployment to master (PR #76, merged as `02b8251`). Exact-head checks and post-merge inventory, dependency audit and Pages deployment passed. The required post-merge India verification is recorded in baseline 0.2; this is not a general security clearance.
 - [ ] Assess non-npm ecosystems and plan a production runtime/security probe and penetration test. No container/OS package/signature audit or penetration test is included in PR #76.
-- [ ] Revalidate dependency and workflow state at release time; the 23 November audit and post-merge run are dated measurements, not a permanent security guarantee.
+- [ ] Revalidate dependency and workflow state at release time. The 11 December 2026 check found 0 production vulnerabilities and 4 moderate development-chain advisories (Astro, SVGO, css-what). Do not run `npm audit fix --force`, because it would downgrade Astro.
 
 ### P0.5 — Published high-risk review record integrity
 - [x] Compare PR #15, `data/india-publications.json`, the published help route and `reports/india-fraud-guide-human-review.md` with the content-trust rules.
@@ -320,7 +338,7 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 - [x] The publication build gate now inventories 1 help route, 34 inherited chapter routes and 9 guide routes. Inherited chapter routes require explicit declarations and a visible AI-draft notice; inherited guides require provenance declarations.
 - [ ] Claim-level `assessLesson` validation is still wired only to the help-route registry. Inherited chapter and guide routes do not yet have complete canonical claim/source records; route inventory and draft labels are not equivalent to claim-level verification.
 - [ ] Arrange qualified independent specialist review for the fraud guide before promoting high-risk claims as professionally verified. The owner's self-review is not that review.
-- [ ] Recheck the RBI 2026 amendment effective 1 January 2027 and other time-sensitive claims before that date; require a new revision-specific source/review event.
+- [ ] Before 1 January 2027, narrow the live `fg-2027` statement about faster complaint processing, or verify RBI instrument `Id=13543`. The primary-text recheck is in `reports/evidence/recheck-rbi-2027.md`.
 - [ ] Extend claim-level fail-closed review to all actionable public routes and add negative tests proving a high-risk inherited route without its required record cannot publish.
 
 ### P0.6 — Historical content/instruction reconciliation
@@ -329,10 +347,10 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 - [x] Add deterministic instruction-drift checks to precheck (#32); keep review-status integrity checks separate.
 - [ ] Recheck OpenSpec proposal/task records for stale English-only, China-translation or legacy-release requirements; PR #14 is a design record, not proof that every task is implemented.
 - [ ] Reconcile the upstream pinned submodule's historical 17-commit delta with the editorial report; do not import it blindly.
-- [ ] Finish Chapter 4 D1–D7 owner decisions and the prioritized claim-safety audit. The MoSPI Time Use Survey correction is already in PR #40; remaining recommendations still need owner sign-off.
-- [ ] Fix any remaining stale claims in `data/india-context.json`, `/about` and `/india` only when contradicted by current evidence; do not imply unreviewed chapters are approved.
+- [ ] Finish Chapter 4 `D4`-`D7` owner decisions and the claim-safety audit. `F1`-`F3` and `D1`-`D3` were recorded on 31 October in `reports/chapter-04-review-findings.md`. Formal human sign-off remains open.
+- [ ] Fix the stale claims in `data/india-context.json` (19 November 2026, 17 tips, "Still source text") only when current evidence contradicts them. Do not imply unreviewed chapters are approved.
 
-**P0 exit evidence:** exact-head green mandatory CI or explicitly quarantined nonrelease work; honest human-review semantics; linked security risk register; reproducible mobile regression checks; PR #26 safely resolved; deployment/release claims only if production verified. Do not block independent content draft work while a patchless dev dependency remains documented and controlled.
+**P0 exit evidence:** exact-head green mandatory CI or explicitly quarantined nonrelease work; honest human-review semantics; linked security risk register; reproducible mobile regression checks; no stale PR precondition; deployment/release claims only if production verified. Do not block independent content draft work while a patchless dev dependency remains documented and controlled.
 
 ---
 
@@ -343,7 +361,7 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 ### P1.1 — Trustworthy inventory pipeline
 - [x] PR #24 provides the deterministic 765-ID inventory. All 765 inherited IDs are present exactly once in the current India edition; no ID is missing from the edition.
 - [x] The inventory records route, source origin, scope, audience, risk signals, source URLs, evidence grade, inherited AI review label, chapter review metadata, candidate disposition and reviewer-approval separation.
-- [x] Current baseline: **765 total; 715 UNASSESSED; 50 PROPOSED_* (46 rewrites + 4 keeps); 0 owner-approved**. PR #72's Chapter 5 proposal is included; proposals remain separate from approved dispositions.
+- [x] Current baseline: **765 total; 661 UNASSESSED; 104 PROPOSED_* (75 rewrites + 14 keeps + 15 holds); 0 owner-approved**. Chapter 5 proposals are included. Proposals remain separate from approved dispositions.
 - [ ] Add verified source accessibility and claim-level checked-date coverage; current URL presence and manifest dates do not prove that each passage was readable or supports every claim.
 - [ ] Continue coverage reporting by chapter/risk/disposition candidate and approved state; never turn a proposal count into an editorial completion percentage.
 
@@ -354,7 +372,7 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 - [ ] Validate India-specific official source **passage and scope**, not just URL reachability. Record unavailable text as unresolved.
 - [ ] Apply editorial decisions in traceable chapter batches; no automatic final approval from simple heuristics or an LLM classification.
 - [ ] Flag cross-cutting inconsistencies, copied foreign figures, INR/RMB mix, India-unavailable procedures and outdated deadlines.
-- [ ] Maintain a countable queue with `UNASSESSED`, `CANDIDATE`, `SOURCE-CHECKED`, `REVIEWED`, `HOLD`, `IMPLEMENTED`, `RELEASED`, not a single misleading percentage.
+- [ ] Maintain a countable queue with `UNASSESSED`, `PROPOSED_*`, and owner-approved `KEEP`, `REWRITE`, `REPLACE`, `COMBINE`, `RETIRE` or `HOLD`. Do not use one misleading percentage.
 
 ### P1.3 — Public-information architecture from the decisions
 - [ ] Map tips to **Get help with a problem / Everyday life / Life stages / Browse topics**; keep linked journeys and topics independent of original chapter structure.
@@ -362,7 +380,7 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 - [ ] Plan redirects for retired/merged tips; never simply delete anchors or mark substitute material as already read.
 - [ ] Keep original source prose and derivative changes accurately attributed and versioned.
 
-**P1 exit evidence:** reproducible 765-ID inventory + every inherited ID has a documented editorial decision **or an explicit HOLD/UNASSESSED state with owner/review queue**; no false published-complete claim; traceable mappings for changed content. **Full editorial acceptance requires genuinely reviewed decisions**, not just 765 candidates.
+**P1 exit evidence:** reproducible 765-ID inventory + every inherited ID has a documented editorial decision including an explicit HOLD; no false published-complete claim; traceable mappings for changed content. **Full editorial acceptance requires genuinely reviewed decisions**, not just 765 candidates.
 
 ---
 
@@ -378,7 +396,7 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 
 ### P2.2 — Claim-level truth rules
 - [ ] Require exact evidence URL/document + section/table/page/quotation locator, issuing authority, version, applicable geography/audience, checked date and source accessibility.
-- [ ] Distinguish `unverified`, `ai-reviewed-draft`, `human-reviewed`, `qualified-specialist-reviewed` where applicable, `withdrawn/outdated`; never substitute an evidence-grade A for review status.
+- [ ] Distinguish `unverified`, `ai-reviewed-draft`, `human-reviewed` and `withdrawn`. Qualified specialist review is a separate field, not a fifth state. Never substitute an evidence grade A for review status.
 - [ ] Require independent verification attempts, recording failed retrieval and contradictions. Do not use a fake placeholder reviewer or self-review labelled independent.
 - [ ] Authenticate and scope human reviewer events to exact lesson revision, claim IDs, qualifications and approval outcome; allow revocation and re-review.
 - [ ] Fail closed on changed claims, missing/inconsistent source/reviewer events, stale applicability, unsupported state facts and future-dated evidence.
@@ -390,6 +408,8 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 - [ ] Connect claim-level `assessLesson` records to every actionable chapter and guide route. At present, the help-route registry is the only route set with complete canonical claim/source records.
 - [ ] Make checks cover every actionable publishable route with no bypass through direct imports, aliases or dynamically generated output.
 - [ ] Add negative tests for unregistered routes, source contradiction, unsupported locale/state, duplicate route, missing qualified review, withdrawn revision, stale source and misleading badge.
+- [x] `verify:claim-coverage` (#132), `verify:sources` (#139) and `verify:approvals` (#140) enforce claim coverage, source resolution and signed approvals.
+- [ ] Retire the 43 dated claim-coverage exemptions in `data/claim-coverage-exemptions.json`, or renew each one with an owner-approved reason and date.
 - [ ] Verify actual production output withholds a high-risk route when its required claim-level review is missing; a visible draft label is disclosure, not a professional approval.
 
 ### P2.4 — Reading continuity and data migration
@@ -423,7 +443,7 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 - [ ] Test one end-to-end scenario for each employment branch, plus excluded/ineligible/unknown paths and unsupported state selection.
 
 ### P3.3 — Remaining priority journeys
-- [ ] **Cyber-fraud:** revalidate published route after any source/effective-date change, limitations for authorized vs unauthorized transactions, 1930/report portal and bank escalation; re-review exact revision.
+- [ ] **Cyber-fraud:** revalidate the published route after any source or effective-date change. Cover authorized and unauthorized transactions, 1930, the report portal and bank escalation. Re-review the exact revision and resolve `fg-2027`.
 - [ ] **Emergency healthcare:** immediate help, verified emergency services, nearest appropriate facility guidance, public coverage pathways, no unsupported medical treatment instructions.
 - [ ] **Tenancy/housing:** agreements, deposits, notices, disputes, jurisdiction-sensitive caveats; no blanket India-wide tenant law claims.
 - [ ] **Identity corrections:** Aadhaar/PAN and related document corrections, official portal choices, identity/privacy/fee caveats and verified escalation.
@@ -436,7 +456,7 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 - [ ] Reader can choose a scenario and follow a complete action path including a truthful "unknown/not eligible/not supported" outcome.
 - [ ] Test source failures, 404 official links, changes in legal effective dates, retractions and correction reporting.
 
-**P3 exit evidence:** working, independently sourced representative Indian problem journeys accessible from home/search; risk controls actually enforced. Not every desired guide must be published if evidence/review is missing; held items stay explicitly open in the epic.
+**P3 exit evidence:** working, independently sourced the roadmap's named problem journeys accessible from home/search; risk controls actually enforced. Not every desired guide must be published if evidence/review is missing; held items stay explicitly open in the epic.
 
 ---
 
@@ -446,6 +466,7 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 
 ### P4.1 — Navigation and discovery
 - [ ] Ship **two equal first-class entry points**: the reading library and practical problem-solving guides, neither demoted to a secondary or archive experience, sharing search, discovery and accessible navigation (owner decision, 19 November 2026).
+- [x] `TwoWaysIn.astro` and `IntentFork.astro` ship the two entry points and the problem-first fork.
 - [ ] Preserve library deep links, anchors, bookmarks, reading progress and attribution through the new IA.
 - [ ] Home has **Get help with a problem**, **Everyday life**, **Life stages**, **Browse topics**, plus search; highlight urgent routes without distracting animation.
 - [ ] Allow changing state/UT and language without sign-in, with visible fallback/unsupported notice and no false coverage claims.
@@ -455,15 +476,17 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 
 ### P4.2 — Reading experience and progress
 - [ ] Preserve old reading features, picks, bookmarks, export/import, dark/light, font size and responsive chapter navigation where still useful.
-- [ ] Fix mobile bead pointer and recall deck; test scroll/overlay interactions, reduced motion, screen readers and slow/failed hydration.
+- [ ] Fix the mobile bead pointer. Test scroll and overlay interactions, reduced motion, screen readers and slow hydration. The recall deck regression is closed in P0.2.
 - [ ] Check no accidental auto-marking of new rewritten lessons as completed; show retired items transparently.
 - [ ] Avoid noisy mascot/comic treatment on illness, death, crisis, financial loss, disability and legal-risk advice.
 
 ### P4.3 — WCAG and performance
-- [ ] Target **WCAG 2.2 AA**: contrast, focus indicators, 44px-class tap targets where relevant, accessible names, forms/errors, landmarks, skip links and no color-only state.
+- [ ] Target **WCAG 2.2 AA**: contrast, focus indicators, 44px primary touch targets, with a recorded exception where the 24x24 WCAG 2.5.8 floor applies, accessible names, forms/errors, landmarks, skip links and no color-only state.
 - [ ] Test 360×800, 390×844, 768×1024, 1440×900 plus narrow and low-end Android actual hardware; keyboard-only and reduced motion.
 - [ ] Establish measured Core Web Vitals baseline (LCP, INP, CLS), loading time and payload budgets; document devices/networks instead of inventing scores.
 - [ ] Test low connectivity, font failure, JS off/slow, reader search, large text, long chapters and RTL-ready architecture if later needed.
+- [ ] Keep the WebGL glass engine behind the CSS fallback (#152, #154). Test reduced motion and low-end devices.
+- [ ] Set numeric budgets for LCP, INP, CLS, Lighthouse and JS payload before this gate can close.
 
 **P4 exit evidence:** testable reader journey from home → relevant help → state/language → official source → actionable step → correction, plus mobile and accessibility evidence. Device-specific acceptance stays open without real-device observation.
 
@@ -476,11 +499,11 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 ### P5.1 — Jurisdiction registry and UI
 - [x] 28 state + 8 UT registry exists from PR #17; entries originally unsupported by design.
 - [ ] Confirm codes/names/versioning and national → state/UT → local overlay precedence, with legal effective dates and known unsupported states.
-- [ ] Show `verified`, `partial`, `not yet verified`, `withdrawn` at claim/journey level; never convert a structural registry into a coverage badge.
+- [ ] Show `unsupported`, `draft` or `reviewed` at claim and journey level. Never convert a structural registry into a coverage badge.
 - [ ] Clear generic India guidance fallback where a local claim is not supported, without pretending national rules apply identically in every state.
 
 ### P5.2 — Verified state pilots
-- [ ] Use Maharashtra as a proposed pilot and select two other states **based on actual source accessibility and reader value**, not arbitrary fabricated coverage.
+- [ ] `IN-MH` is the first draft pilot. Select two other states based on actual source accessibility and reader value, not arbitrary coverage.
 - [ ] For each state journey, identify official issuing agency, authority, exact section, effective date, eligibility, forms, contact/escalation and differences from national guidance.
 - [ ] Store independent evidence/review events and test conflict resolution when national and state guidance differ.
 - [ ] Run negative-path tests for unsupported state, expired rule, moved link, temporary outage, user choosing another state mid-journey and no location access.
@@ -490,7 +513,7 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 - [ ] Add scheduled monitoring for changed official sources, but require human/editorial approval before changing high-risk public claims.
 - [ ] Define review frequency by risk and volatility; refresh date must reflect actual passage inspection, not a scheduled job firing.
 
-**P5 exit evidence:** at least a defensible national/state-variant pilot with exact source review, honest all-36 metadata, and safe unsupported-state fallback. **Nationwide comprehensive verified content remains open until actually delivered.**
+**P5 exit evidence:** `IN-MH` plus two named states reach reviewed status with exact source review, honest all-36 metadata, and safe unsupported-state fallback. **Nationwide comprehensive verified content remains open until actually delivered.**
 
 ---
 
@@ -499,6 +522,7 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 **Goal:** useful supported multilingual journeys with independent correctness, not machine-fluent unsafe translations. **Trackers:** #7, #5, #8. **Depends on:** P2 canonical model + P3 approved content.
 
 ### P6.1 — Versioned locale infrastructure
+- [x] UI language switch and Devanagari bundles shipped (#110, #115). `verify:locales` fails on a missing key (#135). This is not article translation.
 - [ ] Model canonical content, locale revision, localized route, source links, legal terminology, reviewer record, last checked date and fallback state independently.
 - [ ] Implement `en-IN`, `hi-IN`, `mr-IN` language switch, SEO/hreflang/canonical rules and accessible labels.
 - [ ] Mark untranslated or AI-draft content visibly; never claim complete Hindi/Marathi coverage because UI strings exist.
@@ -520,6 +544,8 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 **Goal:** one real offline end-to-end guide, not merely a manifest or a play button. **Trackers:** #7, #8. **Depends on:** P2 routes, P6 locale metadata, approved lesson content.
 
 ### P7.1 — Offline PWA architecture
+- [x] Pack asset hashes and route-aware hashes shipped (#130, #131).
+- [x] Pack trust gates shipped (#107, #112, #114).
 - [x] PR #59 delivered a base-aware manifest, 192/512 icons, installable shell, service worker, production-only registration, asset caching and an offline navigation fallback. Manifest and offline route returned 200 in the recorded smoke check.
 - [x] PR #62 fixed the uncached-offline-asset path with a valid 503 response, 9 service-worker tests and Chromium offline checks. Safari/Firefox and real-device Android update/offline behavior remain unverified.
 - [ ] Build selective offline pack manifests keyed by journey, state, locale, content revision and verified date; do not download every piece by default.
@@ -529,17 +555,20 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 - [ ] Complete real Android install/offline/update acceptance under P7.4. The service-worker shell alone is not the finished offline product.
 
 ### P7.2 — Checklists
+- [x] Checklist UI, publication gate and local storage shipped (#79, #82, #87). Approved checklist content remains open.
 - [ ] Represent checklist steps as stable, versioned, approved action records linked to claims; never manufacture medical/legal commands from summaries.
 - [ ] Implement accessible completion, undo, save, reset, optional print/export and progress migration; keep user notes private unless explicit export.
 - [ ] Test offline completion, reinstall/update, step modification, stale pack, imported old progress and screen reader semantics.
 
 ### P7.3 — Audio
+- [x] Audio manifest gate shipped (#110). The registry has 0 tracks.
 - [ ] Provide transcript-linked audio and playback controls, speed and pause/resume, accessible labels and reduced-bandwidth options.
 - [ ] Test pronunciation of Indian names/agencies, numbers, official helplines, dates, negation and legal caveats in each shipped language.
 - [ ] Authenticate assets and preserve licensing/attribution; mark machine-generated audio as such where appropriate.
 - [ ] Verify correct text/audio revision matching and offline audio availability only when a selected pack includes it.
 
 ### P7.4 — Actual Android acceptance
+- [ ] Prerequisites: a P3 eligible guide that is not self-reviewed, approved P7.2 checklist content and P7.3 audio.
 - [ ] On low-cost Android, install → select language/state → download verified pack → disconnect network → open guide → use checklist → play matching audio → resume saved progress → reconnect/update without data loss.
 - [ ] Test at low storage, private mode, offline cold-start, partial downloads, network flaps and stale-content safety warnings.
 
@@ -571,7 +600,7 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 - [ ] Propose optional donations/sponsor placements with editorial independence, disclosures and no effect on ranking or critical access.
 - [ ] Require owner-controlled payment onboarding/merchant identity, account permissions and expenses; do not insert a payment link or make commitments without permission.
 
-**P8 exit evidence:** chosen approved identity or documented temporary identity for pilot, working correction loop, validated license/privacy disclosures, editorial firewall and migration plan; no unauthorized purchases or identity actions.
+**P8 exit evidence:** chosen approved identity, working correction loop, validated license/privacy disclosures, editorial firewall and migration plan; no unauthorized purchases or identity actions.
 
 ---
 
@@ -580,7 +609,7 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 **Goal:** prove the product works for its claimed scope in production. **Trackers:** #4, #8 and every still-open blocking issue. **Depends on:** relevant previous gates, not their calendar dates.
 
 ### P9.1 — Code, content and security release matrix
-- [ ] Exact release SHA passes applicable `npm ci`, Astro/TS, content manifest, `verify:publication`, `verify:jurisdictions`, full build, `scan:terms`, `check:links`, inventory/redirect migrations, Playwright and relevant offline/localization checks.
+- [ ] Exact release SHA passes the full command matrix in 2.2, plus inventory and redirect migrations, Playwright and offline/localization checks.
 - [ ] Dependency audit and Actions permission review documented; no unaccepted high/critical runtime exposure and no unresolved release-blocking dev-chain risk.
 - [ ] Recheck every published high-risk claim's effective date, source accessibility, revision, jurisdiction, author/verifier separation and required real approval; no hidden unsupported routes.
 - [ ] Validate all changed URLs/anchors, export/import formats, progress migrations, search indexes, hreflang, canonicals, sitemap, robots, 404 and RSS/change notices if supported.
@@ -632,13 +661,22 @@ Mark **Owner action needed** only for: (a) factual confirmation of an alleged pe
 npm ci
 npm run check
 npm run build
+npm run precheck
 npm run verify:publication
+npm run verify:sources
+npm run verify:approvals
+npm run verify:claim-coverage
 npm run verify:jurisdictions
-npm run scan:terms
+npm run verify:checklists
+npm run verify:audio
+npm run verify:locales -- --check
+npm run verify:inventory
+npm run scan:terms -- --final
 npm run check:links
-npm run india:worklist
+npm run check:anchors
+npm run test:sw
 npx playwright test
-npm audit --json
+npm audit --omit=dev --audit-level=high
 ```
 
 Also use script-specific unit tests, source checks, performance/accessibility tools, and actual Android validation where those gates apply. `npm audit` may report an unresolved **development-only** advisory: investigate, document and preserve the finding rather than hiding it. Tests must run on the **actual PR head** and merged/deployed SHA, not an earlier green build.
@@ -656,6 +694,11 @@ Also use script-specific unit tests, source checks, performance/accessibility to
 | Device validation | Provide actual touch/offline test observations when automated hardware is unavailable. | Automate browser tests and publish a reproducible device checklist. |
 | Brand/domain migration | Select the brand and authorize domain/production URL changes. | Research candidates, trademarks, UX options and rollback plan. |
 | Payments/third-party accounts | Approve spend, identity verification and account permissions. | Design compliant, editorially independent integration without activating it. |
+| Signed approvals | Register an Ed25519 public key in `data/approval-keys.json`. The file has 0 keys. | Prepare the key-generation command and keep dispositions as proposals. |
+| Cyber-fraud RBI claim | Narrow `fg-2027` or verify instrument `Id=13543` before 1 January 2027. | Keep the claim held and keep the evidence in `reports/evidence/recheck-rbi-2027.md`. |
+| Branch and draft PR cleanup | Confirm deletion of `content/ch5-triage-batch-05-20261129` and decide PR #74/#75 after qualified review. | Rebase where safe and keep both drafts unmerged. |
+| State pilots and locales | Select two states beyond `IN-MH` and name `hi-IN`/`mr-IN` reviewers. | Prepare the source and translation packets. |
+| #149 CLS trade-off | Decide whether the font-loading CLS spread is acceptable. | Keep the measured spread in the release notes. |
 
 **No other already-approved product decisions should be reasked.** A missing owner action must not block independent implementation, source research or test work.
 
@@ -669,10 +712,10 @@ Also use script-specific unit tests, source checks, performance/accessibility to
 
 **Preferred immediate sequence:**
 
-1. Re-check post-merge India verification [46955501245](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46955501245) and Pages deployment [46955501480](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46955501480) for exact master `e7facc9`. Fix any actual failure before using the new baseline. The parent `8f4d669` passed both checks; the new merge must be verified independently.
+1. Re-check CI on current master `ee67e01` (#154) before you use it. Do not reuse the `e7facc9` runs as current evidence.
 2. Run the seven exact Chapter 14 account-security claims through the now-merged extraction, locator-aware retrieval and adversarial challenge pipeline. Do not run broad batches or use the older slice driver. The exact command and acceptance checks are in §4.
 3. Inspect the seven results claim by claim: exact source URL, registered page/section, extracted passage, content hash, source relationship, jurisdiction/scope and adversarial outcome. An abstract, HTTP 200, candidate relationship or keyword match is not passage verification. Keep all unsupported/uncertain claims HELD; do not change wording or publish from retrieval alone.
-4. Keep [PR #126](https://github.com/RohannShetty/LifeAsUsual/pull/126) draft until its rebased exact head passes CI and the plan/ledger are checked against the then-current master. It is documentation only and does not block the account-security evidence run.
+4. PR #126 is merged as `96c8e60`. Do not hold it as a draft precondition.
 5. Do not repeat batch 03/04 retrieval until source-register enrichment materially changes their candidate sets. Do not rerun Chapter 5 or the travel slice simply to increase processed counts.
 6. Keep [PR #74](https://github.com/RohannShetty/LifeAsUsual/pull/74) draft pending qualified independent financial/legal review. Keep [PR #75](https://github.com/RohannShetty/LifeAsUsual/pull/75) untouched while its conflict remains unresolved and qualified medical review is absent.
 7. Continue unblocked P1 editorial and product work without changing the status of the unsubmitted Chapter 5 batch-05 branch, specialist dependencies, locale review, checklist approval or physical-device evidence.
@@ -682,12 +725,12 @@ Also use script-specific unit tests, source checks, performance/accessibility to
 
 ## 4. First executable task for the next agent session
 
-**Task:** complete the seven-claim Chapter 14 account-security evidence slice from master `e7facc9`. Do not re-ask approved product decisions or rerun unrelated batches.
+**Task:** complete the seven-claim Chapter 14 account-security evidence slice from master `ee67e01` or a later verified descendant. Do not re-ask approved product decisions or rerun unrelated batches.
 
 ### Preconditions
 
-1. Confirm `origin/master` is `e7facc9e239c4366407654a6352bd532684816f7` or a later verified descendant.
-2. Confirm India verification [46955501245](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46955501245) and Pages deployment [46955501480](https://github.com/RohannShetty/LifeAsUsual/actions/runs/46955501480) succeeded on `e7facc9`. If either failed, fix the actual failure first.
+1. Confirm `origin/master` is `ee67e01` or a later verified descendant.
+2. Confirm CI is green on that exact master. Do not reuse the `e7facc9` run links as current evidence.
 3. Confirm PR #127's merged locator record is present: c5 uses the abstract on PDF page 1; c6 uses Table 7 on PDF page 10. Both remain `qualification-candidate`, not verified support.
 4. Use a repository-capable runner with a clean checkout. The GitHub connector alone can inspect and manage GitHub resources but does not provide a local repository shell or arbitrary workflow-dispatch action; if no repo-capable runner is attached, stop without manufacturing artifacts and record that exact blocker.
 

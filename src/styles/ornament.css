@@ -23,7 +23,7 @@
   --orn-line-strong: color-mix(in srgb, var(--color-brass) 82%, transparent);
 }
 
-[data-theme="light"] {
+html[data-theme="light"] {
   --orn-line: color-mix(in srgb, var(--color-brass) 72%, transparent);
   --orn-line-strong: color-mix(in srgb, var(--color-brass) 92%, transparent);
 }

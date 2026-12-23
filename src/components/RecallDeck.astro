@@ -51,21 +51,21 @@ const pool = chapters.flatMap((chapter) =>
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-amber);
+    color: var(--color-amber-text);
   }
 
   .recall-title {
     margin: 0 0 0.3rem;
     font-family: var(--font-sans);
     font-size: 1.15rem;
-    color: var(--color-mist);
+    color: var(--theme-text);
   }
 
   .recall-lead {
     margin: 0 0 0.8rem;
     font-size: 0.86rem;
     line-height: 1.45;
-    color: var(--color-steel);
+    color: var(--theme-text-muted);
   }
 
   .recall-list {
@@ -82,9 +82,9 @@ const pool = chapters.flatMap((chapter) =>
     flex-direction: column;
     gap: 0.45rem;
     padding: 0.75rem 0.8rem;
-    border: 1px solid var(--glass-border, rgba(147, 163, 201, 0.28));
+    border: 1px solid var(--theme-hairline);
     border-radius: var(--radius-card, 12px);
-    background: rgba(10, 18, 48, 0.35);
+    background: var(--theme-card);
   }
 
   .recall-list :global(.recall-item.is-done) {
@@ -96,7 +96,7 @@ const pool = chapters.flatMap((chapter) =>
     font-size: 0.72rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-steel);
+    color: var(--theme-text-muted);
   }
 
   .recall-list :global(.recall-answer) {
@@ -104,7 +104,7 @@ const pool = chapters.flatMap((chapter) =>
   }
 
   .recall-list :global(.recall-tip-title) {
-    color: var(--color-mist);
+    color: var(--theme-text);
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 2px;
@@ -130,13 +130,13 @@ const pool = chapters.flatMap((chapter) =>
     margin: 0;
     min-height: 1rem;
     font-size: 0.82rem;
-    color: var(--color-jade);
+    color: var(--color-jade-text);
   }
 
   .recall-empty {
     margin: 0;
     font-size: 0.86rem;
     line-height: 1.45;
-    color: var(--color-steel);
+    color: var(--theme-text-muted);
   }
 </style>

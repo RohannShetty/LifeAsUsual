@@ -127,7 +127,7 @@ const navItems = allItems.filter((item) => item.path !== '/start/' && item.path 
     z-index: 50;
   }
 
-  :global([data-theme="light"]) .left-rail-container {
+  :global(html[data-theme="light"]) .left-rail-container {
     background: color-mix(in srgb, var(--theme-bg) 92%, transparent);
     border-right-color: var(--theme-hairline);
   }

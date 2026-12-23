@@ -15,7 +15,7 @@ const {
   autoDismissSeconds = 6,
 } = Astro.props;
 
-const speakerColor = speaker === 'Plus' ? 'var(--color-jade)' : 'var(--color-amber)';
+const speakerColor = speaker === 'Plus' ? 'var(--color-jade-text)' : 'var(--color-amber-text)';
 ---
 
 <div 
@@ -82,6 +82,10 @@ const speakerColor = speaker === 'Plus' ? 'var(--color-jade)' : 'var(--color-amb
 </script>
 
 <style>
+  @media (prefers-reduced-motion: reduce) {
+    .comic-bubble-wrapper { animation: none; }
+  }
+
   .comic-bubble-wrapper {
     position: relative;
     display: inline-block;

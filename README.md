@@ -67,7 +67,7 @@ Tests.
 | --- | --- |
 | `npm run check` | `astro check`: types and templates |
 | `npm run test:sw` | Service worker, offline pack manifest, pack integrity |
-| `npx playwright test` | 1260 browser checks at 360, 390, 768 and 1440 |
+| `npx playwright test` | Browser checks across the configured viewport and engine projects in `playwright.config.ts` |
 | `node --test tests/seo-metadata.test.mjs` | Social and search metadata on all 56 pages, after a build |
 
 The Playwright config adds three engine projects. They run only `tests/cross-browser.spec.ts`, which owns the eight-width matrix and the Chromium, Firefox and WebKit render checks.
