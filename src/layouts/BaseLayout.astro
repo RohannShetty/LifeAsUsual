@@ -5,6 +5,7 @@ import LeftRail from '../components/LeftRail.astro';
 import SettingsSheet from '../components/SettingsSheet.astro';
 import { resolvePath } from '../utils/paths';
 import { pageTypeFor } from '../lib/page-type';
+import { BRAND, canonicalAssetUrl, canonicalUrlFor } from '../lib/seo';
 // The built CSS hashes the Literata file. Import the same asset so the preload
 // href and the @font-face URL stay byte-identical (no double download).
 import literataRegularUrl from '../../public/fonts/literata-regular.woff2?url';
@@ -23,13 +24,17 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
-  structuredData?: Record<string, unknown>;
+  noindex?: boolean;
+  canonicalPath?: string;
+  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const { 
-  title = "How To Live Better", 
+  title = BRAND, 
   description = "Spend the least money, time and effort to get back the most lifespan, money and personal freedom.",
   image = resolvePath('og/og-default.png'),
+  noindex = false,
+  canonicalPath,
   structuredData
 } = Astro.props;
 
@@ -37,23 +42,39 @@ const currentPath = Astro.url.pathname;
 // Page type drives the editorial shell only; navigation and the cast do not use it.
 const pageType = pageTypeFor(currentPath, import.meta.env.BASE_URL);
 
-// Canonical URL for search engines: absolute origin + the already base-prefixed
-// pathname. Astro.url.pathname includes the configured base under Pages.
-const canonicalUrl = new URL(currentPath, Astro.site ?? Astro.url.origin).href;
+const isMirror = import.meta.env.PUBLIC_IS_MIRROR === 'true';
+const canonicalOptions = {
+  site: Astro.site,
+  base: import.meta.env.BASE_URL,
+  isMirror,
+  canonicalOrigin: import.meta.env.PUBLIC_CANONICAL_ORIGIN,
+};
+
+// Canonical URL for search engines. Primary builds use the configured site and
+// base; mirror builds point every route to the GitHub Pages primary URL.
+const canonicalUrl = canonicalUrlFor(canonicalPath ?? currentPath, canonicalOptions);
 // Social crawlers do not resolve relative image paths.
-const shareImageUrl = new URL(image, Astro.site ?? Astro.url.origin).href;
+const shareImageUrl = canonicalAssetUrl(image, canonicalOptions);
+// Utility pages stay out of search indexes. Mirror hosts block indexing on
+// every page and keep the primary canonical URL.
+const robotsContent = noindex ? 'noindex, follow' : isMirror ? 'noindex, nofollow' : null;
+
 // One site-level entity, declared on the home page only. No author, rating or
 // date is asserted here because none is verifiable for the whole edition.
-const jsonLd = structuredData ?? (pageType === 'home'
-  ? {
+const defaultJsonLd = pageType === 'home'
+  ? [{
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      name: 'How To Live Better',
-      alternateName: 'Life as Usual',
+      name: BRAND,
       url: canonicalUrl,
       inLanguage: 'en-IN',
-    }
-  : null);
+    }]
+  : [];
+const jsonLdEntities = noindex
+  ? []
+  : structuredData
+    ? (Array.isArray(structuredData) ? structuredData : [structuredData])
+    : defaultJsonLd;
 
 ---
 
@@ -67,33 +88,34 @@ const jsonLd = structuredData ?? (pageType === 'home'
     <link rel="icon" type="image/svg+xml" href={resolvePath('favicon.svg')} />
     <link rel="manifest" href={resolvePath('manifest.webmanifest')} />
     <link rel="apple-touch-icon" sizes="192x192" href={resolvePath('icons/icon-192.png')} />
-    <meta name="application-name" content="Life as Usual" />
-    <meta name="apple-mobile-web-app-title" content="Life as Usual" />
+    <meta name="application-name" content={BRAND} />
+    <meta name="apple-mobile-web-app-title" content={BRAND} />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#F4F6FA" id="theme-color-meta" />
-    <link rel="canonical" href={canonicalUrl} />
-    <meta property="og:site_name" content="Life as Usual" />
+    {robotsContent && <meta name="robots" content={robotsContent} />}
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:site_name" content={BRAND} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:image" content={shareImageUrl} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="How To Live Better, an evidence-informed life guide for India" />
+    <meta property="og:image:alt" content="How to Live Better, an evidence-informed life guide for India" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={shareImageUrl} />
-    {jsonLd && (
+    {jsonLdEntities.map((entity) => (
       // Escaping `<` keeps a title or description from closing the script tag.
-      <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
-    )}
+      <script type="application/ld+json" set:html={JSON.stringify(entity).replace(/</g, '\\u003c')} />
+    ))}
 
     <!-- Apply saved theme before first paint (no flash) -->
     <script is:inline>

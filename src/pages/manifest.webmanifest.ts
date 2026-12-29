@@ -8,8 +8,8 @@ export const GET: APIRoute = ({ site }) => {
   const base = import.meta.env.BASE_URL || '/';
   const origin = site ? site.origin : '';
   const manifest = {
-    name: 'Life as Usual — How to live better in India',
-    short_name: 'Life as Usual',
+    name: 'How to Live Better',
+    short_name: 'How to Live Better',
     description:
       'Practical, money-first lessons for living better in India: health, money, work and rights, with sources and honest limits.',
     lang: 'en-IN',

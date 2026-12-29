@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { resolvePath } from '../utils/paths';
+import { pageTitle } from '../lib/seo';
+---
+
+<BaseLayout
+  title={pageTitle('Page not found')}
+  description="This page does not exist. Use the links below to return to the guide."
+  noindex={true}
+>
+  <div class="not-found">
+    <p class="not-found-code" aria-hidden="true">404</p>
+    <h1>Page not found</h1>
+    <p class="not-found-lead">This page does not exist or it moved. Pick a place to continue reading.</p>
+    <nav class="not-found-links" aria-label="Recovery links">
+      <a class="btn btn-primary" href={resolvePath('/')}>Home</a>
+      <a class="btn btn-secondary" href={resolvePath('/chapters/')}>Chapters</a>
+      <a class="btn btn-secondary" href={resolvePath('/guides/')}>Guides</a>
+      <a class="btn btn-secondary" href={resolvePath('/explore/')}>Explore</a>
+    </nav>
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 4rem 0 6rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .not-found-code {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 12vw, 5rem);
+    line-height: 1;
+    color: var(--color-jade-text);
+  }
+
+  .not-found h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+    line-height: 1.15;
+  }
+
+  .not-found-lead {
+    color: var(--color-ink-muted);
+    line-height: 1.6;
+  }
+
+  .not-found-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+</style>

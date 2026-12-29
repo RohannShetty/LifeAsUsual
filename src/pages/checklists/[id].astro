@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { resolvePath } from '../../utils/paths';
 import { approvedChecklists, actionDomId } from '../../lib/checklist-view';
+import { pageTitle } from '../../lib/seo';
 import registry from '../../../data/india-checklists.json';
 
 export function getStaticPaths() {
@@ -15,7 +16,7 @@ const { checklist } = Astro.props;
 ---
 
 <BaseLayout
-  title={`${checklist.title} - Checklist - Life as Usual`}
+  title={pageTitle(`${checklist.title} - Checklist`)}
   description={`A step-by-step checklist tied to a reviewed lesson. ${checklist.actions.length} steps, ${checklist.locale}, ${checklist.jurisdiction}.`}
 >
   <div class="checklist-page">
