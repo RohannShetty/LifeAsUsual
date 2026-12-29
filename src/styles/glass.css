@@ -61,14 +61,16 @@ html[data-theme="light"] .fake-glass {
 
 /* Accessibility & Fallbacks */
 @supports not (backdrop-filter: blur(1px)) {
-  .liquid-glass {
-    background: var(--bg-surface);
+  .liquid-glass,
+  .liquid-glass-surface {
+    background: var(--theme-surface);
   }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .liquid-glass {
-    background: var(--bg-surface) !important;
+  .liquid-glass,
+  .liquid-glass-surface {
+    background: var(--theme-surface) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     background-image: none !important;
@@ -93,15 +95,17 @@ html[data-theme="light"] .fake-glass {
 }
 
 /* In-App Reading Settings Transparency Toggle Hook */
-[data-reduce-transparency="true"] .liquid-glass {
-  background: var(--bg-surface) !important;
+[data-reduce-transparency="true"] .liquid-glass,
+[data-reduce-transparency="true"] .liquid-glass-surface {
+  background: var(--theme-surface) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   background-image: none !important;
   border-color: rgba(255, 255, 255, 0.18) !important;
 }
 
-html[data-theme="light"][data-reduce-transparency="true"] .liquid-glass {
+html[data-theme="light"][data-reduce-transparency="true"] .liquid-glass,
+html[data-theme="light"][data-reduce-transparency="true"] .liquid-glass-surface {
   background: #FFFFFF !important;
   border-color: rgba(4, 17, 15, 0.15) !important;
 }

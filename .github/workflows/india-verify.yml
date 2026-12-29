@@ -73,6 +73,9 @@ jobs:
       - name: Build the site
         run: npm run build
 
+      - name: Verify built DOM and UI contract
+        run: node --test tests/dom-ui-contract.test.mjs
+
       - name: Test offline pack manifest and service worker
         run: npm run test:sw
 
