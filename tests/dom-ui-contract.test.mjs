@@ -8,6 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseHTML } from 'linkedom';
 
 const ROOT = path.resolve('.');
 const DIST = path.join(ROOT, 'dist');
@@ -211,4 +212,96 @@ test('the primary font preload matches the built @font-face URL', () => {
     }
   }
   assert.deepEqual(failures, []);
+});
+
+function cssForPage(html) {
+  const chunks = [];
+  for (const match of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
+    chunks.push(match[1]);
+  }
+  const astroDir = path.join(DIST, '_astro');
+  const astroFiles = fs.existsSync(astroDir) ? walkFiles(astroDir) : [];
+  for (const match of html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>/gi)) {
+    const href = match[0].match(/\bhref="([^"]*)"/i)?.[1] ?? '';
+    if (!href.endsWith('.css')) continue;
+    const pathname = href.startsWith('http') ? new URL(href).pathname : href;
+    const name = path.posix.basename(pathname);
+    const file = astroFiles.find((candidate) => path.basename(candidate) === name);
+    if (file) chunks.push(fs.readFileSync(file, 'utf8'));
+  }
+  return chunks.join('\n');
+}
+
+test('every built page has exactly one main landmark and no nested main', () => {
+  const failures = [];
+  for (const { route, html } of pages) {
+    const { document } = parseHTML(html);
+    const mains = document.querySelectorAll('main');
+    if (mains.length !== 1) failures.push(`${route}: ${mains.length} <main> elements`);
+    if (document.querySelector('main main')) failures.push(`${route}: nested <main> element`);
+  }
+  assert.deepEqual(failures, []);
+});
+
+test('every built page has exactly one h1 and no skipped heading levels', () => {
+  const failures = [];
+  for (const { route, html } of pages) {
+    const { document } = parseHTML(html);
+    const headings = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')];
+    const h1Count = headings.filter((heading) => heading.tagName.toLowerCase() === 'h1').length;
+    if (h1Count !== 1) failures.push(`${route}: ${h1Count} <h1> elements`);
+    let previous = 0;
+    for (const heading of headings) {
+      const level = Number(heading.tagName.slice(1));
+      if (level > previous + 1) {
+        failures.push(
+          `${route}: skipped from h${previous} to h${level} ("${heading.textContent.trim().slice(0, 40)}")`
+        );
+        break;
+      }
+      previous = level;
+    }
+  }
+  assert.deepEqual(failures, []);
+});
+
+test('desktop LeftRail shows the unified brand and a Guides link on every page', () => {
+  const failures = [];
+  for (const { route, html } of pages) {
+    const { document } = parseHTML(html);
+    const rail = document.querySelector('.left-rail-container');
+    if (!rail) {
+      failures.push(`${route}: missing .left-rail-container`);
+      continue;
+    }
+    const brandText = (rail.querySelector('.rail-logo')?.textContent ?? '').replace(/\s+/g, ' ').trim();
+    if (brandText !== 'How to Live Better') {
+      failures.push(`${route}: rail brand is "${brandText}"`);
+    }
+    for (const href of ['/guides/', '/chapters/']) {
+      if (!rail.querySelector(`.rail-nav-list > li > a[href$="${href}"]`)) {
+        failures.push(`${route}: rail has no top-level ${href} link`);
+      }
+    }
+  }
+  assert.deepEqual(failures, []);
+});
+
+test('built picks page styles its h1 with a class instead of inline style', () => {
+  const page = pages.find((entry) => entry.route === 'picks/index.html');
+  assert.ok(page, 'picks/index.html must be built');
+  const { document } = parseHTML(page.html);
+  const h1 = document.querySelector('h1');
+  assert.ok(h1, 'picks page must have an h1');
+  assert.equal(h1.hasAttribute('style'), false, 'picks h1 must not carry an inline style');
+  assert.ok(h1.classList.length > 0, 'picks h1 must use a CSS class');
+});
+
+test('built explore tip item CSS enables content-visibility auto', () => {
+  const page = pages.find((entry) => entry.route === 'explore/index.html');
+  assert.ok(page, 'explore/index.html must be built');
+  const css = cssForPage(page.html);
+  const rule = css.match(/\.explore-tip-item[^{}]*\{([^{}]*content-visibility:\s*auto[^{}]*)\}/)?.[1];
+  assert.ok(rule, 'explore tip items must set content-visibility: auto');
+  assert.match(rule, /contain-intrinsic-size:\s*auto none auto 220px/);
 });

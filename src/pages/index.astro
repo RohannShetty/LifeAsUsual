@@ -95,23 +95,54 @@ for (const tip of allTips) {
   title="How To Live Better — Evidence-Based Life Guide for India"
   description={`${edition.totalTips} evidence-graded tips on health, money, work and freedom, with an India edition policy crosswalk. Spend less, get back more.`}
 >
-  <header class="home-hero">
+  <header class="home-hero focus-hero" transition:name="home-hero">
     <div class="hero-meta">
       <a class="india-pill" href={resolvePath('/india/')}>
         <span class="india-dot" aria-hidden="true"></span>
         India edition
       </a>
-      <span class="hero-count">{edition.totalTips} tips · {edition.chapters} chapters</span>
     </div>
 
-    <h1 class="home-headline">How To Live Better</h1>
+    <h1 class="home-headline" transition:name="home-headline">How to Live Better</h1>
     <p class="home-tagline">Spend the least money, time and effort to get back the most lifespan, money and personal freedom.</p>
     <p class="home-subtagline">A menu, not a to-do list. One or two tips count.</p>
+
+    <div class="hero-actions">
+      <a class="ui-btn ui-btn-primary hero-cta" href="#find">
+        Answer one question <span aria-hidden="true">↓</span>
+      </a>
+    </div>
 
     <div class="cast-welcome-row" data-cast-note aria-hidden="true" inert>
       <Character character="plus" mood="happy" size={42} />
       <Bubble speaker="Plus" text="One quick win is enough. Start there." tailDirection="left" autoDismissSeconds={12} />
     </div>
+
+    <ul class="metric-bento" role="list" aria-label="What this edition covers" transition:name="home-metrics">
+      <li class="metric-tile tile-lavender">
+        <span class="metric-value">{edition.totalTips}</span>
+        <span class="metric-label">tips to read</span>
+      </li>
+      <li class="metric-tile tile-peach">
+        <span class="metric-value">{edition.chapters}</span>
+        <span class="metric-label">chapters</span>
+      </li>
+      <li class="metric-tile tile-mint">
+        <span class="metric-value">{edition.veryHigh}</span>
+        <span class="metric-label">very high ROI</span>
+      </li>
+    </ul>
+
+    <nav class="hero-shelf" aria-label="Next up">
+      <span class="shelf-label">Next up</span>
+      <ul class="shelf-links" role="list">
+        {dailyTip && (
+          <li><a class="shelf-link" href="#today">Today's quick win</a></li>
+        )}
+        <li><a class="shelf-link" href="#continue">Your reading</a></li>
+        <li><a class="shelf-link" href="#reading-map">Reading map</a></li>
+      </ul>
+    </nav>
   </header>
 
   <IntentFork scopeCounts={scopeCounts} />
@@ -119,7 +150,7 @@ for (const tip of allTips) {
   <TwoWaysIn />
 
   {dailyTip && (
-    <div class="daily-crown">
+    <div class="daily-crown" id="today" transition:name="daily-crown">
       <svg
         class="orn-arch"
         viewBox="0 0 100 22"
@@ -131,7 +162,7 @@ for (const tip of allTips) {
         <circle class="orn-arch-foot" cx="2" cy="22" r="2.5" />
         <circle class="orn-arch-foot" cx="98" cy="22" r="2.5" />
       </svg>
-      <section class="daily-win-panel plate">
+      <section class="daily-win-panel plate" aria-labelledby="daily-tip-title" transition:name="daily-win">
       <div class="daily-topline">
         <span class="daily-badge">Today's quick win</span>
         <span class="daily-tier">{dailyTip.valueTier} ROI</span>
@@ -140,7 +171,7 @@ for (const tip of allTips) {
 
       <a href={dailyHref} class="daily-title-link">
         <span class="daily-tip-num">{dailyTip.chapter}.{dailyTip.tip}</span>
-        <h2 class="daily-tip-title">{dailyTip.title}</h2>
+        <h2 class="daily-tip-title" id="daily-tip-title" transition:name="daily-tip-title">{dailyTip.title}</h2>
       </a>
 
       <p class="daily-lead-text">{dailyTip.inPlainWords}</p>
@@ -158,7 +189,7 @@ for (const tip of allTips) {
 
   <RecallDeck />
 
-  <section class="overview-section paper">
+  <section class="overview-section paper" id="continue" transition:name="reading-overview">
     <div class="overview-ring-col">
       <ProgressRing size={74} strokeWidth={7} />
     </div>
@@ -179,7 +210,7 @@ for (const tip of allTips) {
     </div>
   </section>
 
-  <section class="map-teaser paper">
+  <section class="map-teaser paper" id="reading-map" transition:name="reading-map">
     <div>
       <p class="overview-kicker">Reading map</p>
       <h2 class="map-teaser-title">{edition.totalTips} beads. One for every tip.</h2>
@@ -190,7 +221,24 @@ for (const tip of allTips) {
 </BaseLayout>
 
 <style>
-  .home-hero { margin-bottom: 1.75rem; }
+  /* Frosted focus hero card: atmospheric wash, white frosted surface, pastel
+     metric bento tiles, and a tucked Next up shelf. */
+  .home-hero.focus-hero {
+    position: relative;
+    margin-bottom: 1.75rem;
+    padding: 1.2rem 1.1rem 0;
+    border-radius: var(--radius-outer);
+    border: 1px solid var(--glass-lit-edge);
+    border-bottom-color: rgba(17, 19, 24, 0.1);
+    background: var(--glass-thick);
+    background-image: linear-gradient(135deg, rgb(255 255 255 / var(--hero-sheen, 0.4)), transparent 52%);
+    box-shadow:
+      0 18px 40px rgba(17, 19, 24, 0.1),
+      inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
+    overflow: hidden;
+  }
 
   .hero-meta {
     display: flex;
@@ -204,11 +252,12 @@ for (const tip of allTips) {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 4px 9px;
-    border: 1px solid color-mix(in srgb, var(--color-jade) 36%, transparent);
+    min-height: 32px;
+    padding: 4px 10px;
+    border: 1px solid color-mix(in srgb, var(--color-cobalt) 30%, transparent);
     border-radius: 999px;
-    background: color-mix(in srgb, var(--color-jade) 10%, var(--theme-card));
-    color: var(--color-jade-text);
+    background: color-mix(in srgb, var(--color-cobalt) 8%, var(--theme-card-strong));
+    color: var(--color-cobalt-text);
     font-family: var(--font-sans);
     font-size: 0.7rem;
     font-weight: 800;
@@ -216,33 +265,34 @@ for (const tip of allTips) {
     text-decoration: none;
   }
 
+  .india-pill:hover {
+    border-color: var(--color-cobalt);
+  }
+
   .india-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--color-jade);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-jade) 18%, transparent);
+    background: var(--color-cobalt);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-cobalt) 18%, transparent);
   }
 
-  .hero-count {
-    font-family: var(--font-sans);
-    font-size: 0.7rem;
-    font-weight: 600;
-    color: var(--theme-text-muted);
+  :global(html[data-theme="dark"]) .focus-hero {
+    --hero-sheen: 0.08;
   }
 
   .home-headline {
     font-family: var(--font-sans);
     font-weight: 800;
-    font-size: clamp(2.15rem, 8vw, 3rem);
-    line-height: 1.02;
+    font-size: clamp(2.25rem, 8vw, 3.15rem);
+    line-height: 1;
     letter-spacing: -0.045em;
     color: var(--theme-text);
-    margin-bottom: 0.55rem;
+    margin-bottom: 0.6rem;
   }
 
   .home-tagline {
-    max-width: 34ch;
+    max-width: 42ch;
     font-family: var(--font-serif);
     font-size: 1.02rem;
     font-weight: 500;
@@ -258,11 +308,29 @@ for (const tip of allTips) {
     color: var(--theme-text-muted);
   }
 
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .hero-cta {
+    width: 100%;
+    background: #111318;
+    border-color: var(--theme-hairline);
+    color: #fff;
+  }
+
+  .hero-cta:hover {
+    background: color-mix(in srgb, #111318 86%, white);
+  }
+
   .cast-welcome-row {
     display: flex;
     align-items: center;
     gap: 0.55rem;
-    margin: 1rem 0 0.25rem;
+    margin: 0.85rem 0 0;
     max-width: 360px;
   }
 
@@ -278,19 +346,111 @@ for (const tip of allTips) {
   .cast-welcome-row :global(.bubble-header) { margin-bottom: 0.15rem; }
   .cast-welcome-row :global(.bubble-text) { font-size: 0.8rem; }
 
+  .metric-bento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+  }
+
+  .metric-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+    padding: 0.65rem 0.6rem;
+    border: 1px solid rgba(17, 19, 24, 0.08);
+    border-radius: 16px;
+    color: #111318;
+  }
+
+  .metric-value {
+    font-family: var(--font-sans);
+    font-size: clamp(1.25rem, 4.6vw, 1.65rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: #111318;
+  }
+
+  .metric-label {
+    font-family: var(--font-sans);
+    font-size: 0.67rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: rgba(17, 19, 24, 0.72);
+  }
+
+  .hero-shelf {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    margin: 1rem -1.1rem 0;
+    padding: 0.7rem 1.1rem 0.75rem;
+    border-top: 1px solid var(--glass-hairline);
+    background: color-mix(in srgb, var(--theme-bg) 52%, transparent);
+  }
+
+  .shelf-label {
+    font-family: var(--font-sans);
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-cobalt-text);
+  }
+
+  .shelf-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.45rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .shelf-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--theme-hairline);
+    border-radius: 999px;
+    background: var(--theme-card);
+    color: var(--theme-text);
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color var(--dur-fast), color var(--dur-fast);
+  }
+
+  .shelf-link:hover {
+    border-color: var(--color-cobalt);
+    color: var(--color-cobalt-text);
+  }
+
+  .shelf-link:focus-visible {
+    outline: 2px solid var(--color-cobalt-text);
+    outline-offset: 2px;
+  }
+
   /* Daily quick win */
+  .daily-crown {
+    margin-bottom: 1rem;
+    scroll-margin-top: 1rem;
+  }
+
   .daily-win-panel {
     padding: 1rem;
     margin-bottom: 1rem;
-    border-radius: 18px;
-    border-top: 2px solid var(--color-jade);
+    border-radius: 20px;
+    border-top: 2px solid var(--color-cobalt);
     overflow: hidden;
-  }
-
-  /* The arch sits in flow above the panel so nothing is clipped by the panel's
-     own overflow, and the panel keeps its radius, padding and backdrop as-is. */
-  .daily-crown {
-    margin-bottom: 1rem;
   }
 
   .daily-crown .daily-win-panel {
@@ -328,9 +488,9 @@ for (const tip of allTips) {
   }
 
   .daily-tier {
-    background: color-mix(in srgb, var(--color-jade) 14%, transparent);
-    color: var(--color-jade-text);
-    border: 1px solid color-mix(in srgb, var(--color-jade) 26%, transparent);
+    background: color-mix(in srgb, var(--color-cobalt) 12%, transparent);
+    color: var(--color-cobalt-text);
+    border: 1px solid color-mix(in srgb, var(--color-cobalt) 26%, transparent);
   }
 
   .daily-grade {
@@ -353,15 +513,13 @@ for (const tip of allTips) {
     margin-top: 2px;
     padding: 2px 6px;
     border-radius: 5px;
-    background: var(--color-ink);
-    color: var(--color-mist);
+    background: var(--color-cobalt);
+    color: var(--color-on-cobalt);
     font-family: var(--font-sans);
     font-size: 0.68rem;
     font-weight: 800;
     letter-spacing: -0.02em;
   }
-
-  :global(html[data-theme="light"]) .daily-tip-num { color: #fff; }
 
   .daily-tip-title {
     font-family: var(--font-sans);
@@ -407,13 +565,15 @@ for (const tip of allTips) {
     gap: 1rem;
     padding: 0.9rem 1rem;
     margin-bottom: 0.5rem;
-    border-radius: 18px;
+    border-radius: 20px;
+    scroll-margin-top: 1rem;
   }
 
   .overview-ring-col { flex: 0 0 auto; }
 
   .overview-ring-col :global(.ring-percent) { font-size: 1rem; }
   .overview-ring-col :global(.ring-label) { font-size: 0.58rem; }
+  .overview-ring-col :global(.ring-bar) { stroke: var(--color-cobalt); }
 
   .overview-cta-col { flex: 1; min-width: 0; }
 
@@ -442,9 +602,9 @@ for (const tip of allTips) {
   }
 
   .overview-actions .ui-btn {
-    min-height: 40px;
-    padding: 0.45rem 0.8rem;
-    font-size: 0.76rem;
+    min-height: var(--tap-min, 44px);
+    padding: 0.5rem 0.85rem;
+    font-size: 0.78rem;
   }
 
   /* Map invitation */
@@ -455,7 +615,8 @@ for (const tip of allTips) {
     gap: 0.7rem;
     padding: 0.95rem 1rem;
     margin-top: 0.5rem;
-    border-radius: 18px;
+    border-radius: 20px;
+    scroll-margin-top: 1rem;
   }
 
   .map-teaser-title {
@@ -478,12 +639,72 @@ for (const tip of allTips) {
   .map-teaser-link { align-self: stretch; }
 
   @media (min-width: 640px) {
+    .home-hero.focus-hero { padding: 1.75rem 1.75rem 0; }
+    .hero-cta { width: auto; }
+    .hero-shelf { margin-inline: -1.75rem; padding-inline: 1.75rem; }
     .daily-win-panel { padding: 1.25rem 1.3rem; }
     .daily-tip-title { font-size: 1.28rem; }
     .daily-cta { width: auto; align-self: flex-start; }
     .overview-section { padding: 1rem 1.2rem; }
     .map-teaser { flex-direction: row; align-items: center; justify-content: space-between; }
     .map-teaser-link { align-self: auto; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shelf-link {
+      transition: none;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .home-hero.focus-hero {
+      background: var(--theme-surface);
+      background-image: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  :global(:where(html[data-reduce-transparency="true"])) .home-hero.focus-hero {
+    background: var(--theme-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  @media (forced-colors: active) {
+    .home-hero.focus-hero {
+      background: Canvas;
+      background-image: none;
+      border-color: CanvasText;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    .metric-tile,
+    .shelf-link,
+    .india-pill {
+      background: Canvas;
+      border-color: CanvasText;
+      color: CanvasText;
+    }
+
+    .metric-value,
+    .metric-label {
+      color: CanvasText;
+    }
+
+    .hero-cta,
+    .hero-cta:hover {
+      background: ButtonFace;
+      border-color: ButtonText;
+      color: ButtonText;
+    }
+
+    .daily-win-panel {
+      border-color: CanvasText;
+      border-top-color: CanvasText;
+    }
   }
 </style>
 

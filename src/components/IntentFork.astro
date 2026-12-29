@@ -32,15 +32,19 @@ function countLabel(scope: string): string {
 }
 ---
 
-<section class="intent-fork" id="find" aria-labelledby="find-heading">
+<section class="intent-fork" id="find" aria-labelledby="find-heading" transition:name="intent-fork">
   <p class="fork-kicker">Start here</p>
-  <h2 class="fork-title" id="find-heading">What do you want back first?</h2>
+  <h2 class="fork-title" id="find-heading" transition:name="fork-title">What do you want back first?</h2>
   <p class="fork-lead">Pick one. You will get a short, filtered list — not the whole book.</p>
 
   <ul class="fork-list" role="list">
     {intents.map((intent) => (
       <li>
-        <a class="fork-card" href={resolvePath('/explore/?scope=' + encodeURIComponent(intent.scope))}>
+        <a
+          class="fork-card"
+          href={resolvePath('/explore/?scope=' + encodeURIComponent(intent.scope))}
+          transition:name={`fork-${intent.scope.toLowerCase().replaceAll(' ', '-')}`}
+        >
           <span class="fork-card-text">
             <span class="fork-card-label">{intent.label}</span>
             <span class="fork-card-detail">{intent.detail}</span>
@@ -49,8 +53,8 @@ function countLabel(scope: string): string {
         </a>
       </li>
     ))}
-    <li>
-      <a class="fork-card fork-card-browse" href={resolvePath('/chapters/')}>
+    <li class="fork-browse-item">
+      <a class="fork-card fork-card-browse" href={resolvePath('/chapters/')} transition:name="fork-browse">
         <span class="fork-card-text">
           <span class="fork-card-label">Just browsing</span>
           <span class="fork-card-detail">All {edition.chapters} chapters, {edition.totalTips} tips, in order</span>
@@ -69,39 +73,46 @@ function countLabel(scope: string): string {
   .fork-kicker {
     margin: 0 0 0.4rem;
     font-family: var(--font-sans);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-jade-text);
+    color: var(--color-cobalt-text);
   }
 
   .fork-title {
     margin: 0 0 0.35rem;
     font-family: var(--font-sans);
-    font-size: clamp(1.3rem, 2.6vw, 1.65rem);
-    line-height: 1.2;
+    font-size: clamp(1.45rem, 4vw, 1.9rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
     color: var(--theme-text);
   }
 
   .fork-lead {
-    margin: 0 0 0.9rem;
+    margin: 0 0 1rem;
     color: var(--theme-text-muted);
     font-size: 0.95rem;
+    line-height: 1.5;
   }
 
   .fork-list {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.55rem;
+    gap: 0.6rem;
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
-  @media (min-width: 720px) {
+  @media (min-width: 640px) {
     .fork-list {
       grid-template-columns: 1fr 1fr;
+    }
+
+    .fork-browse-item {
+      grid-column: 1 / -1;
     }
   }
 
@@ -110,23 +121,29 @@ function countLabel(scope: string): string {
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    min-height: 64px;
-    padding: 0.8rem 0.95rem;
+    min-height: 72px;
+    height: 100%;
+    padding: 0.9rem 1rem;
     border: 1px solid var(--theme-hairline);
-    border-radius: var(--radius-card, 14px);
-    background: var(--theme-card);
+    border-radius: 18px;
+    background: var(--theme-card-strong);
+    box-shadow: var(--theme-shadow-soft);
     text-decoration: none;
-    transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      background var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
   }
 
   .fork-card:hover,
   .fork-card:focus-visible {
-    border-color: var(--color-jade-text);
-    background: rgba(63, 201, 180, 0.09);
+    border-color: var(--color-cobalt);
+    background: color-mix(in srgb, var(--color-cobalt) 6%, var(--theme-card-strong));
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--color-cobalt) 14%, transparent);
   }
 
   .fork-card:focus-visible {
-    outline: 2px solid var(--color-jade);
+    outline: 2px solid var(--color-cobalt-text);
     outline-offset: 2px;
   }
 
@@ -139,12 +156,14 @@ function countLabel(scope: string): string {
 
   .fork-card-label {
     font-family: var(--font-sans);
-    font-weight: 700;
+    font-weight: 800;
     font-size: 1rem;
+    letter-spacing: -0.01em;
     color: var(--theme-text);
   }
 
   .fork-card-detail {
+    font-family: var(--font-sans);
     font-size: 0.83rem;
     line-height: 1.35;
     color: var(--theme-text-muted);
@@ -152,14 +171,39 @@ function countLabel(scope: string): string {
 
   .fork-card-count {
     flex: none;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-cobalt) 10%, transparent);
     font-family: var(--font-sans);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
+    font-weight: 800;
     font-variant-numeric: tabular-nums;
-    color: var(--color-jade-text);
+    color: var(--color-cobalt-text);
     white-space: nowrap;
   }
 
   .fork-card-browse {
     border-style: dashed;
+    background: color-mix(in srgb, var(--color-cobalt) 5%, var(--theme-card-strong));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fork-card {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .fork-card {
+      border-color: CanvasText;
+      box-shadow: none;
+      background: Canvas;
+    }
+
+    .fork-card-count {
+      border: 1px solid CanvasText;
+      background: Canvas;
+      color: CanvasText;
+    }
   }
 </style>
