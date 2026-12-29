@@ -147,6 +147,30 @@ test('glass and ui styles include view transitions, forced-colors and reduced-mo
   assert.doesNotMatch(glass, /color-mix\(in oklch/i);
 });
 
+test('selection contrast holds in light and dark palettes', () => {
+  const ui = styleSource('ui.css');
+  const selectionRules = [...ui.matchAll(/([^{}]*::selection[^{}]*)\{([^}]*)\}/g)];
+  assert.ok(selectionRules.length >= 1, 'ui.css must style ::selection');
+  for (const [, selector, body] of selectionRules) {
+    const pairsLavenderWithThemeText =
+      /--color-tile-lavender/.test(body) && /var\(--theme-text\)/.test(body);
+    assert.equal(
+      pairsLavenderWithThemeText,
+      false,
+      `::selection rule "${selector.trim()}" must not pair the fixed light lavender tile with --theme-text`
+    );
+  }
+  assert.ok(
+    selectionRules.some(
+      ([, selector, body]) =>
+        /data-theme=["']?dark["']?/.test(selector) &&
+        /--color-cobalt/.test(body) &&
+        /--color-on-cobalt/.test(body)
+    ),
+    'ui.css must override ::selection for dark themes with the cobalt / on-cobalt pair'
+  );
+});
+
 test('liquid-glass-surface reduced-transparency rules live in one stylesheet', () => {
   const glass = styleSource('glass.css');
   const surface = fs.readFileSync(path.join(SRC, 'components', 'liquid-glass.css'), 'utf8');

@@ -31,9 +31,18 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Light palettes: dark ink on the pastel lavender tile (#070D1C on #E9EAFF, ~16:1).
+   The fixed lavender tile stays light in dark palettes, so dark themes use the
+   cobalt accent with white text (#FFFFFF on #3B46F1, ~6.3:1). */
 ::selection {
   background: var(--color-tile-lavender);
-  color: var(--theme-text);
+  color: var(--color-ink);
+}
+
+html[data-theme="dark"]::selection,
+html[data-theme="dark"] ::selection {
+  background: var(--color-cobalt);
+  color: var(--color-on-cobalt);
 }
 
 a, button, input, select, textarea {
