@@ -19,8 +19,8 @@ export const GET: APIRoute = ({ site }) => {
     id: base,
     display: 'standalone',
     orientation: 'portrait-primary',
-    background_color: '#0A1230',
-    theme_color: '#0A1230',
+    background_color: '#F4F6FA',
+    theme_color: '#F4F6FA',
     categories: ['lifestyle', 'health', 'finance', 'education'],
     icons: [
       { src: base + 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },

@@ -1,6 +1,7 @@
 /* Pure CSS frosted material for chrome surfaces.
    The WebGL glass engine and its React islands are gone. The surface classes
-   stay as plain CSS so chrome keeps its frosted look without a canvas. */
+   stay as plain CSS so chrome keeps its frosted look without a canvas.
+   Reduced-transparency rules live once in src/styles/glass.css. */
 
 .liquid-glass-surface {
   -webkit-backdrop-filter: blur(var(--glass-blur-chrome, 24px)) saturate(var(--glass-sat-chrome, 180%));
@@ -11,18 +12,4 @@
   .liquid-glass-surface {
     border: 1px solid CanvasText;
   }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .liquid-glass-surface {
-    background: var(--theme-surface) !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
-}
-
-[data-reduce-transparency="true"] .liquid-glass-surface {
-  background: var(--theme-surface) !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
 }

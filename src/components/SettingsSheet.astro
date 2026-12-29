@@ -43,8 +43,8 @@ import currency from '../../data/currency.json';
     <div class="setting-group">
       <span class="setting-label" id="theme-label">Appearance</span>
       <div class="toggle-group" id="theme-toggles" role="group" aria-labelledby="theme-label">
-        <button type="button" class="toggle-pill is-selected" data-theme="dark" aria-pressed="true">Dark</button>
-        <button type="button" class="toggle-pill" data-theme="light" aria-pressed="false">Light</button>
+        <button type="button" class="toggle-pill" data-theme="dark" aria-pressed="false">Dark</button>
+        <button type="button" class="toggle-pill is-selected" data-theme="light" aria-pressed="true">Light</button>
         <button type="button" class="toggle-pill" data-theme="auto" aria-pressed="false">System</button>
       </div>
     </div>
@@ -55,7 +55,7 @@ import currency from '../../data/currency.json';
         <span class="setting-hint">2 dark · 2 light</span>
       </div>
       <div class="palette-grid" id="palette-toggles" role="group" aria-labelledby="palette-label">
-        <button type="button" class="palette-btn is-selected" data-palette="midnight" data-mode="dark" aria-pressed="true">
+        <button type="button" class="palette-btn" data-palette="midnight" data-mode="dark" aria-pressed="false">
           <span class="palette-swatch" style="--sw-bg:#0A1230;--sw-a:#3FC9B4;--sw-b:#EFAF3E" aria-hidden="true"></span>
           <span class="palette-name">Neel</span>
         </button>
@@ -63,8 +63,8 @@ import currency from '../../data/currency.json';
           <span class="palette-swatch" style="--sw-bg:#12100E;--sw-a:#7FD8C6;--sw-b:#F0B86A" aria-hidden="true"></span>
           <span class="palette-name">Monsoon</span>
         </button>
-        <button type="button" class="palette-btn" data-palette="pearl" data-mode="light" aria-pressed="false">
-          <span class="palette-swatch" style="--sw-bg:#EFF2F4;--sw-a:#0A6657;--sw-b:#7A4E00" aria-hidden="true"></span>
+        <button type="button" class="palette-btn is-selected" data-palette="pearl" data-mode="light" aria-pressed="true">
+          <span class="palette-swatch" style="--sw-bg:#F4F6FA;--sw-a:#3B46F1;--sw-b:#0A6657" aria-hidden="true"></span>
           <span class="palette-name">Chandni</span>
         </button>
         <button type="button" class="palette-btn" data-palette="ivory" data-mode="light" aria-pressed="false">
@@ -478,7 +478,7 @@ import currency from '../../data/currency.json';
     if (mode === 'auto') {
       return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
-    return mode === 'light' ? 'light' : 'dark';
+    return mode === 'dark' ? 'dark' : 'light';
   }
 
   function loadSettings(): Settings {
@@ -486,9 +486,10 @@ import currency from '../../data/currency.json';
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
+        const theme = parsed.theme || 'light';
         return {
-          theme: parsed.theme || 'dark',
-          palette: parsed.palette || (parsed.theme === 'light' ? 'pearl' : 'midnight'),
+          theme,
+          palette: parsed.palette || (theme === 'light' ? 'pearl' : 'midnight'),
           font: parsed.font || 'serif',
           textSize: parsed.textSize || '17.5px',
           comicEffects: parsed.comicEffects !== false,
@@ -499,8 +500,8 @@ import currency from '../../data/currency.json';
       }
     } catch (e) {}
     return {
-      theme: 'dark',
-      palette: 'midnight',
+      theme: 'light',
+      palette: 'pearl',
       font: 'serif',
       textSize: '17.5px',
       comicEffects: true,
@@ -534,7 +535,7 @@ import currency from '../../data/currency.json';
     const meta = document.getElementById('theme-color-meta');
     if (meta) {
       meta.setAttribute('content', mode === 'light'
-        ? (palette === 'ivory' ? '#F7F3EA' : '#EFF2F4')
+        ? (palette === 'ivory' ? '#F7F3EA' : '#F4F6FA')
         : (palette === 'monsoon' ? '#12100E' : '#0A1230'));
     }
 
@@ -626,7 +627,7 @@ import currency from '../../data/currency.json';
 
   document.querySelectorAll<HTMLButtonElement>('#theme-toggles .toggle-pill').forEach((btn) => {
     btn.addEventListener('click', () => {
-      currentSettings.theme = btn.dataset.theme || 'dark';
+      currentSettings.theme = btn.dataset.theme || 'light';
       const mode = resolvedMode(currentSettings.theme);
       if ((mode === 'light') !== isLightPalette(currentSettings.palette)) {
         currentSettings.palette = mode === 'light' ? 'pearl' : 'midnight';
@@ -638,7 +639,7 @@ import currency from '../../data/currency.json';
 
   document.querySelectorAll<HTMLButtonElement>('#palette-toggles .palette-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      currentSettings.palette = btn.dataset.palette || 'midnight';
+      currentSettings.palette = btn.dataset.palette || 'pearl';
       currentSettings.theme = btn.dataset.mode === 'light' ? 'light' : 'dark';
       applySettings(currentSettings);
       syncUi(currentSettings);

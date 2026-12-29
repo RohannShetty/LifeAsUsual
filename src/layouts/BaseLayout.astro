@@ -5,6 +5,9 @@ import LeftRail from '../components/LeftRail.astro';
 import SettingsSheet from '../components/SettingsSheet.astro';
 import { resolvePath } from '../utils/paths';
 import { pageTypeFor } from '../lib/page-type';
+// The built CSS hashes the Literata file. Import the same asset so the preload
+// href and the @font-face URL stay byte-identical (no double download).
+import literataRegularUrl from '../../public/fonts/literata-regular.woff2?url';
 
 import '../styles/fonts.css';
 import '../styles/tokens.css';
@@ -55,10 +58,12 @@ const jsonLd = structuredData ?? (pageType === 'home'
 ---
 
 <!doctype html>
-<html lang="en-IN" data-page-type={pageType} data-theme="dark" data-palette="midnight" data-comic-effects="on" data-show-inr="true">
+<html lang="en-IN" data-page-type={pageType} data-theme="light" data-palette="pearl" data-comic-effects="on" data-show-inr="true">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preload" href={literataRegularUrl} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href={resolvePath('favicon.svg')} />
     <link rel="manifest" href={resolvePath('manifest.webmanifest')} />
     <link rel="apple-touch-icon" sizes="192x192" href={resolvePath('icons/icon-192.png')} />
@@ -68,7 +73,7 @@ const jsonLd = structuredData ?? (pageType === 'home'
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0A1230" id="theme-color-meta" />
+    <meta name="theme-color" content="#F4F6FA" id="theme-color-meta" />
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:site_name" content="Life as Usual" />
     <meta property="og:type" content="website" />
@@ -97,10 +102,11 @@ const jsonLd = structuredData ?? (pageType === 'home'
         try {
           var raw = localStorage.getItem('htlb_settings_v1');
           var saved = raw ? JSON.parse(raw) : {};
-          var mode = saved.theme || 'dark';
+          var mode = saved.theme || 'light';
           if (mode === 'auto') {
             mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
           }
+          if (mode !== 'light' && mode !== 'dark') mode = 'light';
           var palette = saved.palette || (mode === 'light' ? 'pearl' : 'midnight');
           var lightPalettes = ['pearl', 'ivory'];
           var isLightPalette = lightPalettes.indexOf(palette) !== -1;
@@ -116,8 +122,11 @@ const jsonLd = structuredData ?? (pageType === 'home'
           document.documentElement.setAttribute('data-theme', mode);
           document.documentElement.setAttribute('data-palette', palette);
           document.documentElement.setAttribute('data-show-inr', saved.inrReference === false ? 'false' : 'true');
+          var themeColor = mode === 'light'
+            ? (palette === 'ivory' ? '#F7F3EA' : '#F4F6FA')
+            : (palette === 'monsoon' ? '#12100E' : '#0A1230');
           var meta = document.getElementById('theme-color-meta');
-          if (meta) meta.setAttribute('content', mode === 'light' ? '#EFF2F4' : '#0A1230');
+          if (meta) meta.setAttribute('content', themeColor);
         } catch (e) {}
       })();
     </script>

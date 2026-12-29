@@ -1,7 +1,7 @@
-/* Monsoon ground.
-   Glass needs something to refract. Behind every page sits a slow, low-cost
-   sky: three accent-tinted pools drifting on a 90 second cycle, plus the same
-   2% dither the glass uses so banding never shows. Fixed, non-interactive, and
+/* Atmospheric ground.
+   Light-first: the #F4F6FA canvas fades from a #DCE5EE top wash with three
+   pastel pools (lavender, peach, mint). Dark palettes swap to the inherited
+   Monsoon sky. Glass needs something to refract: fixed, non-interactive, and
    painted behind all content (z-index -1) on a transparent body. */
 
 .monsoon-ground {
@@ -10,7 +10,7 @@
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background: var(--theme-bg);
+  background: linear-gradient(180deg, var(--theme-bg-top, #DCE5EE) 0%, var(--theme-bg) 46%, var(--theme-bg) 100%);
 }
 
 .monsoon-ground::before {
@@ -18,9 +18,9 @@
   position: absolute;
   inset: -25%;
   background:
-    radial-gradient(46% 42% at 18% 12%, color-mix(in srgb, var(--color-jade) 16%, transparent), transparent 70%),
-    radial-gradient(42% 48% at 82% 26%, color-mix(in srgb, var(--color-amber) 11%, transparent), transparent 72%),
-    radial-gradient(58% 52% at 56% 92%, color-mix(in srgb, var(--color-steel) 15%, transparent), transparent 74%);
+    radial-gradient(46% 42% at 18% 12%, color-mix(in srgb, var(--color-tile-lavender) 88%, transparent), transparent 70%),
+    radial-gradient(42% 48% at 82% 26%, color-mix(in srgb, var(--color-tile-peach) 80%, transparent), transparent 72%),
+    radial-gradient(58% 52% at 56% 92%, color-mix(in srgb, var(--color-tile-mint) 88%, transparent), transparent 74%);
   animation: ground-drift 90s var(--ease-inout) infinite alternate;
   will-change: transform;
 }
@@ -42,11 +42,11 @@
   }
 }
 
-html[data-theme="light"] .monsoon-ground::before {
+html[data-theme="dark"] .monsoon-ground::before {
   background:
-    radial-gradient(46% 42% at 18% 12%, color-mix(in srgb, var(--color-jade) 20%, transparent), transparent 70%),
-    radial-gradient(42% 48% at 82% 26%, color-mix(in srgb, var(--color-amber) 15%, transparent), transparent 72%),
-    radial-gradient(58% 52% at 56% 92%, color-mix(in srgb, var(--color-steel) 20%, transparent), transparent 74%);
+    radial-gradient(46% 42% at 18% 12%, color-mix(in srgb, var(--color-jade) 16%, transparent), transparent 70%),
+    radial-gradient(42% 48% at 82% 26%, color-mix(in srgb, var(--color-amber) 11%, transparent), transparent 72%),
+    radial-gradient(58% 52% at 56% 92%, color-mix(in srgb, var(--color-steel) 15%, transparent), transparent 74%);
 }
 
 html[data-theme="dark"][data-palette="monsoon"] .monsoon-ground::before {
@@ -56,8 +56,23 @@ html[data-theme="dark"][data-palette="monsoon"] .monsoon-ground::before {
     radial-gradient(58% 52% at 56% 92%, color-mix(in srgb, var(--color-steel) 10%, transparent), transparent 74%);
 }
 
+/* Warm the light ground for the ivory palette. */
+html[data-theme="light"][data-palette="ivory"] .monsoon-ground::before {
+  background:
+    radial-gradient(46% 42% at 18% 12%, color-mix(in srgb, #F3E8D4 88%, transparent), transparent 70%),
+    radial-gradient(42% 48% at 82% 26%, color-mix(in srgb, #FBE6DF 72%, transparent), transparent 72%),
+    radial-gradient(58% 52% at 56% 92%, color-mix(in srgb, #E3F3EB 76%, transparent), transparent 74%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .monsoon-ground::before {
     animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .monsoon-ground::before,
+  .monsoon-ground::after {
+    display: none;
   }
 }
