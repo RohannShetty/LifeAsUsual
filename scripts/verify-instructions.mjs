@@ -26,6 +26,7 @@ export const JIA_SKILLS = [
   'jia-verify-change',
   'jia-prose-style',
   'jia-release-ops',
+  'jia-seo-audit',
 ];
 
 export function instructionDriftErrors(root = process.cwd()) {

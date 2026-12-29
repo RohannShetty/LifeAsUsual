@@ -61,3 +61,14 @@ test('a skill link without the .agents prefix fails the guard', (t) => {
   assert.equal(errors.length, JIA_SKILLS.length);
   assert.ok(errors.every((error) => error.includes('must link the full path')));
 });
+
+test('jia-seo-audit is registered with valid frontmatter', () => {
+  assert.ok(JIA_SKILLS.includes('jia-seo-audit'));
+  const skillPath = path.join(repoRoot, '.agents/skills/jia-seo-audit/SKILL.md');
+  assert.ok(fs.existsSync(skillPath), 'missing jia-seo-audit SKILL.md');
+  const text = fs.readFileSync(skillPath, 'utf8');
+  const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(text);
+  assert.ok(frontmatter, 'missing YAML frontmatter');
+  assert.match(frontmatter[1], /^name:\s*jia-seo-audit\s*$/m);
+  assert.match(frontmatter[1], /^description:\s*Use when\s+\S.+/m);
+});
