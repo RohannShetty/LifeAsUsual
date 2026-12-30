@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { verifyApproval, type ApprovalKeys, type ApprovalRecord } from '../src/lib/approval.ts';
+import { overrideContentHash, overrideKey } from '../src/lib/override-approval.ts';
 import type { IndiaOverrides, OverrideReviewStatus } from '../src/lib/overrides.ts';
 import {
   canonicalInventory, createNotionRequest, editorialDatabases, isMain, listRows, propertyText,
@@ -16,9 +16,31 @@ type Rows = {
 };
 
 const keysPath = new URL('../data/approval-keys.json', import.meta.url);
+const jurisdictionsPath = new URL('../data/india-jurisdictions.json', import.meta.url);
 const overridesPath = new URL('../data/india-overrides.json', import.meta.url);
 const guideDraftsPath = new URL('../data/notion-guide-drafts.json', import.meta.url);
 const repo = new URL('../', import.meta.url);
+
+function loadJurisdictionLookup(): Map<string, string> {
+  const data = JSON.parse(readFileSync(jurisdictionsPath, 'utf8')) as {
+    jurisdictions: { code: string; name: string }[];
+  };
+  const lookup = new Map<string, string>();
+  for (const item of data.jurisdictions) {
+    lookup.set(item.code.toLowerCase(), item.code);
+    lookup.set(item.name.toLowerCase(), item.code);
+  }
+  return lookup;
+}
+
+const jurisdictionLookup = loadJurisdictionLookup();
+
+function normalizeStateCode(value: unknown): string {
+  const raw = requiredText(value, 'State');
+  const code = jurisdictionLookup.get(raw.toLowerCase());
+  if (!code) throw new Error(`Unknown jurisdiction state "${raw}". Use a code or name from data/india-jurisdictions.json.`);
+  return code;
+}
 
 function requiredText(value: unknown, field: string): string {
   if (typeof value !== 'string' || !value.trim()) throw new Error(`Enter ${field} in the Notion row.`);
@@ -47,7 +69,7 @@ function review(
   }
   const commitExists = /^[a-f\d]{7,40}$/i.test(approval.commit)
     && spawnSync('git', ['cat-file', '-e', approval.commit + '^{commit}'], { cwd: repo }).status === 0;
-  const contentHash = createHash('sha256').update(JSON.stringify(payload)).digest('hex');
+  const contentHash = overrideContentHash(payload);
   const errors = verifyApproval({
     tipId: key, disposition: status, approval, keys, currentContentHash: contentHash, commitExists,
   });
@@ -70,8 +92,13 @@ export function normalizeNotionOverrides(
   if (targets.size !== canonical.length) throw new Error('The canonical inventory contains duplicate IDs.');
   const seen = new Set<string>();
 
-  function finish<T extends object>(row: Record<string, unknown>, kind: string, identity: string[], payload: T) {
-    const key = `notion:${kind}:${JSON.stringify(identity)}`;
+  function finish<T extends object>(
+    row: Record<string, unknown>,
+    kind: 'language' | 'city-state' | 'information-flow',
+    identity: string[],
+    payload: T,
+  ) {
+    const key = overrideKey(kind, identity);
     if (seen.has(key)) throw new Error(`Duplicate editorial row ${key}.`);
     seen.add(key);
     return { key, item: { ...payload, ...review(row, key, payload, keys) } };
@@ -92,7 +119,7 @@ export function normalizeNotionOverrides(
   });
   const cityState = rows.cityState.map((row) => {
     const shared = target(row);
-    const state = requiredText(row.state, 'State');
+    const state = normalizeStateCode(row.state);
     const city = row.city === '' || row.city === undefined || row.city === null ? null : requiredText(row.city, 'City');
     const notes = requiredText(row.notes, 'Notes');
     return finish(row, 'city-state', [shared.targetId, state.toLowerCase(), city?.toLowerCase() ?? ''], {

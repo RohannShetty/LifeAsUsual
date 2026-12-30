@@ -2,8 +2,10 @@
 import { resolvePath } from '../utils/paths';
 import currency from '../../data/currency.json';
 import jurisdictionRegistry from '../../data/india-jurisdictions.json';
+import { publishedCitiesByState } from '../lib/overrides';
 
 const jurisdictions = jurisdictionRegistry.jurisdictions;
+const citiesByState = publishedCitiesByState();
 ---
 
 <dialog
@@ -50,6 +52,13 @@ const jurisdictions = jurisdictionRegistry.jurisdictions;
           ))}
         </select>
         <p class="setting-desc" id="jurisdiction-note">National India guidance only. Select a state or UT to view reviewed local notes where available.</p>
+      </div>
+
+      <div class="setting-group" id="city-group" data-cities-by-state={JSON.stringify(citiesByState)} hidden>
+        <label class="setting-label" id="city-label" for="city-select">City (optional)</label>
+        <select id="city-select" class="locale-select" aria-labelledby="city-label">
+          <option value="">All cities (state-wide guidance)</option>
+        </select>
       </div>
 
     <div class="setting-group">
@@ -466,6 +475,7 @@ const jurisdictions = jurisdictionRegistry.jurisdictions;
     inrReference: boolean;
     locale: SupportedLocale;
     jurisdiction: string;
+    city: string;
   }
 
   const STORAGE_KEY = 'htlb_settings_v1';
@@ -476,6 +486,15 @@ const jurisdictions = jurisdictionRegistry.jurisdictions;
   const closeBtn = document.getElementById('close-settings-btn');
   const jurisdictionSelect = document.getElementById('jurisdiction-select') as HTMLSelectElement | null;
   const jurisdictionNote = document.getElementById('jurisdiction-note');
+  const cityGroup = document.getElementById('city-group') as HTMLElement | null;
+  const citySelect = document.getElementById('city-select') as HTMLSelectElement | null;
+  const citiesByState: Record<string, string[]> = (() => {
+    try {
+      return JSON.parse(cityGroup?.dataset.citiesByState || '{}');
+    } catch {
+      return {};
+    }
+  })();
   const openBtns = [
     document.getElementById('open-settings-btn'),
     document.getElementById('desktop-settings-btn')
@@ -508,6 +527,7 @@ const jurisdictions = jurisdictionRegistry.jurisdictions;
           inrReference: parsed.inrReference !== false,
           locale: (SUPPORTED_LOCALES as readonly string[]).includes(parsed.locale) ? parsed.locale as SupportedLocale : 'en-IN',
           jurisdiction: typeof parsed.jurisdiction === 'string' ? parsed.jurisdiction : '',
+          city: typeof parsed.city === 'string' ? parsed.city : '',
         };
       }
     } catch (e) {}
@@ -521,6 +541,7 @@ const jurisdictions = jurisdictionRegistry.jurisdictions;
       inrReference: true,
       locale: 'en-IN',
       jurisdiction: '',
+      city: '',
     };
   }
 
@@ -544,6 +565,9 @@ const jurisdictions = jurisdictionRegistry.jurisdictions;
     root.setAttribute('data-reduce-transparency', s.reduceTransparency ? 'true' : 'false');
     root.setAttribute('data-show-inr', s.inrReference ? 'true' : 'false');
     root.dataset.jurisdiction = s.jurisdiction || '';
+    const stateCities = citiesByState[s.jurisdiction] || [];
+    if (!stateCities.includes(s.city)) s.city = '';
+    root.dataset.city = s.city || '';
     s.locale = applyLocaleUi(document, s.locale);
 
     const meta = document.getElementById('theme-color-meta');
@@ -558,7 +582,7 @@ const jurisdictions = jurisdictionRegistry.jurisdictions;
     } catch (e) {}
 
     window.dispatchEvent(new CustomEvent('htlb:inr-change'));
-    window.dispatchEvent(new CustomEvent('htlb:jurisdiction-change', { detail: { code: s.jurisdiction } }));
+    window.dispatchEvent(new CustomEvent('htlb:jurisdiction-change', { detail: { code: s.jurisdiction, city: s.city } }));
   }
 
   function syncUi(s: Settings) {
@@ -605,6 +629,21 @@ const jurisdictions = jurisdictionRegistry.jurisdictions;
         jurisdictionNote.textContent = selectedOption.dataset.note;
       }
     }
+
+    if (cityGroup && citySelect) {
+      const stateCities = citiesByState[s.jurisdiction] || [];
+      citySelect.replaceChildren(new Option('All cities (state-wide guidance)', ''));
+      for (const city of stateCities) citySelect.add(new Option(city, city));
+      citySelect.value = stateCities.includes(s.city) ? s.city : '';
+      cityGroup.hidden = stateCities.length === 0;
+    }
+  }
+
+  function onFallbackKeydown(event: KeyboardEvent) {
+    if (event.key === 'Escape' && sheet?.open) {
+      event.preventDefault();
+      closeSheet();
+    }
   }
 
   function openSheet() {
@@ -613,7 +652,10 @@ const jurisdictions = jurisdictionRegistry.jurisdictions;
     syncUi(currentSettings);
     if (sheet && !sheet.open) {
       if (typeof sheet.showModal === 'function') sheet.showModal();
-      else sheet.setAttribute('open', '');
+      else {
+        sheet.setAttribute('open', '');
+        document.addEventListener('keydown', onFallbackKeydown);
+      }
     }
     document.body.style.overflow = 'hidden';
     closeBtn?.focus({ preventScroll: true });
@@ -623,6 +665,7 @@ const jurisdictions = jurisdictionRegistry.jurisdictions;
     if (!sheet?.open) return;
     if (typeof sheet.close === 'function') sheet.close();
     else {
+      document.removeEventListener('keydown', onFallbackKeydown);
       sheet.removeAttribute('open');
       document.body.style.overflow = '';
       lastSettingsFocus?.focus({ preventScroll: true });
@@ -630,6 +673,7 @@ const jurisdictions = jurisdictionRegistry.jurisdictions;
   }
 
   sheet?.addEventListener('close', () => {
+    document.removeEventListener('keydown', onFallbackKeydown);
     document.body.style.overflow = '';
     lastSettingsFocus?.focus({ preventScroll: true });
   });
@@ -640,7 +684,7 @@ const jurisdictions = jurisdictionRegistry.jurisdictions;
       const rect = sheet.getBoundingClientRect();
       const inside = event.clientX >= rect.left && event.clientX <= rect.right
         && event.clientY >= rect.top && event.clientY <= rect.bottom;
-      if (!inside || event.target === sheet) closeSheet();
+      if (!inside) closeSheet();
     });
   }
 
@@ -659,6 +703,13 @@ const jurisdictions = jurisdictionRegistry.jurisdictions;
 
   jurisdictionSelect?.addEventListener('change', () => {
     currentSettings.jurisdiction = jurisdictionSelect.value || '';
+    currentSettings.city = '';
+    applySettings(currentSettings);
+    syncUi(currentSettings);
+  });
+
+  citySelect?.addEventListener('change', () => {
+    currentSettings.city = citySelect.value || '';
     applySettings(currentSettings);
     syncUi(currentSettings);
   });

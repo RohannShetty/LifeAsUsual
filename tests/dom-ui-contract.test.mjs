@@ -310,7 +310,10 @@ test('SettingsSheet uses native dialog closedby="any" with Safari fallback and j
   assert.match(settingsSource, /<dialog[\s\S]*?id="settings-sheet"[\s\S]*?closedby="any"/);
   assert.match(settingsSource, /'closedBy' in HTMLDialogElement\.prototype/);
   assert.match(settingsSource, /showModal/);
+  assert.match(settingsSource, /onFallbackKeydown/);
+  assert.doesNotMatch(settingsSource, /!inside\s*\|\|\s*event\.target\s*===\s*sheet/);
   assert.match(settingsSource, /id="jurisdiction-select"/);
+  assert.match(settingsSource, /id="city-select"/);
 
   const page = pages.find((entry) => entry.route === 'index.html');
   assert.ok(page, 'index.html must be built');
@@ -318,6 +321,7 @@ test('SettingsSheet uses native dialog closedby="any" with Safari fallback and j
   const dialog = document.querySelector('dialog#settings-sheet[closedby="any"]');
   assert.ok(dialog, 'built page must render <dialog id="settings-sheet" closedby="any">');
   assert.ok(document.querySelector('#jurisdiction-select'), 'built settings dialog must expose #jurisdiction-select');
+  assert.ok(document.querySelector('#city-select'), 'built settings dialog must expose #city-select');
 });
 
 test('Explore filter sheet uses native dialog closedby="any" with Safari fallback', () => {
@@ -325,6 +329,8 @@ test('Explore filter sheet uses native dialog closedby="any" with Safari fallbac
   assert.match(exploreSource, /<dialog[\s\S]*?id="filter-sheet"[\s\S]*?closedby="any"/);
   assert.match(exploreSource, /'closedBy' in HTMLDialogElement\.prototype/);
   assert.match(exploreSource, /showModal/);
+  assert.match(exploreSource, /onFallbackKeydown/);
+  assert.match(exploreSource, /if \(!inside\) closeSheet\(\)/);
 
   const page = pages.find((entry) => entry.route === 'explore/index.html');
   assert.ok(page, 'explore/index.html must be built');

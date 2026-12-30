@@ -61,6 +61,24 @@ export function publishedCityStateOverridesFor(targetId: string) {
     row.targetId === targetId && row.reviewStatus === 'human-reviewed');
 }
 
+export function publishedCitiesByState(): Record<string, string[]> {
+  const byState = new Map<string, Set<string>>();
+  for (const row of indiaOverrides.cityState) {
+    if (row.reviewStatus !== 'human-reviewed' || !row.city) continue;
+    let cities = byState.get(row.state);
+    if (!cities) {
+      cities = new Set<string>();
+      byState.set(row.state, cities);
+    }
+    cities.add(row.city);
+  }
+  const result: Record<string, string[]> = {};
+  for (const [state, cities] of byState) {
+    result[state] = [...cities].sort((a, b) => a.localeCompare(b));
+  }
+  return result;
+}
+
 export function publishedInformationFlow() {
   return indiaOverrides.informationFlow.filter((row) => row.reviewStatus === 'human-reviewed');
 }

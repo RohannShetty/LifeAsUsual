@@ -20,7 +20,7 @@ test('inherits the canonical anchor and number for each override', () => {
     copy: 'अनुवाद', reviewStatus: 'unverified',
   }]);
   assert.deepEqual(result.cityState, [{
-    targetId: '1-2', anchor: 'tip-1-2', number: 2, state: 'Maharashtra',
+    targetId: '1-2', anchor: 'tip-1-2', number: 2, state: 'IN-MH',
     city: 'Pune', notes: 'Local note', reviewStatus: 'unverified',
   }]);
 });
@@ -66,12 +66,15 @@ test('checks city, state, and information-flow records for unsigned approvals', 
   }), /signed approval/);
 });
 
-test('rejects an unknown target and duplicate override identities', () => {
+test('rejects an unknown target, unknown jurisdiction state, and duplicate override identities', () => {
   assert.throws(() => normalizeNotionOverrides(canonical, {
     ...rows, language: [{ ...rows.language[0], targetId: 'not-a-tip' }],
   }), /Unknown canonical ID/);
   assert.throws(() => normalizeNotionOverrides(canonical, {
-    ...rows, cityState: [rows.cityState[0], { ...rows.cityState[0], city: 'pune' }],
+    ...rows, cityState: [{ ...rows.cityState[0], state: 'Atlantis' }],
+  }), /Unknown jurisdiction state/);
+  assert.throws(() => normalizeNotionOverrides(canonical, {
+    ...rows, cityState: [rows.cityState[0], { ...rows.cityState[0], state: 'IN-MH', city: 'pune' }],
   }), /Duplicate editorial row/);
 });
 

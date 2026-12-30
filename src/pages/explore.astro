@@ -451,11 +451,21 @@ for (const tip of allTips) {
       sentinelObserver.observe(sentinelEl);
     }
 
+    function onFallbackKeydown(event: KeyboardEvent) {
+      if (event.key === 'Escape' && sheet?.open) {
+        event.preventDefault();
+        closeSheet();
+      }
+    }
+
     function openSheet() {
       lastFilterFocus = document.activeElement as HTMLElement | null;
       if (sheet && !sheet.open) {
         if (typeof sheet.showModal === 'function') sheet.showModal();
-        else sheet.setAttribute('open', '');
+        else {
+          sheet.setAttribute('open', '');
+          document.addEventListener('keydown', onFallbackKeydown);
+        }
       }
       document.body.classList.add('filters-open');
       document.body.style.overflow = 'hidden';
@@ -466,6 +476,7 @@ for (const tip of allTips) {
       if (!sheet?.open) return;
       if (typeof sheet.close === 'function') sheet.close();
       else {
+        document.removeEventListener('keydown', onFallbackKeydown);
         sheet.removeAttribute('open');
         document.body.classList.remove('filters-open');
         document.body.style.overflow = '';
@@ -474,6 +485,7 @@ for (const tip of allTips) {
     }
 
     sheet?.addEventListener('close', () => {
+      document.removeEventListener('keydown', onFallbackKeydown);
       document.body.classList.remove('filters-open');
       document.body.style.overflow = '';
       lastFilterFocus?.focus({ preventScroll: true });
@@ -481,7 +493,11 @@ for (const tip of allTips) {
 
     if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
       sheet?.addEventListener('click', (event) => {
-        if (event.target === sheet) closeSheet();
+        if (event.target !== sheet) return;
+        const rect = sheet.getBoundingClientRect();
+        const inside = event.clientX >= rect.left && event.clientX <= rect.right
+          && event.clientY >= rect.top && event.clientY <= rect.bottom;
+        if (!inside) closeSheet();
       });
     }
 
