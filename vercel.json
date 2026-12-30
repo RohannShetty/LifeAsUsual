@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "build": {
+    "env": {
+      "SITE": "https://rohannshetty.github.io",
+      "BASE": "/",
+      "PUBLIC_IS_MIRROR": "true",
+      "PUBLIC_CANONICAL_ORIGIN": "https://rohannshetty.github.io/LifeAsUsual/"
+    }
+  }
+}

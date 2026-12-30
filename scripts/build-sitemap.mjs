@@ -16,12 +16,22 @@ import { pathToFileURL } from 'node:url';
 
 const root = path.resolve('.');
 const distDir = path.join(root, 'dist');
-const site = (process.env.SITE || 'https://howtolivebetter.github.io').replace(/\/+$/, '');
-const rawBase = process.env.BASE || '/';
+let site = (process.env.SITE || 'https://rohannshetty.github.io').replace(/\/+$/, '');
+let rawBase = process.env.BASE || '/LifeAsUsual/';
+if (process.env.PUBLIC_IS_MIRROR === 'true') {
+  // A mirror host canonicalizes to GitHub Pages. Its sitemap must list the
+  // primary URLs, never the mirror host or the wrong base path.
+  const canonical = new URL(
+    process.env.PUBLIC_CANONICAL_ORIGIN || 'https://rohannshetty.github.io/LifeAsUsual/'
+  );
+  site = canonical.origin;
+  rawBase = canonical.pathname;
+}
 const base = rawBase.startsWith('/') ? rawBase : '/' + rawBase;
 const basePath = base.endsWith('/') ? base : base + '/';
 
 const IGNORED_FILES = new Set(['sitemap.xml', 'robots.txt', '404.html']);
+const IGNORED_ROUTES = new Set(['offline/index.html']);
 
 function collectHtmlFiles(directory) {
   if (!fs.existsSync(directory)) return [];
@@ -49,7 +59,9 @@ function routeFromHtmlFile(htmlFile, rootDir) {
 export function buildSitemap({ dist = distDir, origin = site, basePath: bp = basePath } = {}) {
   const html = collectHtmlFiles(dist).filter((file) => {
     const name = path.basename(file);
-    return !IGNORED_FILES.has(name);
+    if (IGNORED_FILES.has(name)) return false;
+    const relative = path.relative(dist, file).replaceAll(path.sep, '/');
+    return !IGNORED_ROUTES.has(relative);
   });
   const urls = html
     .map((file) => origin + bp + routeFromHtmlFile(file, dist))
