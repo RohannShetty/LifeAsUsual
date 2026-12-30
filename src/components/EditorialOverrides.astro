@@ -79,6 +79,11 @@ const hasOverrides = languageOverrides.length > 0 || cityStateOverrides.length >
     margin: 1rem 0 1.5rem;
   }
 
+  .editorial-overrides[hidden],
+  .override-card[hidden] {
+    display: none;
+  }
+
   .override-card {
     padding: 0.95rem 1.1rem;
     border-radius: var(--radius-card);
