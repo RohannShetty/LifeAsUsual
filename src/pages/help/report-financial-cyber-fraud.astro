@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import EditorialOverrides from '../../components/EditorialOverrides.astro';
 import { resolvePath } from '../../utils/paths';
 import { canonicalBaseUrl, canonicalUrlFor } from '../../lib/seo';
 
@@ -58,6 +59,8 @@ const actions = [
         <strong>Editorial guidance, not professional advice.</strong> Sources checked 16 November 2026; page reviewed on 17 November 2026 by Rohan Shetty, the site owner. That review is editorial self-review — a careful reading of the cited official documents — not independent or professional review, and it covers what those documents say, not your individual case. Claim-level records are in <code>reports/india-fraud-guide-source-verification.md</code> and <code>reports/india-fraud-guide-human-review.md</code>. State-level police procedures and individual bank decisions may differ.
       </div>
     </header>
+
+    <EditorialOverrides targetId="report-financial-cyber-fraud" />
 
     <section class="urgent" aria-labelledby="act-now">
       <h2 id="act-now">Start here if this just happened</h2>

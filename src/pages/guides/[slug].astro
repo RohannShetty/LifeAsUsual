@@ -5,6 +5,7 @@ import allChapters from '../../../data/en-in/all-chapters.json';
 import { resolvePath } from '../../utils/paths';
 import { pageTitle, canonicalBaseUrl, canonicalUrlFor } from '../../lib/seo';
 import IndiaNotice from '../../components/IndiaNotice.astro';
+import EditorialOverrides from '../../components/EditorialOverrides.astro';
 
 export async function getStaticPaths() {
   return guides.map((guide) => ({
@@ -67,6 +68,7 @@ function getTipLink(chapter: number, tip: number) {
     </nav>
 
     <IndiaNotice id="india-disclaimer" />
+    <EditorialOverrides targetId={guide.slug} />
 
     <header class="guide-header">
       <span class="comic-sticker sticker-benefit">Field Guide</span>

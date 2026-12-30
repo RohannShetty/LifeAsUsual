@@ -305,3 +305,30 @@ test('built explore tip item CSS enables content-visibility auto', () => {
   assert.ok(rule, 'explore tip items must set content-visibility: auto');
   assert.match(rule, /contain-intrinsic-size:\s*auto none auto 220px/);
 });
+
+test('SettingsSheet uses native dialog closedby="any" with Safari fallback and jurisdiction selector', () => {
+  assert.match(settingsSource, /<dialog[\s\S]*?id="settings-sheet"[\s\S]*?closedby="any"/);
+  assert.match(settingsSource, /'closedBy' in HTMLDialogElement\.prototype/);
+  assert.match(settingsSource, /showModal/);
+  assert.match(settingsSource, /id="jurisdiction-select"/);
+
+  const page = pages.find((entry) => entry.route === 'index.html');
+  assert.ok(page, 'index.html must be built');
+  const { document } = parseHTML(page.html);
+  const dialog = document.querySelector('dialog#settings-sheet[closedby="any"]');
+  assert.ok(dialog, 'built page must render <dialog id="settings-sheet" closedby="any">');
+  assert.ok(document.querySelector('#jurisdiction-select'), 'built settings dialog must expose #jurisdiction-select');
+});
+
+test('Explore filter sheet uses native dialog closedby="any" with Safari fallback', () => {
+  const exploreSource = fs.readFileSync(path.join(SRC, 'pages', 'explore.astro'), 'utf8');
+  assert.match(exploreSource, /<dialog[\s\S]*?id="filter-sheet"[\s\S]*?closedby="any"/);
+  assert.match(exploreSource, /'closedBy' in HTMLDialogElement\.prototype/);
+  assert.match(exploreSource, /showModal/);
+
+  const page = pages.find((entry) => entry.route === 'explore/index.html');
+  assert.ok(page, 'explore/index.html must be built');
+  const { document } = parseHTML(page.html);
+  const dialog = document.querySelector('dialog#filter-sheet[closedby="any"]');
+  assert.ok(dialog, 'built explore page must render <dialog id="filter-sheet" closedby="any">');
+});

@@ -119,18 +119,14 @@ for (const tip of allTips) {
     </section>
   </div>
 
-  <div class="filter-backdrop" id="filter-backdrop" aria-hidden="true"></div>
-
-  <aside
+  <dialog
     id="filter-sheet"
     class="filter-sheet liquid-glass"
-    role="dialog"
-    aria-modal="true"
+    closedby="any"
     aria-labelledby="filter-title"
-    aria-hidden="true"
-    inert
   >
-    <header class="filter-sheet-head">
+    <div class="filter-sheet-frame">
+      <header class="filter-sheet-head">
       <div>
         <p class="section-kicker">Narrow it down</p>
         <h2 id="filter-title" class="filter-title">Filters</h2>
@@ -228,7 +224,8 @@ for (const tip of allTips) {
       <button type="button" id="filter-clear" class="filter-clear">Clear all</button>
       <button type="button" id="filter-apply" class="ui-btn ui-btn-primary filter-apply">Show {edition.totalTips} tips</button>
     </footer>
-  </aside>
+    </div>
+  </dialog>
 </BaseLayout>
 
 <script>
@@ -247,8 +244,7 @@ for (const tip of allTips) {
 
     if (!tipItems.length) return;
 
-    const sheet = document.getElementById('filter-sheet');
-    const backdrop = document.getElementById('filter-backdrop');
+    const sheet = document.getElementById('filter-sheet') as HTMLDialogElement | null;
     const openSheetBtn = document.getElementById('open-filter-sheet');
     const closeSheetBtn = document.getElementById('close-filter-sheet');
     const clearSheetBtn = document.getElementById('filter-clear');
@@ -457,26 +453,36 @@ for (const tip of allTips) {
 
     function openSheet() {
       lastFilterFocus = document.activeElement as HTMLElement | null;
-      sheet?.removeAttribute('inert');
-      sheet?.classList.add('is-open');
-      backdrop?.classList.add('is-open');
-      sheet?.setAttribute('aria-hidden', 'false');
-      backdrop?.setAttribute('aria-hidden', 'false');
+      if (sheet && !sheet.open) {
+        if (typeof sheet.showModal === 'function') sheet.showModal();
+        else sheet.setAttribute('open', '');
+      }
       document.body.classList.add('filters-open');
       document.body.style.overflow = 'hidden';
       closeSheetBtn?.focus({ preventScroll: true });
     }
 
     function closeSheet() {
-      const wasOpen = sheet?.classList.contains('is-open') === true;
-      sheet?.classList.remove('is-open');
-      backdrop?.classList.remove('is-open');
-      sheet?.setAttribute('aria-hidden', 'true');
-      sheet?.setAttribute('inert', '');
-      backdrop?.setAttribute('aria-hidden', 'true');
+      if (!sheet?.open) return;
+      if (typeof sheet.close === 'function') sheet.close();
+      else {
+        sheet.removeAttribute('open');
+        document.body.classList.remove('filters-open');
+        document.body.style.overflow = '';
+        lastFilterFocus?.focus({ preventScroll: true });
+      }
+    }
+
+    sheet?.addEventListener('close', () => {
       document.body.classList.remove('filters-open');
       document.body.style.overflow = '';
-      if (wasOpen) lastFilterFocus?.focus({ preventScroll: true });
+      lastFilterFocus?.focus({ preventScroll: true });
+    });
+
+    if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+      sheet?.addEventListener('click', (event) => {
+        if (event.target === sheet) closeSheet();
+      });
     }
 
     function resetAll() {
@@ -538,7 +544,6 @@ for (const tip of allTips) {
 
     openSheetBtn?.addEventListener('click', openSheet);
     closeSheetBtn?.addEventListener('click', closeSheet);
-    backdrop?.addEventListener('click', closeSheet);
     applySheetBtn?.addEventListener('click', () => {
       closeSheet();
       document.getElementById('explore-results-feed')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -557,10 +562,6 @@ for (const tip of allTips) {
 
     resetBtn?.addEventListener('click', resetAll);
     emptyResetBtn?.addEventListener('click', resetAll);
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && sheet?.classList.contains('is-open')) closeSheet();
-    });
 
     applyFilters();
   }
@@ -826,37 +827,35 @@ for (const tip of allTips) {
   }
 
   /* Filter sheet */
-  .filter-backdrop {
+  dialog.filter-sheet {
     position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 240;
-    transition: opacity var(--dur-base) var(--ease-out);
-  }
-
-  .filter-backdrop.is-open { opacity: 1; pointer-events: auto; }
-
-  .filter-sheet {
-    position: fixed;
+    top: auto;
     bottom: 0;
     left: 0;
     right: 0;
     z-index: 250;
-    display: flex;
-    flex-direction: column;
     width: 100%;
     max-width: 560px;
     max-height: 90dvh;
     margin: 0 auto;
     padding: 0;
     border-radius: 22px 22px 0 0;
-    transform: translateY(105%);
-    transition: transform var(--dur-settle) var(--spring-overshoot);
+    color: var(--theme-text);
   }
 
-  .filter-sheet.is-open { transform: translateY(0); }
+  dialog.filter-sheet:not([open]) { display: none; }
+
+  dialog.filter-sheet::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .filter-sheet-frame {
+    display: flex;
+    flex-direction: column;
+    max-height: 90dvh;
+  }
 
   .filter-sheet-head {
     display: flex;

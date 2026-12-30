@@ -50,3 +50,17 @@ export function findCityStateOverride(targetId: string, state: string, city?: st
     row.targetId === targetId && row.state === state && row.reviewStatus === 'human-reviewed');
   return matches.find((row) => row.city === city) ?? matches.find((row) => row.city === null);
 }
+
+export function publishedLanguageOverridesFor(targetId: string) {
+  return indiaOverrides.language.filter((row) =>
+    row.targetId === targetId && row.reviewStatus === 'human-reviewed');
+}
+
+export function publishedCityStateOverridesFor(targetId: string) {
+  return indiaOverrides.cityState.filter((row) =>
+    row.targetId === targetId && row.reviewStatus === 'human-reviewed');
+}
+
+export function publishedInformationFlow() {
+  return indiaOverrides.informationFlow.filter((row) => row.reviewStatus === 'human-reviewed');
+}

@@ -2,7 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import guides from '../../../data/en/guides.json';
 import publications from '../../../data/india-publications.json';
+import { publishedInformationFlow } from '../../lib/overrides';
 import { resolvePath } from '../../utils/paths';
+
+const verifiedUpdates = publishedInformationFlow();
 ---
 
 <BaseLayout
@@ -34,6 +37,20 @@ import { resolvePath } from '../../utils/paths';
           {publications.map((entry) => (
             <li>
               <a class="journey-link" href={resolvePath(entry.route)}>{entry.lesson.title} →</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {verifiedUpdates.length > 0 && (
+      <section class="india-journeys" aria-label="Verified editorial updates">
+        <p class="journey-kicker">Reviewed India updates</p>
+        <ul class="help-list" role="list">
+          {verifiedUpdates.map((item) => (
+            <li>
+              <strong>{item.title}</strong>
+              <p>{item.copy}</p>
             </li>
           ))}
         </ul>

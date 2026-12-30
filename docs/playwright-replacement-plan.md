@@ -1,8 +1,8 @@
 # Playwright replacement plan
 
-Status: proposal for a separate change. Release 3.1.0 keeps the current Playwright stack.
+Status: implemented (2026-12-29 / 2026-12-30). Owner-approved fast `node:test` + `linkedom` gates replace `@playwright/test` and `@axe-core/playwright`.
 
-Date: 2026-12-23.
+Date: 2026-12-23 (updated 2026-12-30).
 
 Related lessons: [2026-12-23 Playwright and release lessons](lessons/2026-12-23-playwright-release.md).
 

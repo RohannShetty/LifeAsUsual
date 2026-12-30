@@ -225,12 +225,17 @@ export function canonicalInventory() {
   const helpDir = new URL('../src/pages/help/', import.meta.url);
   const help = readdirSync(helpDir).filter((file) => /^[a-z0-9-]+\.astro$/.test(file)).sort().map((file) => {
     const page = readFileSync(new URL(file, helpDir), 'utf8');
-    const metadata = page.match(/<BaseLayout title="([^"]+)" description="([^"]+)"/);
-    if (!metadata) throw new Error(`The help page ${file} has no static title and description.`);
+    const quoted = (name: string) => page
+      .match(new RegExp(`const ${name} =\\s*('(?:[^'\\\\]|\\\\.)*'|"(?:[^"\\\\]|\\\\.)*")`))?.[1]
+      ?.slice(1, -1).replace(/\\(['"\\])/g, '$1');
+    const literal = page.match(/<BaseLayout title="([^"]+)" description="([^"]+)"/);
+    const title = literal?.[1] ?? quoted('pageTitle');
+    const description = literal?.[2] ?? quoted('pageDescription');
+    if (!title || !description) throw new Error(`The help page ${file} has no static title and description.`);
     const id = file.slice(0, -'.astro'.length);
     return {
-      id, title: metadata[1], kind: 'help', chapter: null, number: null,
-      anchor: null, route: `/help/${id}/`, copy: metadata[2],
+      id, title, kind: 'help', chapter: null, number: null,
+      anchor: null, route: `/help/${id}/`, copy: description,
     };
   });
   return { chapters: chapters.length, tips, guides, help };

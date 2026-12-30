@@ -21,9 +21,9 @@ Run the narrowest command set that covers the change. Add broader checks only wh
 | Content data or publication records | `npm run check`, `npm run build` |
 | Chapter or tip content | `npm run test:india`, plus `npm run check` |
 | Sources, approvals, or claims | `npm run verify:publication`, `npm run verify:sources`, `npm run verify:approvals`, `npm run verify:claim-coverage`, `npm run verify:review-integrity` |
-| Locale data or localized UI | `npm run verify:locales -- --check`, `npx playwright test tests/locale-ui.spec.ts` |
+| Locale data or localized UI | `npm run verify:locales -- --check`, `node --import tsx --test tests/storage-recall.test.mjs tests/dom-a11y-contract.test.mjs` |
 | Routes, anchors, or internal links | `npm run check:anchors`, `npm run check:links` |
-| Reader UI or CSS | `npm run check`, `npm run build`, scoped Playwright specs under `tests/` |
+| Reader UI or CSS | `npm run check`, `npm run build`, `npm run test:contracts` |
 | PWA or offline packs | `npm run test:sw`, scoped offline Playwright specs |
 | Workflows or action pins | `npm run verify:actions`, `node --test tests/ci-gate-coverage.test.mjs` |
 | Dependencies | `npm audit --omit=dev --audit-level=high` |
@@ -33,22 +33,17 @@ For a GitHub Pages build, set `BASE=/LifeAsUsual/` before `npm run check:links` 
 
  ## Local versus CI
 
- Build first. Playwright serves `dist/`.
+ Build first. The contract suites inspect `dist/`.
 
  ```bash
  npm run build
- npx playwright test tests/a11y.spec.ts --project=Desktop-1440x900
+ npm run test:unit
+ npm run test:contracts
  ```
 
- `playwright.config.ts` sets `workers: 1`. The full suite has about 1,400 tests across four viewport projects and three engine projects. It runs about 30 minutes in CI and exceeded 20 minutes locally.
+ All unit and DOM/a11y/SEO contract checks run in Node (`node --import tsx --test`) with `linkedom` in under two minutes and require no browser install. Use `ego-browser` for on-demand interactive visual QA.
 
-- Do not run the full Playwright suite locally for docs, instruction, or release work.
-- Use GitHub Actions as the full browser gate. Check `gh run list --branch master --limit 5` and `gh run watch <run-id>`.
-- Run one project for local UI work. Install browsers once with `npx playwright install chromium firefox webkit` when a local browser check needs them.
-- Do not add workers to force a local speedup. Parallel cross-engine reflow checks can time out under CPU load.
-- If CI fails, read `gh run view <run-id> --log-failed`, push a focused fix, and wait for the new run.
-
-Read `docs/lessons/2026-12-23-playwright-release.md` before release work. Do not change the test stack until an owner approves `docs/playwright-replacement-plan.md`.
+Read `docs/lessons/2026-12-23-playwright-release.md` before release work. `docs/playwright-replacement-plan.md` documents the Playwright removal.
 
 ## Publication and claim gates
 
