@@ -15,7 +15,7 @@ const MANIFEST_PATH = path.resolve('data/offline-packs.json');
 const OUTPUT_PATH = path.join(DIST_DIR, 'offline-packs-manifest.json');
 
 function normalizeBase(rawBase: string | undefined): string {
-  const trimmed = (rawBase ?? '/').trim();
+  const trimmed = (rawBase || '/LifeAsUsual/').trim();
   const withLeading = trimmed.startsWith('/') ? trimmed : '/' + trimmed;
   return withLeading.endsWith('/') ? withLeading : withLeading + '/';
 }

@@ -15,7 +15,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const DIST = 'dist';
-const BASE = (process.env.BASE || '/').replace(/\/+$/, '');
+const BASE = (process.env.BASE || '/LifeAsUsual/').replace(/\/+$/, '');
 
 const walk = (dir, files = []) => {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -43,20 +43,20 @@ const collectHrefs = (html) => {
 
 const isExternal = (href) => /^(https?:)?\/\//.test(href) || /^(mailto:|tel:|data:|javascript:)/.test(href);
 
-const stripBase = (target) => {
-  if (!BASE) return target;
-  if (target === BASE || target === BASE + '/') return '/';
-  if (target.startsWith(BASE + '/')) return target.slice(BASE.length);
+const stripBase = (target, base = BASE) => {
+  if (!base) return target;
+  if (target === base || target === base + '/') return '/';
+  if (target.startsWith(base + '/')) return target.slice(base.length);
   return null;
 };
 
-const resolveTarget = (fromFile, href, dist) => {
+const resolveTarget = (fromFile, href, dist, base = BASE) => {
   const [rawPath, fragment] = href.split('#');
   if (!fragment) return null;
   let file = fromFile;
   if (rawPath) {
     const withoutQuery = rawPath.split('?')[0];
-    const clean = stripBase(withoutQuery);
+    const clean = stripBase(withoutQuery, base);
     if (clean === null) return null;
     const absolute = clean.startsWith('/')
       ? path.join(dist, clean)
@@ -67,7 +67,8 @@ const resolveTarget = (fromFile, href, dist) => {
   return { file, fragment };
 };
 
-export function verifyAnchors(dist = DIST) {
+export function verifyAnchors(dist = DIST, rawBase = BASE) {
+  const base = rawBase.replace(/\/+$/, '');
   if (!fs.existsSync(dist)) return { ok: false, problems: [dist + '/ not found - run npm run build first.'], checked: 0, files: 0 };
   const files = walk(dist);
   const idCache = new Map();
@@ -84,7 +85,7 @@ export function verifyAnchors(dist = DIST) {
     }
     for (const href of collectHrefs(html)) {
       if (isExternal(href) || !href.includes('#')) continue;
-      const target = resolveTarget(file, href, dist);
+      const target = resolveTarget(file, href, dist, base);
       if (!target) continue;
       checked += 1;
       if (!fs.existsSync(target.file)) {

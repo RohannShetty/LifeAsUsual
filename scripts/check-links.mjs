@@ -19,7 +19,7 @@ const SKIP_PREFIXES = ['http://', 'https://', '//', 'mailto:', 'tel:', 'data:', 
 // Astro prefixes absolute links with the configured base. Set BASE to the same
 // value the site was built with so a production build (e.g. GitHub Pages under
 // /LifeAsUsual/) can be checked too: BASE=/LifeAsUsual/ node scripts/check-links.mjs
-const BASE = (process.env.BASE || '/').replace(/\/+$/, '');
+const BASE = (process.env.BASE || '/LifeAsUsual/').replace(/\/+$/, '');
 
 const stripBase = (target) => {
   if (!BASE) return target;

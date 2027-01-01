@@ -27,8 +27,9 @@ test('accepts a cross-page fragment that resolves', () => {
     'index.html': '<a href="/chapters/01/#1-2">x</a>',
     'chapters/01/index.html': '<h2 id="1-2">t</h2>'
   });
-  const result = verifyAnchors(root);
+  const result = verifyAnchors(root, '/');
   assert.equal(result.ok, true, result.problems.join(', '));
+  assert.equal(result.checked, 1);
 });
 
 test('fails when a fragment has no target id', () => {
