@@ -21,15 +21,13 @@ try {
 ---
 
 <BaseLayout 
-  title="My Picks - How To Live Better"
+  title="My Picks - How to Live Better"
   description="Your personally saved tips and high-priority life decisions."
 >
-  <header style="margin-bottom: 2rem;">
+  <header class="picks-header">
     <span class="comic-sticker sticker-benefit">Saved Bookmarks</span>
-    <h1 style="font-family: var(--font-comic); font-size: 2.2rem; color: var(--theme-text); margin: 0.5rem 0;">
-      My Picks
-    </h1>
-    <p style="color: var(--theme-text-muted); font-size: 0.95rem;">
+    <h1 class="picks-title" transition:name="picks-title">My Picks</h1>
+    <p class="picks-lead">
       The book's spirit: picking one or two tips counts. These are the ones you selected.
     </p>
   </header>
@@ -40,19 +38,19 @@ try {
       <Character character="plus" mood="sleepy" size={64} />
       <Bubble speaker="Plus" text="No picks saved yet. Tap any bookmark icon!" tailDirection="left" />
     </div>
-    <h2 style="font-family: var(--font-sans); font-size: 1.15rem; font-weight: 700; margin: 1rem 0 0.35rem;">
+    <h2 class="empty-title">
       No Saved Picks Yet
     </h2>
-    <p style="color: var(--theme-text-muted); font-size: 0.9rem; max-width: 400px; margin: 0 auto 1.25rem;">
+    <p class="empty-desc">
       Tap the "Save" button on any tip card while reading to pin it here for quick reference.
     </p>
     <a href={resolvePath('/chapters/')} class="action-btn-primary">Browse Chapters →</a>
   </div>
 
   <!-- Picks Grid (rendered client-side by filtering allTips) -->
-  <div id="picks-container" class="tips-stream" style="display: none;">
+  <div id="picks-container" class="tips-stream picks-grid" hidden>
     {allTips.map(tip => (
-      <div class="pick-wrapper" data-tip-id={tip.id} style="display: none;">
+      <div class="pick-wrapper" data-tip-id={tip.id} hidden>
         <TipCard tip={tip} />
       </div>
     ))}
@@ -60,10 +58,44 @@ try {
 </BaseLayout>
 
 <style>
+  .picks-header {
+    margin-bottom: 2rem;
+  }
+
+  .picks-title {
+    font-family: var(--font-sans);
+    font-size: clamp(2rem, 6vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    color: var(--theme-text);
+    margin: 0.5rem 0;
+  }
+
+  .picks-lead {
+    color: var(--theme-text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    max-width: 56ch;
+  }
+
+  .picks-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .picks-grid[hidden],
+  .pick-wrapper[hidden] {
+    display: none;
+  }
+
   .empty-box {
     text-align: center;
     padding: 3rem 1.5rem;
     margin-top: 1rem;
+    border-radius: var(--radius-outer);
   }
 
   .empty-cast-row {
@@ -75,16 +107,39 @@ try {
     flex-wrap: wrap;
   }
 
+  .empty-title {
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--theme-text);
+    margin: 1rem 0 0.35rem;
+  }
+
+  .empty-desc {
+    color: var(--theme-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    max-width: 400px;
+    margin: 0 auto 1.25rem;
+  }
+
   .action-btn-primary {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap-min, 44px);
     padding: 8px 18px;
-    background: var(--color-jade);
-    color: var(--color-ink);
+    background: var(--color-cta);
+    color: var(--color-on-cta);
     border-radius: var(--radius-capsule);
     font-family: var(--font-sans);
     font-weight: 700;
     text-decoration: none;
     font-size: 0.88rem;
+  }
+
+  .action-btn-primary:hover {
+    background: color-mix(in srgb, var(--color-cta) 86%, white);
   }
 </style>
 
@@ -104,19 +159,19 @@ try {
         const wrap = w as HTMLElement;
         const tipId = wrap.dataset.tipId;
         if (tipId && picksSet.has(tipId)) {
-          wrap.style.display = 'block';
+          wrap.hidden = false;
           count++;
         } else {
-          wrap.style.display = 'none';
+          wrap.hidden = true;
         }
       });
 
       if (count > 0) {
-        if (emptyState) emptyState.style.display = 'none';
-        if (container) container.style.display = 'block';
+        if (emptyState) emptyState.hidden = true;
+        if (container) container.hidden = false;
       } else {
-        if (emptyState) emptyState.style.display = 'block';
-        if (container) container.style.display = 'none';
+        if (emptyState) emptyState.hidden = false;
+        if (container) container.hidden = true;
       }
     });
   }

@@ -14,9 +14,9 @@ on:
       - 'data/india-jurisdictions.json'
       - 'data/india-publications.json'
       - 'package.json'
-      - 'tests/content-trust.spec.ts'
-      - 'tests/publication-gate.spec.ts'
-      - 'tests/india-jurisdictions.spec.ts'
+      - 'tests/content-trust.test.mjs'
+      - 'tests/publication-gate.test.mjs'
+      - 'tests/india-jurisdictions.test.mjs'
       - '.github/workflows/content-trust-check.yml'
 
 permissions:
@@ -43,8 +43,8 @@ jobs:
       - name: Validate schema TypeScript and inherited India data
         run: npm run check
 
-      - name: Build for Playwright preview
+      - name: Build static output for verification
         run: npm run build
 
       - name: Verify synthetic trust contract fixtures
-        run: npx playwright test tests/content-trust.spec.ts tests/publication-gate.spec.ts tests/india-jurisdictions.spec.ts --project=Desktop-1440x900
+        run: node --import tsx --test tests/content-trust.test.mjs tests/publication-gate.test.mjs tests/india-jurisdictions.test.mjs

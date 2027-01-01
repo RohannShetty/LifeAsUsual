@@ -83,3 +83,4 @@ The inherited 34-chapter / 765-tip edition is a legacy corpus. It is not a size,
 | Commands and evidence | [jia-verify-change](.agents/skills/jia-verify-change/SKILL.md) |
 | Prose rules and linter | [jia-prose-style](.agents/skills/jia-prose-style/SKILL.md) |
 | Release, rollback, PWA withdrawal | [jia-release-ops](.agents/skills/jia-release-ops/SKILL.md) |
+| SEO metadata, canonicals, structured data, mirror hosts | [jia-seo-audit](.agents/skills/jia-seo-audit/SKILL.md) |

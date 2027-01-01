@@ -1,50 +1,71 @@
 ---
 import { resolvePath } from '../utils/paths';
 import currency from '../../data/currency.json';
+import jurisdictionRegistry from '../../data/india-jurisdictions.json';
+import { publishedCitiesByState } from '../lib/overrides';
+
+const jurisdictions = jurisdictionRegistry.jurisdictions;
+const citiesByState = publishedCitiesByState();
 ---
 
-<div id="settings-backdrop" class="settings-backdrop" aria-hidden="true"></div>
-
-<aside
+<dialog
   id="settings-sheet"
   class="liquid-glass settings-sheet"
-  role="dialog"
-  aria-modal="true"
+  closedby="any"
   aria-labelledby="settings-title"
-  aria-hidden="true"
-  inert
 >
-  <header class="sheet-header">
-    <div class="sheet-title-row">
-      <div>
-        <p class="sheet-kicker">Make it yours</p>
-        <h2 id="settings-title" class="sheet-title" data-locale-key="settingsTitle">Reading settings</h2>
+  <div class="sheet-frame">
+    <header class="sheet-header">
+      <div class="sheet-title-row">
+        <div>
+          <p class="sheet-kicker">Make it yours</p>
+          <h2 id="settings-title" class="sheet-title" data-locale-key="settingsTitle">Reading settings</h2>
+        </div>
+        <button type="button" id="close-settings-btn" class="close-btn" aria-label="Close settings" data-locale-aria="settingsClose">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
       </div>
-      <button type="button" id="close-settings-btn" class="close-btn" aria-label="Close settings" data-locale-aria="settingsClose">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="18" y1="6" x2="6" y2="18"/>
-          <line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
-      </button>
-    </div>
-  </header>
+    </header>
 
-  <div class="sheet-body">
-    <div class="setting-group">
-      <label class="setting-label" id="locale-label" for="locale-select" data-locale-key="settingsLanguage">Language</label>
-      <select id="locale-select" class="locale-select" aria-labelledby="locale-label" data-locale-select>
-        <option value="en-IN" data-locale-key="languageEnglish">English (India)</option>
-        <option value="hi-IN" data-locale-key="languageHindi">हिन्दी (भारत)</option>
-        <option value="mr-IN" data-locale-key="languageMarathi">मराठी (भारत)</option>
-      </select>
-      <p class="setting-desc" data-locale-key="settingsLanguageNote">Navigation and selected settings labels are translated in this pilot. Article content remains in English unless a reviewed translation is published.</p>
-    </div>
+    <div class="sheet-body">
+      <div class="setting-group">
+        <label class="setting-label" id="locale-label" for="locale-select" data-locale-key="settingsLanguage">Language</label>
+        <select id="locale-select" class="locale-select" aria-labelledby="locale-label" data-locale-select>
+          <option value="en-IN" data-locale-key="languageEnglish">English (India)</option>
+          <option value="hi-IN" data-locale-key="languageHindi">हिन्दी (भारत)</option>
+          <option value="mr-IN" data-locale-key="languageMarathi">मराठी (भारत)</option>
+        </select>
+        <p class="setting-desc" data-locale-key="settingsLanguageNote">Navigation and selected settings labels are translated in this pilot. Article content remains in English unless a reviewed translation is published.</p>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label" id="jurisdiction-label" for="jurisdiction-select">State or Union Territory</label>
+        <select id="jurisdiction-select" class="locale-select" aria-labelledby="jurisdiction-label" data-jurisdiction-select>
+          <option value="" data-note="National India guidance only. Select a state or UT to view reviewed local notes where available.">All India (national guidance)</option>
+          {jurisdictions.map((item) => (
+            <option value={item.code} data-note={item.coverageNote ?? ''}>
+              {item.name} ({item.code})
+            </option>
+          ))}
+        </select>
+        <p class="setting-desc" id="jurisdiction-note">National India guidance only. Select a state or UT to view reviewed local notes where available.</p>
+      </div>
+
+      <div class="setting-group" id="city-group" data-cities-by-state={JSON.stringify(citiesByState)} hidden>
+        <label class="setting-label" id="city-label" for="city-select">City (optional)</label>
+        <select id="city-select" class="locale-select" aria-labelledby="city-label">
+          <option value="">All cities (state-wide guidance)</option>
+        </select>
+      </div>
 
     <div class="setting-group">
       <span class="setting-label" id="theme-label">Appearance</span>
       <div class="toggle-group" id="theme-toggles" role="group" aria-labelledby="theme-label">
-        <button type="button" class="toggle-pill is-selected" data-theme="dark" aria-pressed="true">Dark</button>
-        <button type="button" class="toggle-pill" data-theme="light" aria-pressed="false">Light</button>
+        <button type="button" class="toggle-pill" data-theme="dark" aria-pressed="false">Dark</button>
+        <button type="button" class="toggle-pill is-selected" data-theme="light" aria-pressed="true">Light</button>
         <button type="button" class="toggle-pill" data-theme="auto" aria-pressed="false">System</button>
       </div>
     </div>
@@ -55,7 +76,7 @@ import currency from '../../data/currency.json';
         <span class="setting-hint">2 dark · 2 light</span>
       </div>
       <div class="palette-grid" id="palette-toggles" role="group" aria-labelledby="palette-label">
-        <button type="button" class="palette-btn is-selected" data-palette="midnight" data-mode="dark" aria-pressed="true">
+        <button type="button" class="palette-btn" data-palette="midnight" data-mode="dark" aria-pressed="false">
           <span class="palette-swatch" style="--sw-bg:#0A1230;--sw-a:#3FC9B4;--sw-b:#EFAF3E" aria-hidden="true"></span>
           <span class="palette-name">Neel</span>
         </button>
@@ -63,8 +84,8 @@ import currency from '../../data/currency.json';
           <span class="palette-swatch" style="--sw-bg:#12100E;--sw-a:#7FD8C6;--sw-b:#F0B86A" aria-hidden="true"></span>
           <span class="palette-name">Monsoon</span>
         </button>
-        <button type="button" class="palette-btn" data-palette="pearl" data-mode="light" aria-pressed="false">
-          <span class="palette-swatch" style="--sw-bg:#EFF2F4;--sw-a:#0A6657;--sw-b:#7A4E00" aria-hidden="true"></span>
+        <button type="button" class="palette-btn is-selected" data-palette="pearl" data-mode="light" aria-pressed="true">
+          <span class="palette-swatch" style="--sw-bg:#F4F6FA;--sw-a:#3B46F1;--sw-b:#0A6657" aria-hidden="true"></span>
           <span class="palette-name">Chandni</span>
         </button>
         <button type="button" class="palette-btn" data-palette="ivory" data-mode="light" aria-pressed="false">
@@ -127,43 +148,40 @@ import currency from '../../data/currency.json';
       <span>India edition: rewrite status &amp; helplines</span>
       <span aria-hidden="true">→</span>
     </a>
+    </div>
   </div>
-</aside>
+</dialog>
 
 <style>
-  .settings-backdrop {
+  dialog.settings-sheet {
     position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 150;
-    transition: opacity var(--dur-base) var(--ease-out);
-  }
-
-  .settings-backdrop.is-open {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .settings-sheet {
-    position: fixed;
+    top: auto;
     bottom: 0;
     left: 0;
     right: 0;
+    width: 100%;
     max-width: 520px;
     max-height: min(88dvh, 760px);
     overflow-y: auto;
     overscroll-behavior: contain;
     margin: 0 auto;
     border-radius: var(--radius-outer) var(--radius-outer) 0 0;
-    padding: 1.1rem 1.1rem calc(1.1rem + env(safe-area-inset-bottom, 0px));
-    transform: translateY(105%);
-    transition: transform var(--dur-settle) var(--spring-overshoot);
+    padding: 0;
+    color: var(--theme-text);
     z-index: 200;
   }
 
-  .settings-sheet.is-open { transform: translateY(0); }
+  dialog.settings-sheet:not([open]) { display: none; }
+
+  dialog.settings-sheet::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .sheet-frame {
+    padding: 1.1rem 1.1rem calc(1.1rem + env(safe-area-inset-bottom, 0px));
+  }
 
   .sheet-header { margin-bottom: 1.1rem; }
 
@@ -226,6 +244,10 @@ import currency from '../../data/currency.json';
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
+  }
+
+  .setting-group[hidden] {
+    display: none;
   }
 
   .setting-label-row {
@@ -456,15 +478,27 @@ import currency from '../../data/currency.json';
     reduceTransparency: boolean;
     inrReference: boolean;
     locale: SupportedLocale;
+    jurisdiction: string;
+    city: string;
   }
 
   const STORAGE_KEY = 'htlb_settings_v1';
   let lastSettingsFocus: HTMLElement | null = null;
   const LIGHT_PALETTES = ['pearl', 'ivory'];
 
-  const sheet = document.getElementById('settings-sheet');
-  const backdrop = document.getElementById('settings-backdrop');
+  const sheet = document.getElementById('settings-sheet') as HTMLDialogElement | null;
   const closeBtn = document.getElementById('close-settings-btn');
+  const jurisdictionSelect = document.getElementById('jurisdiction-select') as HTMLSelectElement | null;
+  const jurisdictionNote = document.getElementById('jurisdiction-note');
+  const cityGroup = document.getElementById('city-group') as HTMLElement | null;
+  const citySelect = document.getElementById('city-select') as HTMLSelectElement | null;
+  const citiesByState: Record<string, string[]> = (() => {
+    try {
+      return JSON.parse(cityGroup?.dataset.citiesByState || '{}');
+    } catch {
+      return {};
+    }
+  })();
   const openBtns = [
     document.getElementById('open-settings-btn'),
     document.getElementById('desktop-settings-btn')
@@ -478,7 +512,7 @@ import currency from '../../data/currency.json';
     if (mode === 'auto') {
       return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
-    return mode === 'light' ? 'light' : 'dark';
+    return mode === 'dark' ? 'dark' : 'light';
   }
 
   function loadSettings(): Settings {
@@ -486,27 +520,32 @@ import currency from '../../data/currency.json';
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
+        const theme = parsed.theme || 'light';
         return {
-          theme: parsed.theme || 'dark',
-          palette: parsed.palette || (parsed.theme === 'light' ? 'pearl' : 'midnight'),
+          theme,
+          palette: parsed.palette || (theme === 'light' ? 'pearl' : 'midnight'),
           font: parsed.font || 'serif',
           textSize: parsed.textSize || '17.5px',
           comicEffects: parsed.comicEffects !== false,
           reduceTransparency: parsed.reduceTransparency === true,
           inrReference: parsed.inrReference !== false,
           locale: (SUPPORTED_LOCALES as readonly string[]).includes(parsed.locale) ? parsed.locale as SupportedLocale : 'en-IN',
+          jurisdiction: typeof parsed.jurisdiction === 'string' ? parsed.jurisdiction : '',
+          city: typeof parsed.city === 'string' ? parsed.city : '',
         };
       }
     } catch (e) {}
     return {
-      theme: 'dark',
-      palette: 'midnight',
+      theme: 'light',
+      palette: 'pearl',
       font: 'serif',
       textSize: '17.5px',
       comicEffects: true,
       reduceTransparency: false,
       inrReference: true,
       locale: 'en-IN',
+      jurisdiction: '',
+      city: '',
     };
   }
 
@@ -529,12 +568,16 @@ import currency from '../../data/currency.json';
     root.setAttribute('data-comic-effects', s.comicEffects ? 'on' : 'off');
     root.setAttribute('data-reduce-transparency', s.reduceTransparency ? 'true' : 'false');
     root.setAttribute('data-show-inr', s.inrReference ? 'true' : 'false');
+    root.dataset.jurisdiction = s.jurisdiction || '';
+    const stateCities = citiesByState[s.jurisdiction] || [];
+    if (!stateCities.includes(s.city)) s.city = '';
+    root.dataset.city = s.city || '';
     s.locale = applyLocaleUi(document, s.locale);
 
     const meta = document.getElementById('theme-color-meta');
     if (meta) {
       meta.setAttribute('content', mode === 'light'
-        ? (palette === 'ivory' ? '#F7F3EA' : '#EFF2F4')
+        ? (palette === 'ivory' ? '#F7F3EA' : '#F4F6FA')
         : (palette === 'monsoon' ? '#12100E' : '#0A1230'));
     }
 
@@ -543,6 +586,7 @@ import currency from '../../data/currency.json';
     } catch (e) {}
 
     window.dispatchEvent(new CustomEvent('htlb:inr-change'));
+    window.dispatchEvent(new CustomEvent('htlb:jurisdiction-change', { detail: { code: s.jurisdiction, city: s.city } }));
   }
 
   function syncUi(s: Settings) {
@@ -581,35 +625,75 @@ import currency from '../../data/currency.json';
 
     const localeSelect = document.getElementById('locale-select') as HTMLSelectElement | null;
     if (localeSelect) localeSelect.value = s.locale;
+
+    if (jurisdictionSelect) {
+      jurisdictionSelect.value = s.jurisdiction || '';
+      const selectedOption = jurisdictionSelect.selectedOptions[0];
+      if (jurisdictionNote && selectedOption?.dataset.note) {
+        jurisdictionNote.textContent = selectedOption.dataset.note;
+      }
+    }
+
+    if (cityGroup && citySelect) {
+      const stateCities = citiesByState[s.jurisdiction] || [];
+      citySelect.replaceChildren(new Option('All cities (state-wide guidance)', ''));
+      for (const city of stateCities) citySelect.add(new Option(city, city));
+      citySelect.value = stateCities.includes(s.city) ? s.city : '';
+      cityGroup.hidden = stateCities.length === 0;
+    }
+  }
+
+  function onFallbackKeydown(event: KeyboardEvent) {
+    if (event.key === 'Escape' && sheet?.open) {
+      event.preventDefault();
+      closeSheet();
+    }
   }
 
   function openSheet() {
     lastSettingsFocus = document.activeElement as HTMLElement | null;
     applySettings(currentSettings);
     syncUi(currentSettings);
-    if (sheet) sheet.inert = false;
-    sheet?.classList.add('is-open');
-    backdrop?.classList.add('is-open');
-    sheet?.setAttribute('aria-hidden', 'false');
-    backdrop?.setAttribute('aria-hidden', 'false');
+    if (sheet && !sheet.open) {
+      if (typeof sheet.showModal === 'function') sheet.showModal();
+      else {
+        sheet.setAttribute('open', '');
+        document.addEventListener('keydown', onFallbackKeydown);
+      }
+    }
     document.body.style.overflow = 'hidden';
     closeBtn?.focus({ preventScroll: true });
   }
 
   function closeSheet() {
-    const wasOpen = sheet?.classList.contains('is-open') === true;
-    sheet?.classList.remove('is-open');
-    backdrop?.classList.remove('is-open');
-    if (sheet) sheet.inert = true;
-    sheet?.setAttribute('aria-hidden', 'true');
-    backdrop?.setAttribute('aria-hidden', 'true');
+    if (!sheet?.open) return;
+    if (typeof sheet.close === 'function') sheet.close();
+    else {
+      document.removeEventListener('keydown', onFallbackKeydown);
+      sheet.removeAttribute('open');
+      document.body.style.overflow = '';
+      lastSettingsFocus?.focus({ preventScroll: true });
+    }
+  }
+
+  sheet?.addEventListener('close', () => {
+    document.removeEventListener('keydown', onFallbackKeydown);
     document.body.style.overflow = '';
-    if (wasOpen) lastSettingsFocus?.focus({ preventScroll: true });
+    lastSettingsFocus?.focus({ preventScroll: true });
+  });
+
+  if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+    sheet?.addEventListener('click', (event) => {
+      if (event.target !== sheet) return;
+      const rect = sheet.getBoundingClientRect();
+      const inside = event.clientX >= rect.left && event.clientX <= rect.right
+        && event.clientY >= rect.top && event.clientY <= rect.bottom;
+      if (!inside) closeSheet();
+    });
   }
 
   openBtns.forEach(btn => btn?.addEventListener('click', openSheet));
   closeBtn?.addEventListener('click', closeSheet);
-  backdrop?.addEventListener('click', closeSheet);
 
   const localeSelect = document.getElementById('locale-select') as HTMLSelectElement | null;
   localeSelect?.addEventListener('change', () => {
@@ -620,13 +704,23 @@ import currency from '../../data/currency.json';
     applySettings(currentSettings);
     syncUi(currentSettings);
   });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && sheet?.classList.contains('is-open')) closeSheet();
+
+  jurisdictionSelect?.addEventListener('change', () => {
+    currentSettings.jurisdiction = jurisdictionSelect.value || '';
+    currentSettings.city = '';
+    applySettings(currentSettings);
+    syncUi(currentSettings);
+  });
+
+  citySelect?.addEventListener('change', () => {
+    currentSettings.city = citySelect.value || '';
+    applySettings(currentSettings);
+    syncUi(currentSettings);
   });
 
   document.querySelectorAll<HTMLButtonElement>('#theme-toggles .toggle-pill').forEach((btn) => {
     btn.addEventListener('click', () => {
-      currentSettings.theme = btn.dataset.theme || 'dark';
+      currentSettings.theme = btn.dataset.theme || 'light';
       const mode = resolvedMode(currentSettings.theme);
       if ((mode === 'light') !== isLightPalette(currentSettings.palette)) {
         currentSettings.palette = mode === 'light' ? 'pearl' : 'midnight';
@@ -638,7 +732,7 @@ import currency from '../../data/currency.json';
 
   document.querySelectorAll<HTMLButtonElement>('#palette-toggles .palette-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      currentSettings.palette = btn.dataset.palette || 'midnight';
+      currentSettings.palette = btn.dataset.palette || 'pearl';
       currentSettings.theme = btn.dataset.mode === 'light' ? 'light' : 'dark';
       applySettings(currentSettings);
       syncUi(currentSettings);

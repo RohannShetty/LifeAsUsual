@@ -70,26 +70,20 @@ jobs:
       - name: Verify delivery snapshots record terminal check results
         run: node --test tests/delivery-snapshot.test.mjs
 
+      - name: Run unit, trust, and evidence Node tests
+        run: npm run test:unit
+
       - name: Build the site
         run: npm run build
 
+      - name: Verify built DOM, a11y, SEO, and India rewrite contracts
+        run: npm run test:contracts
+
       - name: Test offline pack manifest and service worker
         run: npm run test:sw
-
-      - name: Verify sitemap and robots generation
-        run: node --test tests/build-sitemap.test.mjs
-
-      - name: Verify social and search metadata on every built page
-        run: node --test tests/seo-metadata.test.mjs
 
       - name: Check fragment links and duplicate anchor ids
         run: npm run check:anchors && node --test tests/verify-anchors.test.mjs
 
       - name: Scan every built page for source-edition terms
         run: npm run scan:terms -- --final
-
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium firefox webkit
-
-      - name: Run Playwright tests
-        run: npx playwright test

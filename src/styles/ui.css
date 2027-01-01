@@ -19,13 +19,30 @@ html {
   html { scroll-behavior: auto; }
 }
 
+/* Cross-document view transitions, enabled only when motion is welcome.
+   comic.css keeps the per-group timings and reduced-motion escape hatch. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 body {
   text-rendering: optimizeLegibility;
 }
 
+/* Light palettes: dark ink on the pastel lavender tile (#070D1C on #E9EAFF, ~16:1).
+   The fixed lavender tile stays light in dark palettes, so dark themes use the
+   cobalt accent with white text (#FFFFFF on #3B46F1, ~6.3:1). */
 ::selection {
-  background: var(--color-jade);
+  background: var(--color-tile-lavender);
   color: var(--color-ink);
+}
+
+html[data-theme="dark"]::selection,
+html[data-theme="dark"] ::selection {
+  background: var(--color-cobalt);
+  color: var(--color-on-cobalt);
 }
 
 a, button, input, select, textarea {
@@ -33,7 +50,7 @@ a, button, input, select, textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-jade);
+  outline: 2px solid var(--color-cobalt-text);
   outline-offset: 3px;
 }
 
@@ -145,14 +162,20 @@ a, button, input, select, textarea {
 
 .ui-btn:active { transform: scale(0.97); }
 
-.ui-btn-primary {
-  background: var(--color-jade);
-  border-color: var(--color-ink);
-  color: var(--color-ink);
-  box-shadow: 0 4px 14px var(--theme-glow);
+@media (prefers-reduced-motion: reduce) {
+  .ui-btn { transition: none; }
+  .ui-btn:active { transform: none; }
 }
 
-.ui-btn-primary:hover { background: color-mix(in srgb, var(--color-jade) 86%, white); }
+/* Primary action: the dark pill CTA on the light canvas. */
+.ui-btn-primary {
+  background: var(--color-cta);
+  border-color: var(--color-cta);
+  color: var(--color-on-cta);
+  box-shadow: 0 6px 18px rgba(17, 19, 24, 0.16);
+}
+
+.ui-btn-primary:hover { background: color-mix(in srgb, var(--color-cta) 86%, white); }
 
 .ui-btn-secondary {
   background: var(--theme-card);
@@ -161,14 +184,27 @@ a, button, input, select, textarea {
 }
 
 .ui-btn-secondary:hover {
-  border-color: color-mix(in srgb, var(--color-jade) 45%, transparent);
+  border-color: color-mix(in srgb, var(--color-cobalt) 45%, transparent);
 }
 
 .ui-btn-ghost {
   background: transparent;
-  color: var(--color-jade-text);
+  color: var(--color-cobalt-text);
   padding-inline: 0.4rem;
 }
+
+/* Active / pressed controls use the cobalt accent. */
+.ui-btn[aria-pressed="true"],
+.ui-btn[aria-selected="true"] {
+  background: var(--color-cobalt);
+  border-color: var(--color-cobalt);
+  color: var(--color-on-cobalt);
+}
+
+/* Pastel bento tile helpers. */
+.tile-lavender { background: var(--color-tile-lavender); }
+.tile-peach { background: var(--color-tile-peach); }
+.tile-mint { background: var(--color-tile-mint); }
 
 /* Utility */
 .mobile-only { display: inline-flex; }
@@ -196,6 +232,27 @@ html[data-theme="light"][data-palette="ivory"] .liquid-glass {
   background: color-mix(in srgb, #fffaf1 62%, transparent);
   border-color: rgba(32, 26, 19, 0.1);
   box-shadow: 0 12px 30px rgba(65, 47, 26, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+
+  .ui-btn,
+  .paper,
+  .plate,
+  .india-notice {
+    border-color: CanvasText;
+  }
+
+  .ui-btn-primary,
+  .ui-btn[aria-pressed="true"],
+  .ui-btn[aria-selected="true"] {
+    background: ButtonFace;
+    border-color: ButtonText;
+    color: ButtonText;
+  }
 }
 /* ==========================================================================
    Material ladder

@@ -8,8 +8,8 @@ export const GET: APIRoute = ({ site }) => {
   const base = import.meta.env.BASE_URL || '/';
   const origin = site ? site.origin : '';
   const manifest = {
-    name: 'Life as Usual — How to live better in India',
-    short_name: 'Life as Usual',
+    name: 'How to Live Better',
+    short_name: 'How to Live Better',
     description:
       'Practical, money-first lessons for living better in India: health, money, work and rights, with sources and honest limits.',
     lang: 'en-IN',
@@ -19,8 +19,8 @@ export const GET: APIRoute = ({ site }) => {
     id: base,
     display: 'standalone',
     orientation: 'portrait-primary',
-    background_color: '#0A1230',
-    theme_color: '#0A1230',
+    background_color: '#F4F6FA',
+    theme_color: '#F4F6FA',
     categories: ['lifestyle', 'health', 'finance', 'education'],
     icons: [
       { src: base + 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },

@@ -1,116 +1,192 @@
-# LifeAsUsual — an India-first life guide
+<div align="center">
 
-An openly accessible, evidence-informed life guide for India. It combines an inherited reading library of 34 chapters and 765 tips with India-first practical help. English is the published language. Hindi and Marathi exist as unreviewed machine drafts, and the interface calls them that.
+# How to Live Better — India-First Edition
 
-Production: <https://rohannshetty.github.io/LifeAsUsual/>
+**An open, evidence-informed life guide for India — 34 chapters, 765 practical tips, 9 field manuals, and an India-first cyber-fraud checklist.**
 
-## Read this before you change anything
+[![Live Site](https://img.shields.io/badge/Live%20Site-GitHub%20Pages-0A6657?style=for-the-badge)](https://rohannshetty.github.io/LifeAsUsual/)
+[![Astro 7](https://img.shields.io/badge/Astro-7-3B46F1?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
+[![Node 22+](https://img.shields.io/badge/Node-22%2B-185C37?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![License CC BY 4.0](https://img.shields.io/badge/Content-CC%20BY%204.0-5B507A?style=for-the-badge)](https://creativecommons.org/licenses/by/4.0/)
 
-This repository publishes health, money, legal and safety guidance. A green build does not make a claim correct. Four rules follow from that.
+[Explore 765 Tips](https://rohannshetty.github.io/LifeAsUsual/explore/) · [Browse Chapters](https://rohannshetty.github.io/LifeAsUsual/chapters/) · [Practical Guides](https://rohannshetty.github.io/LifeAsUsual/guides/) · [Cyber-Fraud Help](https://rohannshetty.github.io/LifeAsUsual/help/report-financial-cyber-fraud/) · [India Coverage](https://rohannshetty.github.io/LifeAsUsual/india/)
+
+</div>
+
+---
+
+## Live Preview
+
+> Captured from the production static build (`Chandni` light-first frosted bento default, unified **How to Live Better** shell, native `<dialog closedby="any">` sheets, and Pagefind client search).
+
+<table>
+  <tr>
+    <td width="68%" valign="top">
+      <a href="https://rohannshetty.github.io/LifeAsUsual/">
+        <img src="docs/screenshots/home-desktop.png" alt="How to Live Better home page on desktop (1440×900)" />
+      </a>
+      <br />
+      <sub><strong>Home (Desktop · 1440×900)</strong> — Light-first <em>Chandni</em> frosted bento hero, LeftRail navigation, Plus mascot, and intent fork.</sub>
+    </td>
+    <td width="32%" valign="top">
+      <a href="https://rohannshetty.github.io/LifeAsUsual/">
+        <img src="docs/screenshots/home-mobile.png" alt="How to Live Better home page on mobile (390×844)" />
+      </a>
+      <br />
+      <sub><strong>Home (Mobile · 390×844)</strong> — Zero horizontal overflow and floating capsule BottomNav with Guides &amp; Settings.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://rohannshetty.github.io/LifeAsUsual/explore/">
+        <img src="docs/screenshots/explore-desktop.png" alt="Explore 765 tips search and filter view" />
+      </a>
+      <br />
+      <sub><strong>Explore (765 Tips)</strong> — Instant search, ROI/grade/cost/effort filter chips, and native <code>&lt;dialog closedby="any"&gt;</code> filter sheet.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://rohannshetty.github.io/LifeAsUsual/guides/">
+        <img src="docs/screenshots/guides-desktop.png" alt="Practical Life Guides and cyber-fraud checklist entry" />
+      </a>
+      <br />
+      <sub><strong>Practical Guides</strong> — 9 chronological field manuals plus the India-first UPI/cyber-fraud reporting checklist.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <a href="https://rohannshetty.github.io/LifeAsUsual/">
+        <img src="docs/screenshots/settings-sheet.png" alt="Native dialog Reading Settings sheet with language, State/UT, theme, palette, and typography" width="80%" />
+      </a>
+      <br />
+      <sub><strong>Reading Settings (<code>&lt;dialog closedby="any"&gt;</code>)</strong> — Pilot UI language selector, Indian State/UT selector, Light/Dark/System mode, 4 palettes (<em>Neel</em>, <em>Monsoon</em>, <em>Chandni</em>, <em>Kora</em>), and typography controls stored locally on-device.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Read This Before You Change Anything
+
+This repository publishes health, money, legal, and safety guidance. **A green build does not make a claim correct.** Four rules govern every change:
 
 1. Do not publish high-risk advice without a recorded source and a named qualified review.
 2. Do not turn an automated check into an editorial approval.
 3. Do not remove or rewrite an inherited lesson without a disposition record.
 4. Do not report a check as passed unless it ran and you have the output.
 
-`AGENTS.md` holds the full operating contract. Read it, then `PLAN.md`.
+[`AGENTS.md`](AGENTS.md) holds the full operating contract. Read it first, then [`PLAN.md`](PLAN.md).
 
-## What is in the product
+---
 
-| Area | Routes | State |
+## What Is in the Product
+
+| Area | Live Route | Current Editorial & Product State |
 | --- | --- | --- |
-| Reading library | `/chapters/`, 34 chapter routes | Published. Every tip carries an AI-draft label until a human review exists. |
-| Practical guides | `/guides/`, 9 guide routes | Published as inherited and unverified. |
-| Problem help | `/help/report-financial-cyber-fraud/` | Published with a named owner self-review and claim-level records. |
-| Search and filter | `/explore/` | Published. Pagefind index, built at build time. |
-| Progress and picks | `/progress/`, `/picks/` | Published. Stored on the device only. |
-| India status | `/india/` | Published. States and union territories shown with explicit coverage status. |
-| Offline and install | `/offline/` | Published. Three packs exist and none is eligible for download yet. |
-| Checklists and audio | `/checklists/` | The registry holds zero approved records, so the routes state that. |
+| **Home & Intent Fork** | [`/`](https://rohannshetty.github.io/LifeAsUsual/) | Light-first bento shell, quick-win spotlight, 765-tip reading map, and topic entry points. |
+| **Reading Library** | [`/chapters/`](https://rohannshetty.github.io/LifeAsUsual/chapters/) | 34 chapter routes, 765 tips. Every tip carries an AI-draft label until a signed human review exists. |
+| **Practical Guides** | [`/guides/`](https://rohannshetty.github.io/LifeAsUsual/guides/) | 9 inherited English field manuals (marked unverified) plus link to India-first cyber-fraud help. |
+| **Cyber-Fraud Help** | [`/help/report-financial-cyber-fraud/`](https://rohannshetty.github.io/LifeAsUsual/help/report-financial-cyber-fraud/) | Published with `1930` helpline, `cybercrime.gov.in`, RBI rules, and named owner self-review + claim records. |
+| **Search & Filter** | [`/explore/`](https://rohannshetty.github.io/LifeAsUsual/explore/) | Full-corpus client filtering + Pagefind static index built at compile time. |
+| **Progress & My Picks** | [`/progress/`](https://rohannshetty.github.io/LifeAsUsual/progress/) · [`/picks/`](https://rohannshetty.github.io/LifeAsUsual/picks/) | Stored solely in `localStorage` on the reader's device. |
+| **India Coverage** | [`/india/`](https://rohannshetty.github.io/LifeAsUsual/india/) | All 28 States and 8 Union Territories displayed with explicit coverage status (`unsupported` / `draft`). |
+| **Offline & Install** | [`/offline/`](https://rohannshetty.github.io/LifeAsUsual/offline/) | Service worker shell + 3 pack manifests; packs remain blocked from download until required reviews exist. |
+| **Checklists & Audio** | [`/checklists/`](https://rohannshetty.github.io/LifeAsUsual/checklists/) | Registry currently holds zero approved records; the route states that explicitly. |
+| **About & Corrections** | [`/about/`](https://rohannshetty.github.io/LifeAsUsual/about/) · [`/corrections/`](https://rohannshetty.github.io/LifeAsUsual/corrections/) | Attribution, licence terms, editorial review status vocabulary, and correction log. |
 
-Honest limits: no chapter and no tip has a translation. No editorial decision exists for 661 of the 765 tips. No signed editorial approval exists. The site states this on the pages that depend on it.
+**Honest limits:** English (`en-IN`) is the only published content language; Hindi (`hi-IN`) and Marathi (`mr-IN`) are pilot UI-chrome translations only. Zero signed editorial approvals exist in `data/approval-keys.json` / `data/india-overrides.json`, and 660 of the 765 tips remain unassessed in the editorial inventory. Every affected route states these limits visibly.
 
-## Local setup
+---
 
-Requires Node 22 or newer. CI pins Node 22.
+## Architecture & Fail-Closed Pipeline
+
+```mermaid
+flowchart LR
+    A["data/en/ + source/"] --> B["scripts/build-india-data.ts"]
+    N["Notion Editorial Hub<br/>(backfill-notion.ts / sync-notion.ts)"] -->|"Ed25519 signed"| O["data/india-overrides.json"]
+    B --> G{"Fail-Closed Gates<br/>precheck & prebuild"}
+    O --> G
+    J["data/india-jurisdictions.json<br/>+ approval-keys.json"] --> G
+    G -->|"Pass"| S["Astro 7 Static Build<br/>57 pages + Pagefind + Sitemap + SW"]
+    S --> P["GitHub Pages Primary<br/>rohannshetty.github.io/LifeAsUsual/"]
+    S --> M["Vercel Mirror Config (vercel.json)<br/>X-Robots-Tag: noindex, canonical -> Primary"]
+```
+
+- **Static-only Astro 7:** No server, no database, no accounts, no analytics, and no third-party runtime requests. CSS glass surfaces and native `<dialog closedby="any">` sheets replace the earlier WebGL2 glass runtime.
+- **One-way data flow:** `scripts/build-india-data.ts` generates `data/en-in/` from `data/en/` plus overrides. Pages and fail-closed gates read the same files.
+- **Notion Editorial Hub (`scripts/backfill-notion.ts`, `scripts/sync-notion.ts`):** Syncs Language, City & State, and Information Flow rows into `data/india-overrides.json`. Only rows with a valid Ed25519 signature (`verify:overrides`) and canonical jurisdiction code (`IN-MH`, etc.) can render on reader pages via `EditorialOverrides.astro`.
+- **SEO & Mirror Safety:** Primary deployment lives at `https://rohannshetty.github.io/LifeAsUsual/` with per-page canonicals, `WebSite` / `Article` / `BreadcrumbList` JSON-LD, `sitemap.xml`, and `robots.txt`. Mirror builds (`PUBLIC_IS_MIRROR=true` via `vercel.json`) force `noindex, nofollow` headers and point every canonical tag back to GitHub Pages.
+- **On-device reader state:** Stored strictly in `localStorage` under `htlb_settings_v1` and `htlb_ledger_v1`.
+
+### Repository Layout
+
+```text
+src/pages/        57 static routes (home, 34 chapters, 9 guides, explore, help, india, offline, 404, etc.)
+src/layouts/      BaseLayout.astro (pre-paint theme/locale bootstrap, SEO metadata, View Transitions)
+src/components/   LeftRail, BottomNav, IntentFork, SettingsSheet, EditorialOverrides, ReadingMap, RecallDeck
+src/styles/       tokens, fonts, glass, ground, comic, ui, ornament, editorial CSS layers
+src/lib/          trust model, signed approval/override gates, SEO helpers, offline packs, jurisdiction helpers
+src/cast/         Plus and Minus editorial cast characters
+data/             en/, en-in/, registries, jurisdictions, locales, approval keys, india-overrides.json
+scripts/          fail-closed verification gates, Notion hub backfill/sync, sitemap & offline pack builders
+tests/            Node native test suites (*.test.mjs) — contracts, a11y, SEO, SW, unit, and gate coverage
+docs/             roadmap, maintenance, delivery ledger, modernization specs, and README screenshots
+```
+
+---
+
+## Local Setup
+
+Requires **Node 22 or newer** (CI runs Node 22).
 
 ```bash
 npm ci
 npm run dev            # http://localhost:4321
-npm run build          # every gate, then the static build into dist/
-npm run preview        # serve dist/
+npm run check          # precheck fail-closed gates + astro check
+npm run build          # prebuild gates + Astro static build + Pagefind + sitemap + offline packs
+npm run preview        # serve dist/ locally
 ```
 
-`npm run build` runs `prebuild` first, so a failing gate stops the build. That is intentional.
+> On Windows Git-Bash shells, pass `MSYS_NO_PATHCONV=1 BASE=/LifeAsUsual/` when building with the GitHub Pages subpath; in PowerShell, set `$env:BASE='/LifeAsUsual/'`.
 
-## Commands
+---
 
-Gates. Each one fails closed.
+## Verification Gates & Test Suites
 
-| Command | Checks |
+Every gate is **fail-closed** (`ci-gate-coverage.test.mjs` verifies that every `precheck` gate and `tests/*.test.mjs` file is executed in CI).
+
+| Command | What It Verifies |
 | --- | --- |
-| `npm run precheck` | India data, manifest, pinned actions, instruction drift, review integrity, checklists, audio, locales |
-| `npm run prebuild` | Data, publication, sources, approvals, jurisdictions, claim coverage, locales |
-| `npm run verify:india` | Chapter and tip counts, attribution, coverage |
-| `npm run verify:publication` | A trust record exists for every India-first route |
-| `npm run verify:sources` | Each cited source resolves to a document |
-| `npm run verify:approvals` | Each approval carries a valid Ed25519 signature |
-| `npm run verify:claim-coverage` | No published route lacks a claim record or a dated exemption |
-| `npm run verify:inventory` | The 765-tip editorial inventory is reproducible |
-| `npm run check:links` | Every internal link in `dist/` resolves |
-| `npm run check:anchors` | Every fragment target exists and is unique |
-| `npm run scan:terms -- --final` | No source-edition wording on any page |
+| `npm run check` | `precheck` gates (`verify:india`, `verify:actions`, `verify:instructions`, `verify:review-integrity`, `verify:checklists`, `verify:audio`, `verify:locales -- --check`, `verify:overrides`) + `astro check` |
+| `npm run build` | `prebuild` gates (`verify:publication`, `verify:sources`, `verify:approvals`, `verify:overrides`, `verify:jurisdictions`, `verify:checklists`, `verify:locales`, `verify:claim-coverage`) + full static output |
+| `npm run verify:overrides` | Ed25519 signature + canonical jurisdiction code checks on `data/india-overrides.json` |
+| `npm run verify:approvals` | Ed25519 signature checks on `reports/india-first-inventory/editorial-decisions.json` |
+| `npm run test:unit` | 26 Node test suites (221 tests) covering content trust, evidence retrieval, checklists, Notion sync, and storage |
+| `npm run test:contracts` | 45 built-HTML contract tests: DOM/UI, WCAG landmarks/headings, sitemap, SEO metadata, and India rewrite rules |
+| `npm run test:sw` | 31 service worker, offline-pack manifest, and integrity tests |
+| `npm run check:links` | Resolves every internal route and asset link across all 57 built pages |
+| `npm run check:anchors` | Verifies every fragment link (`#anchor`) resolves to a unique ID |
+| `npm run scan:terms -- --final` | Ensures zero source-edition terminology leaks into built HTML |
 
-Tests.
-
-| Command | Covers |
-| --- | --- |
-| `npm run check` | `astro check`: types and templates |
-| `npm run test:sw` | Service worker, offline pack manifest, pack integrity |
-| `npx playwright test` | Browser checks across the configured viewport and engine projects in `playwright.config.ts` |
-| `node --test tests/seo-metadata.test.mjs` | Social and search metadata on all 56 pages, after a build |
-
-The Playwright config adds three engine projects. They run only `tests/cross-browser.spec.ts`, which owns the eight-width matrix and the Chromium, Firefox and WebKit render checks.
-
-Playwright serves `dist/`. It does not build it. If a route returns 404 in a test, run `npm run build` first.
-
-## Architecture
-
-Astro 7 static output. No server, database, accounts, or analytics. Chrome surfaces can run bundled React and WebGL2 glass code after a capability gate passes. The CSS look remains the fallback. The code sends no third-party request.
-
-```text
-src/pages/        routes; chapter and guide routes read their data files
-src/layouts/      BaseLayout holds the head, theme bootstrap and page shell
-src/components/   reading shell, reading map, recall deck, settings sheet
-src/styles/       tokens, fonts, surface materials, ornament, editorial shell
-src/lib/          trust model, publication gates, offline packs, editions, SEO
-src/cast/         Plus and Minus characters and their effects
-data/             edition data, registries, manifests and editorial records
-scripts/          one script per gate; each one fails closed
-tests/            Playwright specs and node:test gate tests
-```
-
-Data flows one way. `scripts/build-india-data.ts` writes `data/en-in/` from `data/en/` plus the overrides. Pages read the generated data. Gates read the same files the pages read, so a gate cannot pass against a different tree.
-
-Reader state lives in `localStorage` under `htlb_settings_v1` and `htlb_ledger_v1`. No reader data leaves the device.
+---
 
 ## Documentation
 
 | File | Purpose |
 | --- | --- |
-| `AGENTS.md` | Operating contract, safeguards, writing standard |
-| `PLAN.md` | The P0–P9 implementation queue and delivery snapshots |
-| `docs/india-first-roadmap.md` | The approved product direction |
-| `CHANGELOG.md` | Every release, with its evidence |
-| `HANDOFF.md` | Session handoff, newest first |
-| `docs/delivery/` | Handoffs and the execution ledger |
-| `docs/release-validation.md` | The gate map and the release sequence |
-| `docs/maintenance.md` | The operating guide for whoever maintains this next |
-| `DECISIONS.md` | Architecture decision records |
-| `docs/review-status.md` | The closed review-status vocabulary |
+| [`AGENTS.md`](AGENTS.md) | Operating contract, editorial safeguards, and writing standards |
+| [`PLAN.md`](PLAN.md) | Implementation queue and delivery snapshots |
+| [`docs/india-first-roadmap.md`](docs/india-first-roadmap.md) | Approved India-first product direction |
+| [`docs/superpowers/specs/2026-12-29-ui-seo-notion-modernization-design.md`](docs/superpowers/specs/2026-12-29-ui-seo-notion-modernization-design.md) | UI, technical SEO, Notion hub, and Node test modernization design |
+| [`docs/playwright-replacement-plan.md`](docs/playwright-replacement-plan.md) | Migration from Playwright to fast `node --test` + `linkedom` contracts |
+| [`docs/release-validation.md`](docs/release-validation.md) | Gate map and release sequence |
+| [`docs/maintenance.md`](docs/maintenance.md) | Maintenance guide for future contributors |
+| [`docs/review-status.md`](docs/review-status.md) | Closed review-status vocabulary |
+| [`CHANGELOG.md`](CHANGELOG.md) · [`HANDOFF.md`](HANDOFF.md) · [`DECISIONS.md`](DECISIONS.md) | Release log, handoff notes, and architecture decision records |
 
-## Licence and attribution
+---
 
-The reading library is an adaptation of [How To Live Better by eternity4719](https://github.com/eternity4719/HowToLiveBetter), used under CC BY 4.0. Fonts are Literata, Mukta and Lilita One, all under the SIL Open Font Licence. See `/about/` for the reader-facing terms.
+## Licence & Attribution
 
-Do not attribute India-original content to the original author, and do not present a translation as reviewed until a named review exists.
+The inherited reading library is an adaptation of [How To Live Better by eternity4719](https://github.com/eternity4719/HowToLiveBetter), used under **CC BY 4.0**. Typography uses **Literata**, **Mukta**, and **Lilita One** under the SIL Open Font Licence. See [`/about/`](https://rohannshetty.github.io/LifeAsUsual/about/) for reader-facing terms.
+
+Do not attribute India-original content to the original author, and do not present any translation as human-reviewed until a signed review record exists.

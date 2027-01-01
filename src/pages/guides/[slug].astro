@@ -3,8 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import guides from '../../../data/en/guides.json';
 import allChapters from '../../../data/en-in/all-chapters.json';
 import { resolvePath } from '../../utils/paths';
-import { pageTitle } from '../../lib/seo';
+import { pageTitle, canonicalBaseUrl, canonicalUrlFor } from '../../lib/seo';
 import IndiaNotice from '../../components/IndiaNotice.astro';
+import EditorialOverrides from '../../components/EditorialOverrides.astro';
 
 export async function getStaticPaths() {
   return guides.map((guide) => ({
@@ -14,6 +15,33 @@ export async function getStaticPaths() {
 }
 
 const { guide } = Astro.props;
+
+const canonicalOptions = {
+  site: Astro.site,
+  base: import.meta.env.BASE_URL,
+  isMirror: import.meta.env.PUBLIC_IS_MIRROR === 'true',
+  canonicalOrigin: import.meta.env.PUBLIC_CANONICAL_ORIGIN,
+};
+const pageUrl = canonicalUrlFor(Astro.url.pathname, canonicalOptions);
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: canonicalBaseUrl(canonicalOptions) },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: canonicalUrlFor('/guides/', canonicalOptions) },
+      { '@type': 'ListItem', position: 3, name: guide.title, item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: guide.title,
+    description: guide.summary,
+    inLanguage: 'en-IN',
+    url: pageUrl,
+  },
+];
 
 // Build helper map of chapter number to chapter slug for accurate linking
 const chapterSlugMap = new Map(
@@ -31,6 +59,7 @@ function getTipLink(chapter: number, tip: number) {
 <BaseLayout
   title={pageTitle(guide.title)}
   description={guide.summary}
+  structuredData={structuredData}
 >
   <article class="guide-article">
     <nav class="guide-breadcrumb">
@@ -39,6 +68,7 @@ function getTipLink(chapter: number, tip: number) {
     </nav>
 
     <IndiaNotice id="india-disclaimer" />
+    <EditorialOverrides targetId={guide.slug} />
 
     <header class="guide-header">
       <span class="comic-sticker sticker-benefit">Field Guide</span>

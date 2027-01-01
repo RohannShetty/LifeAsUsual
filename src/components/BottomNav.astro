@@ -48,8 +48,7 @@ const navItems = [
 
 <nav class="bottom-nav-container" aria-label="Mobile navigation" data-bottom-nav>
   <div class="nav-scrim" aria-hidden="true"></div>
-  <div class="liquid-glass liquid-glass-surface nav-capsule">
-    <div class="liquid-glass-mount" data-liquid-glass-mount data-liquid-glass-max-width="1023" data-liquid-glass-except=".nav-link,.nav-divider,.nav-settings" data-glass-host aria-hidden="true"></div>
+  <div class="nav-capsule">
     {navItems.map(item => {
       const isActive = currentPath === item.href || (item.path !== '/' && currentPath.includes(item.path));
       return (
@@ -58,7 +57,7 @@ const navItems = [
           class:list={['nav-link', { 'is-active': isActive }]}
           aria-current={isActive ? 'page' : undefined}
         >
-          <span class="nav-icon" set:html={item.icon} />
+          <span class="nav-icon" aria-hidden="true" set:html={item.icon} />
           <span class="nav-label" data-locale-key={item.localeKey}>{item.name}</span>
         </a>
       );
@@ -140,18 +139,11 @@ const navItems = [
     padding: 0 0.45rem 0 0.3rem;
     border-radius: var(--radius-capsule);
     pointer-events: auto;
-    background-color: color-mix(in srgb, var(--theme-bg) 78%, transparent);
-    -webkit-backdrop-filter: blur(26px) saturate(170%);
-    backdrop-filter: blur(26px) saturate(170%);
-  }
-
-  :global(html[data-theme="light"]) .nav-capsule {
-    background-color: color-mix(in srgb, #ffffff 80%, transparent);
-  }
-
-  .nav-capsule > :not(.liquid-glass-mount) {
-    position: relative;
-    z-index: 1;
+    background: #14161D;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 16px 36px rgba(17, 19, 24, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
   }
 
   .nav-link {
@@ -165,16 +157,32 @@ const navItems = [
     min-height: 48px;
     padding: 3px 4px;
     text-decoration: none;
-    color: var(--theme-text-muted);
+    color: rgba(255, 255, 255, 0.76);
     background: transparent;
     border: none;
-    border-radius: 12px;
+    border-radius: 999px;
     cursor: pointer;
-    transition: color var(--dur-fast), transform var(--dur-fast) var(--ease-out);
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .nav-link:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-link:focus-visible,
+  .nav-settings:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 2px;
   }
 
   .nav-link:active { transform: scale(0.93); }
-  .nav-link.is-active { color: var(--color-jade-text); }
+
+  .nav-link.is-active,
+  .nav-link.is-active:hover {
+    color: var(--color-on-cobalt);
+    background: var(--color-cobalt);
+  }
 
   .nav-icon { display: flex; }
 
@@ -189,7 +197,7 @@ const navItems = [
     width: 1px;
     height: 26px;
     margin: 0 0.2rem;
-    background: var(--theme-hairline);
+    background: rgba(255, 255, 255, 0.18);
     flex: 0 0 auto;
   }
 
@@ -203,14 +211,57 @@ const navItems = [
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: var(--theme-text-muted);
+    color: rgba(255, 255, 255, 0.78);
     cursor: pointer;
+    transition: color var(--dur-fast), background var(--dur-fast);
   }
 
-  .nav-settings:hover,
-  .nav-settings:focus-visible {
-    color: var(--theme-text);
-    background: var(--theme-soft);
+  .nav-settings:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bottom-nav-container,
+    .nav-link,
+    .nav-settings {
+      transition: none;
+    }
+    .nav-link:active { transform: none; }
+  }
+
+  :global(html[data-reduce-transparency="true"]) .nav-scrim {
+    background: linear-gradient(to top, var(--theme-bg) 55%, transparent 100%);
+  }
+
+  @media (forced-colors: active) {
+    .nav-capsule {
+      background: Canvas;
+      border: 1px solid CanvasText;
+      box-shadow: none;
+    }
+
+    .nav-link,
+    .nav-link:hover,
+    .nav-settings,
+    .nav-settings:hover {
+      color: CanvasText;
+    }
+
+    .nav-link:focus-visible,
+    .nav-settings:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .nav-link.is-active,
+    .nav-link.is-active:hover {
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    .nav-divider {
+      background: CanvasText;
+    }
   }
 
   @media (max-width: 370px) {

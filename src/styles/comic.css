@@ -149,9 +149,11 @@ html[data-theme="light"] .comic-halftone {
     animation: none;
   }
 
-  ::view-transition-old(reading-column),
-  ::view-transition-new(reading-column) {
-    animation-duration: 1ms;
+  /* Named heading/card hooks (transition:name) must also stop under reduced motion. */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 

@@ -1,0 +1,110 @@
+---
+import { publishedCityStateOverridesFor, publishedLanguageOverridesFor } from '../lib/overrides';
+
+interface Props {
+  targetId: string;
+}
+
+const { targetId } = Astro.props;
+const languageOverrides = publishedLanguageOverridesFor(targetId);
+const cityStateOverrides = publishedCityStateOverridesFor(targetId);
+const hasOverrides = languageOverrides.length > 0 || cityStateOverrides.length > 0;
+---
+
+{hasOverrides && (
+  <aside class="editorial-overrides" data-override-target={targetId} aria-label="Reviewed regional and language notes" hidden>
+    {languageOverrides.map((entry) => (
+      <div class="override-card" data-override-kind="language" data-locale={entry.locale} hidden>
+        <p class="override-kicker">Reviewed translation ({entry.locale})</p>
+        <p class="override-copy">{entry.copy}</p>
+      </div>
+    ))}
+    {cityStateOverrides.map((entry) => (
+      <div
+        class="override-card"
+        data-override-kind="city-state"
+        data-state={entry.state}
+        data-city={entry.city ?? ''}
+        hidden
+      >
+        <p class="override-kicker">
+          Reviewed local note · {entry.city ? `${entry.city}, ${entry.state}` : entry.state}
+        </p>
+        <p class="override-copy">{entry.notes}</p>
+      </div>
+    ))}
+  </aside>
+)}
+
+<script>
+  function syncEditorialOverrides() {
+    const root = document.documentElement;
+    const activeLocale = root.dataset.locale || 'en-IN';
+    const activeState = root.dataset.jurisdiction || '';
+    const activeCity = (root.dataset.city || '').trim().toLowerCase();
+
+    document.querySelectorAll<HTMLElement>('.editorial-overrides').forEach((container) => {
+      let visibleCount = 0;
+      container.querySelectorAll<HTMLElement>('[data-override-kind="language"]').forEach((el) => {
+        const show = el.dataset.locale === activeLocale;
+        el.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+      const stateCards = Array.from(
+        container.querySelectorAll<HTMLElement>('[data-override-kind="city-state"]'),
+      );
+      const hasCityMatch = Boolean(activeState && activeCity) && stateCards.some((el) =>
+        el.dataset.state === activeState
+        && (el.dataset.city || '').trim().toLowerCase() === activeCity);
+      stateCards.forEach((el) => {
+        const matchesState = Boolean(activeState) && el.dataset.state === activeState;
+        const cardCity = (el.dataset.city || '').trim().toLowerCase();
+        const show = matchesState && (hasCityMatch ? cardCity === activeCity : cardCity === '');
+        el.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+      container.hidden = visibleCount === 0;
+    });
+  }
+
+  syncEditorialOverrides();
+  window.addEventListener('htlb:jurisdiction-change', syncEditorialOverrides);
+  document.addEventListener('astro:page-load', syncEditorialOverrides);
+</script>
+
+<style>
+  .editorial-overrides {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .editorial-overrides[hidden],
+  .override-card[hidden] {
+    display: none;
+  }
+
+  .override-card {
+    padding: 0.95rem 1.1rem;
+    border-radius: var(--radius-card);
+    border: 1px solid color-mix(in srgb, var(--color-jade) 32%, var(--theme-hairline));
+    background: var(--theme-card);
+  }
+
+  .override-kicker {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-jade-text);
+    margin-bottom: 0.35rem;
+  }
+
+  .override-copy {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--theme-text);
+    white-space: pre-line;
+  }
+</style>

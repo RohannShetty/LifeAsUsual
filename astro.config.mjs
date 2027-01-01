@@ -5,10 +5,11 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   output: 'static',
+  trailingSlash: 'always',
   integrations: [react()],
   vite: { plugins: [tailwindcss()] },
-  site: process.env.SITE || 'https://howtolivebetter.github.io',
-  base: process.env.BASE || '/',
+  site: process.env.SITE || 'https://rohannshetty.github.io',
+  base: process.env.BASE || '/LifeAsUsual/',
   build: {
     format: 'directory'
   }

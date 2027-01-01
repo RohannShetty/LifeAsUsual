@@ -51,6 +51,17 @@
   line-height: 1.7;
 }
 
+/* ---- Light-first bento reading surfaces ---- */
+
+/* On the light canvas each tip reads as a frosted white bento tile on the
+   #F4F6FA ground: hairline edge, soft lift, and full-contrast body text. */
+html[data-theme='light'] [data-page-type='chapter'] .chapter-content .tip-card {
+  border-color: var(--theme-hairline);
+  border-top-color: var(--glass-lit-edge);
+  box-shadow: var(--theme-shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  color: var(--theme-text);
+}
+
 /* ---- Collection: the same voice, one step quieter ---- */
 
 [data-page-type='collection'] .page-title {
@@ -75,5 +86,13 @@
 
   [data-page-type='chapter'] .chapter-content .tip-card {
     break-inside: avoid;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-page-type='chapter'] .chapter-content .chapter-hero,
+  [data-page-type='chapter'] .chapter-content .tip-card {
+    border-color: CanvasText;
+    box-shadow: none;
   }
 }

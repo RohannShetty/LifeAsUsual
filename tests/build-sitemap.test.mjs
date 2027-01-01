@@ -44,6 +44,37 @@ test('sitemap and robots are excluded from their own listing', () => {
   fs.rmSync(dist, { recursive: true, force: true });
 });
 
+test('sitemap excludes 404.html and the /offline/ utility page', () => {
+  const dist = makeDist([
+    'index.html',
+    '404.html',
+    'offline/index.html',
+    'chapters/index.html'
+  ]);
+  const { xml, urls } = buildSitemap({
+    dist,
+    origin: 'https://example.org',
+    basePath: '/LifeAsUsual/'
+  });
+  assert.deepEqual(urls, [
+    'https://example.org/LifeAsUsual/',
+    'https://example.org/LifeAsUsual/chapters/'
+  ]);
+  assert.ok(!xml.includes('/offline/'));
+  assert.ok(!xml.includes('404.html'));
+  fs.rmSync(dist, { recursive: true, force: true });
+});
+
+test('default sitemap configuration targets the GitHub Pages base', () => {
+  const dist = makeDist(['index.html', 'chapters/index.html']);
+  const { urls } = buildSitemap({ dist });
+  assert.deepEqual(urls, [
+    'https://rohannshetty.github.io/LifeAsUsual/',
+    'https://rohannshetty.github.io/LifeAsUsual/chapters/'
+  ]);
+  fs.rmSync(dist, { recursive: true, force: true });
+});
+
 test('robots.txt points at the absolute sitemap url', () => {
   const text = robotsText('https://example.org/LifeAsUsual/sitemap.xml');
   assert.match(text, /^User-agent: \*\nAllow: \//);

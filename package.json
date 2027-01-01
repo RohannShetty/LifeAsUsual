@@ -3,7 +3,7 @@
   "type": "module",
   "version": "3.1.0",
   "scripts": {
-    "precheck": "tsx scripts/build-india-data.ts && tsx scripts/verify-india.ts && npm run verify:actions && npm run verify:instructions && npm run verify:review-integrity && npm run verify:checklists && npm run verify:audio && npm run verify:locales -- --check",
+    "precheck": "tsx scripts/build-india-data.ts && tsx scripts/verify-india.ts && npm run verify:actions && npm run verify:instructions && npm run verify:review-integrity && npm run verify:checklists && npm run verify:audio && npm run verify:locales -- --check && npm run verify:overrides",
     "predev": "tsx scripts/build-india-data.ts && tsx scripts/verify-india.ts",
     "dev": "astro dev",
     "build": "astro build && pagefind --site dist && node scripts/build-sitemap.mjs && tsx scripts/build-offline-packs.ts",
@@ -14,7 +14,7 @@
     "verify": "tsx scripts/verify.ts",
     "check": "astro check",
     "pagefind": "pagefind --site dist",
-    "prebuild": "tsx scripts/build-india-data.ts && tsx scripts/verify-india.ts && npm run verify:publication && npm run verify:sources && npm run verify:approvals && npm run verify:jurisdictions && npm run verify:checklists && npm run verify:locales && npm run verify:claim-coverage",
+    "prebuild": "tsx scripts/build-india-data.ts && tsx scripts/verify-india.ts && npm run verify:publication && npm run verify:sources && npm run verify:approvals && npm run verify:overrides && npm run verify:jurisdictions && npm run verify:checklists && npm run verify:locales && npm run verify:claim-coverage",
     "india:data": "tsx scripts/build-india-data.ts",
     "india:worklist": "tsx scripts/build-india-worklist.ts",
     "india:cost-audit": "tsx scripts/audit-costs.ts",
@@ -23,12 +23,15 @@
     "verify:publication": "tsx scripts/verify-published-lessons.ts",
     "verify:sources": "tsx scripts/verify-source-registry.ts && node --experimental-strip-types --test tests/source-registry.test.mjs",
     "verify:approvals": "tsx scripts/verify-approvals.ts && node --experimental-strip-types --test tests/approval.test.mjs",
+    "verify:overrides": "tsx scripts/verify-overrides.ts && node --experimental-strip-types --test tests/verify-overrides.test.mjs",
     "verify:claim-coverage": "tsx scripts/verify-claim-coverage.ts && node --experimental-strip-types --test tests/claim-coverage.test.mjs",
     "verify:jurisdictions": "tsx scripts/verify-jurisdictions.ts",
     "scan:terms": "node scripts/scan-dist-terms.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:anchors": "node scripts/verify-anchors.mjs",
-    "test:india": "playwright test tests/india-rewrite.spec.ts",
+    "test:india": "node --import tsx --test tests/india-rewrite.test.mjs",
+    "test:unit": "node --import tsx --test tests/checklist-publication.test.mjs tests/checklist-view.test.mjs tests/claim-extraction.test.mjs tests/confidence-scoring.test.mjs tests/content-trust.test.mjs tests/editorial-regressions.test.mjs tests/evidence-browser.test.mjs tests/evidence-challenge.test.mjs tests/evidence-cross-edition.test.mjs tests/evidence-pdf.test.mjs tests/evidence-retrieval.test.mjs tests/evidence-retrieval-matrix.test.mjs tests/evidence-scholarly.test.mjs tests/evidence-selection.test.mjs tests/guide-publication.test.mjs tests/india-first-audit.test.mjs tests/india-jurisdictions.test.mjs tests/inherited-publication.test.mjs tests/inventory-approval.test.mjs tests/ledger-migration.test.mjs tests/notion-sync.test.mjs tests/offline-packs-unit.test.mjs tests/publication-gate.test.mjs tests/publication-registry.test.mjs tests/recall-ledger.test.mjs tests/source-enrichment.test.mjs tests/storage-recall.test.mjs tests/verify-inventory.test.mjs",
+    "test:contracts": "node --import tsx --test tests/dom-ui-contract.test.mjs tests/dom-a11y-contract.test.mjs tests/build-sitemap.test.mjs tests/seo-metadata.test.mjs tests/india-rewrite.test.mjs",
     "test:sw": "node --experimental-strip-types --test tests/sw-offline-assets.test.mjs tests/offline-pack-manifest.test.mjs tests/offline-pack-integrity.test.mjs",
     "verify:inventory": "tsx scripts/verify-inventory.ts",
     "verify:locales": "node --experimental-strip-types scripts/verify-locales.ts",
@@ -43,8 +46,6 @@
     "verify:audio": "tsx scripts/verify-audio.ts"
   },
   "dependencies": {
-    "@ui-sdk/core": "^0.1.0-beta.13",
-    "@ui-sdk/react": "^0.1.0-beta.13",
     "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -52,17 +53,16 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@astrojs/react": "^7.1.10",
-    "@axe-core/playwright": "^4.14.0",
-    "@playwright/test": "^1.64.1",
+    "@astrojs/react": "^7.1.11",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^22.10.0",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "astro": "7.4.12",
-    "pagefind": "^1.5.2",
+    "astro": "^7.5.4",
+    "linkedom": "^0.18.15",
+    "pagefind": "^1.6.0",
     "tailwindcss": "^4.3.5",
-    "tsx": "^4.19.2",
-    "typescript": "^5.7.2"
+    "tsx": "^4.23.17",
+    "typescript": "^6.0.3"
   }
 }

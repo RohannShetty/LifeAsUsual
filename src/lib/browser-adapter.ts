@@ -18,10 +18,45 @@ export interface RenderedPage {
 
 const MIN_TEXT_CHARS = 500;
 
-export async function renderPage(url: string, timeoutMs = 45000): Promise<RenderedPage> {
-  // shortcut: lazy-load Playwright so scripts that never render never pay for it.
-  const { chromium } = await import('playwright');
-  const browser = await chromium.launch({ headless: true });
+export interface BrowserPageLike {
+  goto(url: string, options?: { waitUntil?: 'domcontentloaded'; timeout?: number }): Promise<{ status(): number } | null>;
+  waitForFunction(fn: (minimum: number) => boolean, arg: number, options?: { timeout?: number }): Promise<unknown>;
+  title(): Promise<string>;
+  content(): Promise<string>;
+  url(): string;
+}
+
+export interface BrowserLike {
+  newPage(options?: { userAgent?: string }): Promise<BrowserPageLike>;
+  close(): Promise<void>;
+}
+
+export async function renderPage(
+  url: string,
+  timeoutMs = 45000,
+  launcher?: () => Promise<BrowserLike>,
+): Promise<RenderedPage> {
+  let browser: BrowserLike;
+  try {
+    if (launcher) {
+      browser = await launcher();
+    } else {
+      // shortcut: lazy-load Playwright only when available so CI needs no browser install.
+      const moduleName = 'playwright';
+      const { chromium } = await import(/* @vite-ignore */ moduleName);
+      browser = await chromium.launch({ headless: true });
+    }
+  } catch (error) {
+    return {
+      ok: false,
+      url,
+      title: '',
+      text: '',
+      language: 'unknown',
+      wall: null,
+      error: 'browser-unavailable:' + (error as Error).message.slice(0, 120),
+    };
+  }
   try {
     const page = await browser.newPage({ userAgent: 'LifeAsUsual-evidence-retrieval/1.0 (+research use)' });
     const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: timeoutMs });

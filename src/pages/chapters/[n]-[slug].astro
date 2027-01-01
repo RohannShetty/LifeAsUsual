@@ -7,7 +7,7 @@ import Character from '../../cast/Character.astro';
 import Bubble from '../../cast/Bubble.astro';
 import IndiaNotice from '../../components/IndiaNotice.astro';
 import calmChapters from '../../../data/calm-chapters.json';
-import { pageTitle } from '../../lib/seo';
+import { pageTitle, canonicalBaseUrl, canonicalUrlFor } from '../../lib/seo';
 import manifest from '../../../data/en-in/manifest.json';
 import type { EnglishChapter } from '../../../scripts/ingest-parveen';
 import { resolvePath } from '../../utils/paths';
@@ -43,6 +43,36 @@ interface Props {
 
 const edition = readEditionStats();
 const { chapter, prevChapter, nextChapter } = Astro.props;
+
+const canonicalOptions = {
+  site: Astro.site,
+  base: import.meta.env.BASE_URL,
+  isMirror: import.meta.env.PUBLIC_IS_MIRROR === 'true',
+  canonicalOrigin: import.meta.env.PUBLIC_CANONICAL_ORIGIN,
+};
+const chapterHeading = `Chapter ${chapter.chapter}: ${chapter.title}`;
+const chapterDescription = `Read Chapter ${chapter.chapter}: ${chapter.title}. ${chapter.tips.length} ${chapter.edition === 'india' ? 'India-rewritten draft' : 'verified'} life recommendations.`;
+const pageUrl = canonicalUrlFor(Astro.url.pathname, canonicalOptions);
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: canonicalBaseUrl(canonicalOptions) },
+      { '@type': 'ListItem', position: 2, name: 'Chapters', item: canonicalUrlFor('/chapters/', canonicalOptions) },
+      { '@type': 'ListItem', position: 3, name: chapterHeading, item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: chapterHeading,
+    description: chapterDescription,
+    inLanguage: 'en-IN',
+    url: pageUrl,
+  },
+];
+
 const isCalm = calmChapters.includes(chapter.chapter);
 const isIndiaRewrite = chapter.edition === 'india';
 const rewriteStatus = (chapter as { rewriteStatus?: string }).rewriteStatus ?? 'draft';
@@ -72,13 +102,13 @@ const sealTicks = Array.from({ length: 12 }, (_, index) => {
 ---
 
 <BaseLayout 
-  title={pageTitle(`Chapter ${chapter.chapter}: ${chapter.title}`)}
-  description={`Read Chapter ${chapter.chapter}: ${chapter.title}. ${chapter.tips.length} ${isIndiaRewrite ? 'India-rewritten draft' : 'verified'} life recommendations.`}
+  title={pageTitle(chapterHeading)}
+  description={chapterDescription}
+  structuredData={structuredData}
 >
   <div data-calm-chapter={isCalm ? "true" : "false"} class="chapter-page-root">
   <!-- Slim Sticky Chapter Header -->
   <aside class="sticky-chapter-header liquid-glass liquid-glass-surface" aria-label="Chapter progress">
-    <div class="liquid-glass-mount" data-liquid-glass-mount data-liquid-glass-except=".header-inner,.chapter-progress-track" data-glass-host aria-hidden="true"></div>
     <div class="header-inner">
       <div class="header-titles">
         <span class="chapter-badge">Ch {chapter.chapter}</span>
@@ -221,7 +251,7 @@ const sealTicks = Array.from({ length: 12 }, (_, index) => {
     pointer-events: none;
   }
 
-  .sticky-chapter-header > :not(.liquid-glass-mount) {
+  .sticky-chapter-header > * {
     position: relative;
     z-index: 1;
   }
